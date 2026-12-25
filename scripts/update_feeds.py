@@ -18,7 +18,7 @@ NOW = datetime.now(timezone.utc)
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"}
 START = datetime(2026, 6, 1, tzinfo=timezone.utc)          # El Niño declared by NOAA June 2026
 KEEP_DAYS = 150
-MAX_DECODE = int(os.environ.get("MAX_DECODE", "80"))      # new articles to resolve per run
+MAX_DECODE = int(os.environ.get("MAX_DECODE", "150"))      # new articles to resolve per run
 T_BUDGET = float(os.environ.get("T_BUDGET", "900"))         # seconds for the news part
 T0 = time.time()
 
@@ -292,9 +292,9 @@ def news():
                 new.append(item)
             time.sleep(0.4)
     # resolve publisher URL + image for the newest unresolved items (prioritise El Niño impact stories)
-    todo = sorted([i for i in items.values() if "url" not in i and i.get("tries", 0) < 3],
-                  key=lambda i: (not (i["elnino"] and i["impact"]), i["date"]), reverse=False)
-    todo = sorted(todo, key=lambda i: ((i["elnino"] and i["impact"]), i["date"]), reverse=True)[:MAX_DECODE]
+    # order: geolocated first (photos go on the map), then El Niño impact stories, newest first
+    todo = [i for i in items.values() if "url" not in i and i.get("tries", 0) < 3]
+    todo = sorted(todo, key=lambda i: (i.get("lat") is not None, bool(i["elnino"] and i["impact"]), i["date"]), reverse=True)[:MAX_DECODE]
     for i in todo:
         if time.time() - T0 > T_BUDGET:
             break

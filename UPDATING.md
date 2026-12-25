@@ -15,7 +15,7 @@ Live satellite layers (VIIRS floods, IMERG, SMAP, Coral Reef Watch) load straigh
 | File | Content |
 |---|---|
 | `raw/regional.json` | Regional headline, key points (each with a URL), unknowns, `as_of` date |
-| `raw/countries.json` | Per country: `status` (emergency / impacts / watch), `headline`, `pattern`, `declarations[]`, `impacts[]` (date, hazard, place, lat, lon, text, figures, source, url), `money_reported[]` |
+| `raw/countries.json` | Per country: `status` (emergency / impacts / watch), `headline`, `pattern`, `declarations[]`, `impacts[]` (date, hazard, place, lat, lon, text, figures, source, url), `money_reported[]`. The headline figures on the country page (deaths, people or families affected, displaced, homes, crops, IPC 3+) are taken automatically as the largest value in `impacts[].figures` (keys `deaths`, `affected`, `families_affected`, `damnificados`/`displaced`/`evacuated`/`people_sheltered`, `homes_affected`(+`homes_destroyed`), `crop_ha_lost`/`crop_ha`, `ipc3plus`); to override, add `key_figures: {"deaths": {"v": 90, "date": "...", "source": "...", "url": "...", "hazard": "flood"}}` |
 | `raw/rapid_estimates.json` | Inputs for each active flood (people, homes, bridges, roads, crops), unit costs and the analogue. Update the counts and `as_of` when official figures change |
 | `raw/financing.json` | Pre-arranged instruments, readiness ratings, `events[]` (drawdowns, government funds, MDB announcements) |
 | `raw/expected_losses.json` | Pre-season model estimates and revision direction |

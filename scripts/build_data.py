@@ -100,6 +100,28 @@ def rapid():
     return {"method": {k2: v for k2, v in cfg.items() if k2 in ("_note", "unit_costs_usd", "analogue")}, "events": out}
 
 
+# ---------------- headline figures per country (largest reported value per figure, with its source)
+KF = [("deaths", ["deaths"]), ("affected", ["affected"]), ("families", ["families_affected"]),
+      ("displaced", ["damnificados", "displaced", "evacuated", "people_sheltered"]),
+      ("homes", ["homes_affected"]), ("crop_ha", ["crop_ha_lost", "crop_ha"]), ("ipc3", ["ipc3plus"])]
+def key_figures(c):
+    out = {}
+    for key, fields in KF:
+        best = None
+        for i in c.get("impacts", []):
+            fg = i.get("figures") or {}
+            for fl in fields:
+                v = fg.get(fl)
+                if key == "homes" and fl == "homes_affected" and v is not None:
+                    v = v + (fg.get("homes_destroyed") or 0)
+                if isinstance(v, (int, float)) and (best is None or v > best["v"]):
+                    best = {"v": v, "date": i.get("date"), "source": i.get("source"), "url": i.get("url"), "hazard": i.get("hazard")}
+        if best:
+            out[key] = best
+    out.update(c.get("key_figures") or {})   # curated override in raw/countries.json
+    return out
+
+
 # ---------------- per-country records
 countries = {}
 for f in geo["features"]:
@@ -113,6 +135,7 @@ for f in geo["features"]:
         "wdi": wdi.get(iso3, {}), "grid": stats.get(iso3, {}), "financing": fin.get("instruments", {}).get(iso3),
         "readiness": fin.get("readiness", {}).get(iso3), "fin_events": [e for e in fin.get("events", []) if e["iso3"] == iso3],
         "expected": exp.get("countries", {}).get(iso3), "wb_projects": wbp.get(iso3, []),
+        "kf": key_figures(c),
         "n_news": len(items), "n_news_elnino": sum(1 for i in items if i["elnino"]),
         "n_events_active": sum(1 for e in ev if e.get("ongoing")),
     }
