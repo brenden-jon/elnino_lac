@@ -13,6 +13,7 @@ h1, h2, h3 { font-family: "Source Serif 4", Georgia, serif; font-weight: 700; ma
 h2 { font-size: 22px; } h3 { font-size: 17px; }
 .top { display: flex; align-items: center; gap: 16px; padding: 8px 18px; background: var(--navy); color: #fff; flex-wrap: wrap; }
 @media (min-width: 1000px) { .top { flex-wrap: nowrap; } .brand { min-width: 0; flex-shrink: 1; } .tabs { flex-wrap: nowrap; } .tabs button { white-space: nowrap; } }
+a.brand { color: #fff; text-decoration: none; display: block; } a.brand:hover .t1 { text-decoration: underline; text-underline-offset: 3px; }
 .brand .t1 { font-family: "Source Serif 4", Georgia, serif; font-size: 19px; font-weight: 700; }
 .brand .t2 { font-size: 13px; color: #c8d3de; }
 .prelim { color: #ffd1a8; font-weight: 600; }
@@ -153,7 +154,11 @@ table.inst td:first-child { width: 42%; color: var(--muted); }
 .exprow.sel { background: #fff4d6; font-weight: 600; }
 .exbar { position: relative; height: 14px; background: #f0f2f4; border-radius: 3px; } .exbar div { position: absolute; top: 0; height: 14px; border-radius: 3px; }
 .exbar .axis { left: 50%; top: -2px; bottom: -2px; height: auto; border-left: 1px solid #8a96a3; border-radius: 0; }
-@media (max-width: 1250px) { .tabs button { padding: 6px 8px; font-size: 13.5px; } .brand .t1 { font-size: 17px; } }
+@media (max-width: 1250px) { .tabs button { padding: 6px 8px; font-size: 13.5px; } a.brand { color: #fff; text-decoration: none; display: block; } a.brand:hover .t1 { text-decoration: underline; text-underline-offset: 3px; }
+.brand .t1 { font-size: 17px; } }
 @media (max-width: 900px) { .scope { margin-left: 0; } .lossgrid { grid-template-columns: 1fr 1fr 1fr; } .layers { top: 84px; }
   .top { gap: 6px 10px; padding: 8px 12px; } .brand { width: 100%; } .tabs { margin-left: 0; order: 3; width: 100%; overflow-x: auto; flex-wrap: nowrap; } .tabs button { white-space: nowrap; padding: 5px 8px; }
   .modes button { padding: 4px 9px; font-size: 12.5px; } }
+.ph img { width: 100%; height: 100%; object-fit: cover; border-radius: 5px; display: block; }
+.ph.noimg { width: 14px !important; height: 14px !important; border-radius: 50%; border-width: 2px; background: #0f2a43; }
+.modes button.more.on2 { border-color: var(--navy); }

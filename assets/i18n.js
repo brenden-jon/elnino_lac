@@ -141,5 +141,8 @@ window.ES = {
   "likely lower than modelled": "probablemente menores que lo modelado",
   "holds": "se mantiene",
   "shifts into 2027": "se desplaza a 2027",
-  "Largest loss reported so far": "Mayor pérdida reportada", "money items in all": "partidas en total", "Largest loss reported": "Mayor pérdida reportada"
+  "Largest loss reported so far": "Mayor pérdida reportada", "money items in all": "partidas en total", "Largest loss reported": "Mayor pérdida reportada",
+  "Flood hazard map": "Mapa de amenaza de inundación", "River flood hazard, 1-in-100-year": "Amenaza de inundación fluvial, período de retorno 100 años", "permanent water": "agua permanente", "Modelled water depth for a flood that has a 1% chance each year (~90 m grid; larger rivers only; no flash, urban or coastal flooding). Copernicus EMS GloFAS / JRC.": "Profundidad modelada para una inundación con 1% de probabilidad anual (malla ~90 m; solo ríos grandes; sin inundaciones repentinas, urbanas ni costeras). Copernicus EMS GloFAS / JRC.",
+  "Where rivers flood": "Dónde se inundan los ríos", "river flood hazard map (1-in-100-year)": "mapa de amenaza de inundación fluvial (100 años)", "where water is now": "dónde está el agua ahora", "satellite flood water, last 3 days": "agua de inundación por satélite, últimos 3 días",
+  "Base map": "Mapa base", "Light": "Claro", "Detailed: towns, roads, terrain": "Detallado: poblados, vías, relieve", "Rivers and lakes": "Ríos y lagos", "Detailed map": "Mapa detallado", "Light map": "Mapa claro", "Where water is now": "Dónde está el agua ahora"
 };

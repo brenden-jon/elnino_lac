@@ -3,7 +3,7 @@
 "use strict";
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const S = { site: null, news: [], lang: "en", iso: null, tab: "map", map: null, L: {}, mode: "impacts", grid: "none", season: 0, live: {}, pts: { status: true, impacts: true, news: true, gdacs: true, rapid: true } };
+const S = { site: null, news: [], lang: "en", iso: null, tab: "map", map: null, L: {}, mode: "impacts", grid: "none", season: 0, live: {}, pts: { status: true, impacts: true, news: true, gdacs: true, rapid: true, hydro: true } };
 const t = s => (S.lang === "es" && window.ES && ES[s]) || s;
 const HZ = { flood: "#2f6f9f", drought: "#b0782b", fisheries: "#127a77", marine: "#c9483e", energy: "#6b4fa0", canal: "#3a5f8f", food: "#8a6d1d", health: "#b0306a", fire: "#d1501f", heat: "#c2410c", cyclone: "#4a5b8c", wildfire: "#d1501f" };
 const HZ_ES = { flood: "inundación", drought: "sequía", fisheries: "pesca", marine: "mar", energy: "energía", canal: "canal", food: "alimentos", health: "salud", fire: "incendio", heat: "calor", cyclone: "ciclón", wildfire: "incendio" };
@@ -44,26 +44,28 @@ const mainList = () => Object.values(S.site.countries).filter(c => !TERRITORIES.
   S.site = site; S.news = news.items || []; S.geo = geo; S.ctx = ctx;
   setUpdated();
   document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => go(S.iso, b.dataset.tab));
+  $("#home").onclick = e => { e.preventDefault(); if (S.mode !== "impacts") setMode("impacts"); go(null, "map"); };
   $("#lang-en").onclick = () => setLang("en"); $("#lang-es").onclick = () => setLang("es");
   buildScope(); buildMap();
   const [a, b] = location.hash.slice(1).split("/");
   const iso = a && C(a.toUpperCase()) ? a.toUpperCase() : null, tab = ["losses", "finance", "news", "about"].includes(iso ? b : a) ? (iso ? b : a) : "map";
   go(iso, tab, true);
-  window.addEventListener("hashchange", () => { const [x, y] = location.hash.slice(1).split("/"); const i = x && C(x.toUpperCase()) ? x.toUpperCase() : null; const tb = ["losses", "finance", "news", "about"].includes(i ? y : x) ? (i ? y : x) : "map"; if (i !== S.iso || tb !== S.tab) go(i, tb); });
+  const fromHash = () => { const [x, y] = location.hash.slice(1).split("/"); const i = x && C(x.toUpperCase()) ? x.toUpperCase() : null; const tb = ["losses", "finance", "news", "about"].includes(i ? y : x) ? (i ? y : x) : "map"; if (i !== S.iso || tb !== S.tab) go(i, tb, false, true); };
+  window.addEventListener("popstate", fromHash); window.addEventListener("hashchange", fromHash);
 })().catch(e => { document.body.insertAdjacentHTML("beforeend", `<div class="note" style="position:fixed;top:70px;left:20px;z-index:9999">Data failed to load: ${esc(e.message)}</div>`); console.error(e); });
 
 function setUpdated() { $("#updated").textContent = new Date(S.site.built).toLocaleString(S.lang === "es" ? "es" : "en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC"; }
 
 /* go(iso|null, tab): the single entry point. Country scope persists across tabs. */
-function go(iso, tab = S.tab, first = false) {
+function go(iso, tab = S.tab, first = false, fromHistory = false) {
   const changed = iso !== S.iso || first;
   S.iso = iso; S.tab = tab;
   $("#scope").value = iso || "";
   document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
   document.querySelectorAll(".tab").forEach(s => s.classList.toggle("on", s.id === "tab-" + tab));
   const h = "#" + [iso, tab !== "map" ? tab : null].filter(Boolean).join("/");
-  if (location.hash !== h && !(h === "#" && !location.hash)) history.replaceState(null, "", h === "#" ? location.pathname : h);
-  if (changed) { restyle(); buildNewsLayer(); if (S.map) iso ? flyTo(iso) : S.map.flyToBounds(REGION, { padding: [10, 10], duration: .6 }); if (iso && S.mode !== "impacts" && S.mode !== "flood") setMode("impacts"); }
+  if (!fromHistory && location.hash !== h && !(h === "#" && !location.hash)) history[first ? "replaceState" : "pushState"](null, "", h === "#" ? location.pathname : h);
+  if (changed) { restyle(); buildNewsLayer(); if (S.map) iso ? flyTo(iso) : S.map.flyToBounds(REGION, { padding: [10, 10], duration: .6 }); if (iso && !["impacts", "flood"].includes(S.mode)) setMode("impacts"); }
   if (tab === "map") { setTimeout(() => S.map.invalidateSize(), 50); iso ? renderCountry(iso) : renderRegion(); }
   if (tab === "losses") renderLosses();
   if (tab === "finance") renderFinance();
@@ -105,8 +107,16 @@ function buildMap() {
   L.control.zoom({ position: "topright" }).addTo(m);
   m.createPane("grid").style.zIndex = 330; m.createPane("live").style.zIndex = 340;
   m.createPane("ctry").style.zIndex = 400; m.createPane("labels").style.zIndex = 450; m.getPane("labels").style.pointerEvents = "none";
-  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", { maxNativeZoom: 16, attribution: "Basemap &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors" }).addTo(m);
-  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { pane: "labels", maxNativeZoom: 16 }).addTo(m);
+  m.createPane("hydro").style.zIndex = 420; m.getPane("hydro").style.pointerEvents = "none";
+  const att = "Basemap &copy; Esri, HERE, Garmin, USGS, &copy; OpenStreetMap contributors";
+  S.base = {
+    light: [L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", { maxNativeZoom: 16, attribution: att }),
+            L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { pane: "labels", maxNativeZoom: 16 })],
+    topo: [L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", { maxNativeZoom: 19, attribution: att })],
+  };
+  S.basemap = "light"; S.base.light.forEach(l => l.addTo(m));
+  // rivers and lakes, drawn above the country shading so flood-prone rivers stay visible
+  S.L.hydro = L.tileLayer("https://tiles.arcgis.com/tiles/P3ePLMYs2RVChkJx/arcgis/rest/services/Esri_Hydro_Reference_Overlay/MapServer/tile/{z}/{y}/{x}", { pane: "hydro", maxNativeZoom: 13, opacity: .9, attribution: "Rivers &copy; Esri" }).addTo(m);
   m.attributionControl.addAttribution('Boundaries: <a href="https://datacatalog.worldbank.org/search/dataset/0038272" target="_blank">World Bank Official Boundaries</a>');
   // context land (not clickable): Falkland Islands (UK)/Islas Malvinas grey per World Bank rules
   L.geoJSON(S.ctx, { pane: "ctry", interactive: false, style: { color: "#b9c1c9", weight: .6, fillColor: "#d9dde1", fillOpacity: .35 } }).addTo(m);
@@ -130,7 +140,7 @@ function tipCountry(iso) {
 }
 function ctryStyle(iso) {
   const st = C(iso)?.status || "watch", sel = iso === S.iso, focus = !!S.iso;
-  if (focus && !sel) return { color: "#b4bec8", weight: .6, fillColor: "#eef1f4", fillOpacity: Object.values(S.live).some(Boolean) ? .12 : S.grid === "none" ? .5 : .2 };
+  if (focus && !sel) return { color: "#b4bec8", weight: .6, fillColor: "#eef1f4", fillOpacity: Object.values(S.live).some(Boolean) ? .1 : S.grid === "none" ? .5 : .2 };
   if (sel) return { color: "#0f2a43", weight: 3, fillColor: ST[st], fillOpacity: S.grid === "none" ? .06 : 0 };
   const fillOn = S.pts.status;
   return { color: st === "watch" ? "#8a96a3" : ST[st], weight: st === "watch" ? .7 : 1.4, fillColor: ST[st], fillOpacity: fillOn ? (st === "watch" ? .04 : (S.grid === "none" ? .32 : .08)) : 0 };
@@ -156,9 +166,11 @@ function buildModeBar() {
   const g = S.site.grids.layers, seas = k => (g[k]?.seasons || []).map((s, i) => `<option value="${i}" ${i === S.season ? "selected" : ""}>${esc(S.lang === "es" ? s.label_es : s.label)}</option>`).join("");
   $("#modes").innerHTML = MODES.map(([k, l]) => `<button data-mode="${k}" class="${S.mode === k ? "on" : ""}">${esc(t(l))}</button>`).join("") +
     ((S.mode === "rain" || S.mode === "temp") ? `<select id="season" title="${t("Season")}">${seas(S.mode)}</select>` : "") +
+    `<button class="more ${S.basemap === "topo" ? "on2" : ""}" id="basetoggle" title="${t("Detailed: towns, roads, terrain")}">${S.basemap === "topo" ? t("Light map") : t("Detailed map")}</button>` +
     `<button class="more" id="morelayers">${t("More layers")} ▾</button>`;
   document.querySelectorAll("#modes [data-mode]").forEach(b => b.onclick = () => setMode(b.dataset.mode));
   const se = $("#season"); if (se) se.onchange = () => { S.season = +se.value; setGrid(S.grid); };
+  $("#basetoggle").onclick = () => { setBase(S.basemap === "topo" ? "light" : "topo"); buildLayerControl(); };
   $("#morelayers").onclick = () => $("#layers").classList.toggle("collapsed");
 }
 function setMode(k) {
@@ -201,16 +213,22 @@ function buildLayerControl() {
   const chk = (grp, k, label) => `<label><input type="checkbox" data-${grp}="${k}" ${(grp === "live" ? S.live[k] : S.pts[k]) ? "checked" : ""}> ${esc(t(label))}</label>`;
   $("#layers").innerHTML = `<div class="lhead"><span>${t("All layers")}</span><span class="x">×</span></div><div class="lbody">
     <div class="grp"><div>${t("Impacts")}</div>${chk("pts", "status", "Country status")}${chk("pts", "impacts", "Verified impacts")}${chk("pts", "news", "News photos and reports")}${chk("pts", "rapid", "Rapid loss estimates")}${chk("pts", "gdacs", "Disaster alerts (GDACS)")}</div>
+    <div class="grp"><div>${t("Base map")}</div><label><input type="radio" name="base" value="light" ${S.basemap === "light" ? "checked" : ""}> ${t("Light")}</label><label><input type="radio" name="base" value="topo" ${S.basemap === "topo" ? "checked" : ""}> ${t("Detailed: towns, roads, terrain")}</label>${chk("pts", "hydro", "Rivers and lakes")}</div>
     <div class="grp"><div>${t("Ocean and forecasts")}</div>${radio("sst", "Sea temperature anomaly (7-day)")}${radio("rain", "Rainfall outlook")}${radio("temp", "Temperature outlook")}${radio("none", "None")}</div>
     <div class="grp"><div>${t("Live satellite (NASA, NOAA)")}</div>${Object.keys(LIVE).map(k => chk("live", k, LIVE[k].label)).join("")}</div></div>`;
   $("#layers .lhead").onclick = () => $("#layers").classList.add("collapsed");
   document.querySelectorAll('#layers input[name="grid"]').forEach(r => r.onchange = () => { setGrid(r.value); S.mode = ({ sst: "sst", rain: "rain", temp: "temp" })[r.value] || "impacts"; buildModeBar(); });
+  document.querySelectorAll('#layers input[name="base"]').forEach(r => r.onchange = () => setBase(r.value));
   document.querySelectorAll("#layers input[data-live]").forEach(c => c.onchange = () => setLive(c.dataset.live, c.checked));
   document.querySelectorAll("#layers input[data-pts]").forEach(c => c.onchange = () => { S.pts[c.dataset.pts] = c.checked; togglePts(); });
 }
 
+function setBase(k) {
+  S.base[S.basemap].forEach(l => S.map.removeLayer(l)); S.basemap = k; S.base[k].forEach(l => l.addTo(S.map)); S.base[k][0].bringToBack();
+  buildModeBar();
+}
 function pinIcon(color, size = 12, ring = "#fff") { return L.divIcon({ className: "", html: `<div class="pin" style="width:${size}px;height:${size}px;background:${color};border-color:${ring}"></div>`, iconSize: [size, size], iconAnchor: [size / 2, size / 2] }); }
-const photoIcon = (img, color, n) => { const z = S.iso ? 56 : 44; return L.divIcon({ className: "", html: `<div class="ph" style="width:${z}px;height:${z}px;border-color:${color};background-image:url('${esc(img).replace(/'/g, "%27")}')">${n > 1 ? `<span>${n}</span>` : ""}</div>`, iconSize: [z, z], iconAnchor: [z / 2, z / 2] }); };
+const photoIcon = (img, color, n) => { const z = S.iso ? 56 : 44; return L.divIcon({ className: "", html: `<div class="ph" style="width:${z}px;height:${z}px;border-color:${color}"><img src="${esc(img)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()">${n > 1 ? `<span>${n}</span>` : ""}</div>`, iconSize: [z, z], iconAnchor: [z / 2, z / 2] }); };
 function buildPoints() {
   const site = S.site;
   S.L.impacts = L.layerGroup();
@@ -260,7 +278,7 @@ function newsPopup(n) {
    <span class="faint">${esc(n.source)} · ${date(n.date)} · ${esc(n.place || "")}${n.precision === "admin1" ? " (region)" : ""}</span><br>${n.hazards.map(hzTag).join("")}${n.elnino ? ' <span class="faint">El Niño</span>' : ""}`;
 }
 function togglePts() {
-  ["impacts", "news", "gdacs", "rapid"].forEach(k => { const l = S.L[k]; if (!l) return; S.pts[k] ? l.addTo(S.map) : S.map.removeLayer(l); });
+  ["impacts", "news", "gdacs", "rapid", "hydro"].forEach(k => { const l = S.L[k]; if (!l) return; S.pts[k] ? l.addTo(S.map) : S.map.removeLayer(l); });
   restyle(); updateLegend();
 }
 
@@ -393,6 +411,8 @@ function renderCountry(iso) {
     ${g.temp ? `<table class="t" style="margin-top:6px"><tr><th>${t("Season")}</th><th class="n">${t("Likely warmer")}</th><th class="n">${t("Likely colder")}</th></tr>${outlook("temp", "hot", "cold")}</table>` : ""}
     ${g.rain ? `<div class="small faint" style="margin:4px 0">${t("Share of land where the NMME forecast gives ≥ 40% to the below- or above-normal tercile.")} <a href="#" class="setmode" data-mode="rain">${t("Show on map")}</a></div>` : ""}
     ${g.sst_max != null ? `<p class="small">${t("Nearby sea, last 7 days")}: ${t("anomaly up to")} <b>${g.sst_max > 0 ? "+" : ""}${g.sst_max}°C</b> (${t("mean")} ${g.sst_mean > 0 ? "+" : ""}${g.sst_mean}°C). <a href="#" class="setmode" data-mode="sst">${t("Show on map")}</a></p>` : ""}
+
+    <p class="small">${t("Where water is now")}: <a href="#" class="setmode" data-mode="flood">${t("satellite flood water, last 3 days")}</a></p>
 
     <div class="sec" id="p-news">${t("Latest news")} <a href="#" class="hint" data-go="news">${fmtN(news.length)} ${t("items")} →</a></div>
     ${news.slice(0, 8).map(n => `<div class="item small">${n.hazards.slice(0, 2).map(hzTag).join("")}<a href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.title)}</a><div class="meta">${esc(n.source)} · ${date(n.date)}${n.place ? " · " + esc(n.place) : ""}</div></div>`).join("") || `<div class="small faint">${t("No news collected yet.")}</div>`}
