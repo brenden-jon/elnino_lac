@@ -1,0 +1,25 @@
+// Interface strings, English -> Spanish. Curated content is in English for now (see UPDATING.md to add Spanish).
+window.ES = {
+  "El Niño 2026–27 · Latin America & the Caribbean": "El Niño 2026–27 · América Latina y el Caribe",
+  "Impact tracker": "Monitor de impactos", "Preliminary and unofficial": "Preliminar y no oficial", "Updated": "Actualizado",
+  "Map": "Mapa", "Losses": "Pérdidas", "Response & financing": "Respuesta y financiamiento", "News & photos": "Noticias y fotos",
+  "Methods & sources": "Métodos y fuentes", "Region": "Región", "← Regional view": "← Vista regional",
+  "Layers": "Capas", "Ocean and forecasts": "Océano y pronósticos", "Live satellite (NASA, NOAA)": "Satélite en vivo (NASA, NOAA)",
+  "Impacts": "Impactos", "None": "Ninguna", "Sea temperature anomaly (7-day)": "Anomalía de temperatura del mar (7 días)",
+  "Rainfall outlook": "Pronóstico de lluvia", "Temperature outlook": "Pronóstico de temperatura",
+  "Flood water, 3-day (VIIRS)": "Agua de inundación, 3 días (VIIRS)", "Rain rate (IMERG)": "Intensidad de lluvia (IMERG)",
+  "Root-zone soil moisture (SMAP)": "Humedad del suelo (SMAP)", "Coral bleaching alert (CRW)": "Alerta de blanqueamiento de coral (CRW)",
+  "Country status": "Estado por país", "Verified impacts": "Impactos verificados", "News (geolocated)": "Noticias (geolocalizadas)",
+  "Disaster alerts (GDACS)": "Alertas de desastre (GDACS)", "Rapid loss estimates": "Estimaciones rápidas de pérdidas",
+  "Emergency declared": "Emergencia declarada", "Impacts reported": "Impactos reportados", "Watch": "Vigilancia",
+  "Where things stand": "Situación actual", "What we don't know yet": "Lo que aún no sabemos", "Countries in emergency": "Países en emergencia",
+  "Ocean state": "Estado del océano", "Weekly Niño indices (°C)": "Índices Niño semanales (°C)",
+  "Outlook": "Perspectiva", "Declarations": "Declaratorias", "Reported impacts": "Impactos reportados",
+  "Money reported so far": "Montos reportados hasta ahora", "Expected losses (model)": "Pérdidas esperadas (modelo)",
+  "Pre-arranged financing": "Financiamiento preacordado", "Delivery-system readiness": "Preparación de sistemas de entrega",
+  "Active World Bank projects (relevant)": "Proyectos activos del Banco Mundial (relevantes)", "Latest news": "Últimas noticias",
+  "Photos from the news": "Fotos de las noticias", "Active alerts (GDACS)": "Alertas activas (GDACS)",
+  "Population": "Población", "GDP": "PIB", "News items": "Noticias",
+  "All countries": "Todos los países", "All hazards": "Todas las amenazas", "Mentions El Niño only": "Solo si menciona El Niño",
+  "With photos only": "Solo con fotos", "Search": "Buscar", "items": "elementos"
+};

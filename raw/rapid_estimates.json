@@ -1,0 +1,95 @@
+{
+ "_note": "Rapid, indicative loss estimates for active El Niño floods. Two independent methods: (A) reported physical damage x unit costs; (B) loss per affected person in the Peru 2017 coastal El Niño, scaled by GDP per capita. Unit costs are planning assumptions (ranges) until replaced with national unit costs or a PDNA. Update the inputs as new official counts arrive, then run scripts/build_data.py.",
+ "unit_costs_usd": {
+  "_scaling": "multiplied by country GDP per capita / 7,000 (clipped 0.6–2.0), World Bank WDI latest year",
+  "home_destroyed": [10000, 25000],
+  "home_affected_repair": [800, 3000],
+  "bridge": [300000, 2000000],
+  "road_km": [50000, 300000],
+  "crop_ha_lost": [800, 2000],
+  "crop_ha_partial_share": [0.3, 0.5],
+  "displaced_person_response": [150, 400]
+ },
+ "analogue": {
+  "name": "Peru 2017 coastal El Niño (Niño Costero)",
+  "loss_usd": [3124000000, 5330000000],
+  "loss_source": "Macroconsult (US$3,124m, conservative) and Maximixe (up to US$5,330m), via RPP and Cooperativa, Mar 2017",
+  "loss_url": "https://rpp.pe/economia/economia/el-nino-costero-danos-ya-suman-s--noticia-1039319",
+  "people": 1782316,
+  "people_source": "INDECI, 4 Jul 2017: damnificados plus afectados",
+  "people_url": "https://www.congreso.gob.pe/Docs/comisiones2017/CEProcesoReconstruccionFenomeno/files/daños_producidos_por_el_niño_costero_-_07-ago-2017.pdf",
+  "gdppc": 6736.17,
+  "gdppc_year": 2017
+ },
+ "events": [
+  {
+   "id": "ecu-coast-2026",
+   "iso3": "ECU",
+   "name": "Ecuador coastal floods (Oct–Dec 2026)",
+   "as_of": "2026-12-22",
+   "lat": -1.4, "lon": -80.0,
+   "inputs": {"people_affected": 350483, "people_displaced": 175588, "homes_affected": 84500, "homes_destroyed": 332, "bridges": 82, "road_km": 100, "crop_ha_lost": 19286, "crop_ha_partial": 12277},
+   "displaced_note": "damnificados (people who lost housing or livelihoods) used as the displaced population",
+   "reported_usd": [{"item": "Sugarcane harvest halted early (may overlap with crop hectares)", "usd": 60800000}],
+   "sources": [
+    {"title": "SNGR via EFE/Infobae, 22 Dec 2026", "url": "https://www.infobae.com/america/agencias/2026/12/22/asciende-a-88-la-cifra-de-fallecidos-por-las-lluvias-asociadas-a-el-nino-en-ecuador/"},
+    {"title": "SNGR crop losses, 10 Dec 2026 (El Productor)", "url": "https://www.elproductor.com/articulo/el-nino-deja-mas-de-19000-hectareas-agricolas-perdidas-en-ecuador"}
+   ],
+   "missing": "Power-sector losses from load shedding, fisheries and shrimp, health-system costs, and indirect losses are not included."
+  },
+  {
+   "id": "pry-river-2026",
+   "iso3": "PRY",
+   "name": "Paraguay and Paraná river floods (Dec 2026)",
+   "as_of": "2026-12-22",
+   "lat": -25.28, "lon": -57.63,
+   "inputs": {"families_affected": 41919, "household_size": [3.5, 4.0], "people_displaced": 55905, "homes_affected_from_families": true, "homes_destroyed_share": [0.02, 0.05], "bridges": 4},
+   "displaced_note": "people in Asunción shelters only (55,905); national displacement is higher",
+   "reported_usd": [],
+   "sources": [
+    {"title": "La Nación (PY), 22 Dec 2026", "url": "https://www.lanacion.com.py/politica/2026/12/22/inundaciones-afectan-a-41919-familias-mientras-el-rio-paraguay-sube-a-868-metros-en-asuncion/"},
+    {"title": "PAHO/WHO Situation Report #3, 20 Dec 2026", "url": "https://www.paho.org/sites/default/files/2026/12/sitrep3el-ninodic201226.pdf"}
+   ],
+   "missing": "Roads, river transport and port disruption, agriculture, and the further rise forecast to 9.5 m in Asunción (26 Dec–5 Jan) are not included. Riverside housing in the bañados is low-value, so the analogue method probably overstates housing loss here."
+  },
+  {
+   "id": "per-north-2026",
+   "iso3": "PER",
+   "name": "Peru north-coast rains (Nov–Dec 2026, early phase)",
+   "as_of": "2026-12-10",
+   "lat": -5.19, "lon": -80.63,
+   "inputs": {"people_affected": 85000, "homes_affected": 2020, "people_displaced": 6000},
+   "displaced_note": "Piura damnificados only",
+   "reported_usd": [],
+   "sources": [
+    {"title": "La República, 10 Dec 2026 (INDECI, Piura)", "url": "https://larepublica.pe/sociedad/2026/12/10/lluvias-por-el-nino-continuan-golpeando-varias-regiones-puentes-destruidos-inundaciones-y-millones-de-personas-en-riesgo-669940"},
+    {"title": "El Comercio live coverage (national affected > 85,000)", "url": "https://elcomercio.pe/peru/en-vivo-lluvias-e-inundaciones-hoy-en-piura-tumbes-cajamarca-chiclayo-y-la-libertad-por-el-fenomeno-el-nino-ver-pronosticos-y-reporte-senamhi-indeci-lbposting-noticia/"}
+   ],
+   "missing": "Counts are two weeks old and the main rainy season (Jan–Apr) has not started; red alerts over Christmas. Fisheries losses are a separate and larger channel."
+  },
+  {
+   "id": "bol-lapaz-2026",
+   "iso3": "BOL",
+   "name": "Northern La Paz floods (Dec 2026)",
+   "as_of": "2026-12-24",
+   "lat": -15.5, "lon": -68.2,
+   "inputs": {"families_affected": 910, "household_size": [4.0, 4.5], "homes_affected_from_families": true, "homes_destroyed_share": [0.05, 0.15], "bridges": 4},
+   "displaced_note": "",
+   "reported_usd": [],
+   "sources": [{"title": "La Tercera, 22 Dec 2026", "url": "https://www.latercera.com/mundo/noticia/inundaciones-dejan-seis-muertos-y-mas-de-910-familias-damnificadas-en-el-norte-de-la-paz-en-bolivia/"}],
+   "missing": "Mining sector disruption, roads, and the separate Altiplano drought (114,048 families) are not included."
+  },
+  {
+   "id": "arg-litoral-2026",
+   "iso3": "ARG",
+   "name": "Argentine Litoral floods (Dec 2026)",
+   "as_of": "2026-12-24",
+   "lat": -27.0, "lon": -58.5,
+   "inputs": {"people_displaced": 10000, "people_affected_per_displaced": [2.0, 4.0], "homes_affected_from_displaced": [3.0, 3.5]},
+   "displaced_note": "evacuated people across six provinces",
+   "reported_usd": [],
+   "sources": [{"title": "Infobae, 23 Dec 2026", "url": "https://www.infobae.com/sociedad/2026/12/23/siguen-los-operativos-por-las-inundaciones-que-golpean-al-litoral-hay-miles-de-evacuados-y-crece-la-preocupacion/"}],
+   "missing": "Agricultural losses in flooded fields are not included; the affected-to-evacuated ratio is an assumption."
+  }
+ ]
+}

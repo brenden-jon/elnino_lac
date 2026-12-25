@@ -1,0 +1,1260 @@
+{
+ "CHL": {
+  "sst_max": 4.6,
+  "sst_mean": 1.9,
+  "rain": [
+   {
+    "season": "DJF",
+    "dry": 66,
+    "wet": 0,
+    "cells": 77
+   },
+   {
+    "season": "JFM",
+    "dry": 47,
+    "wet": 3,
+    "cells": 77
+   },
+   {
+    "season": "FMA",
+    "dry": 51,
+    "wet": 9,
+    "cells": 77
+   }
+  ],
+  "temp": [
+   {
+    "season": "DJF",
+    "cold": 1,
+    "hot": 73,
+    "cells": 77
+   },
+   {
+    "season": "JFM",
+    "cold": 0,
+    "hot": 74,
+    "cells": 77
+   },
+   {
+    "season": "FMA",
+    "cold": 0,
+    "hot": 73,
+    "cells": 77
+   }
+  ]
+ },
+ "BOL": {
+  "sst_max": 4.1,
+  "sst_mean": 3.6,
+  "rain": [
+   {
+    "season": "DJF",
+    "dry": 51,
+    "wet": 0,
+    "cells": 94
+   },
+   {
+    "season": "JFM",
+    "dry": 38,
+    "wet": 1,
+    "cells": 94
+   },
+   {
+    "season": "FMA",
+    "dry": 28,
+    "wet": 0,
+    "cells": 94
+   }
+  ],
+  "temp": [
+   {
+    "season": "DJF",
+    "cold": 0,
+    "hot": 97,
+    "cells": 94
+   },
+   {
+    "season": "JFM",
+    "cold": 0,
+    "hot": 98,
+    "cells": 94
+   },
+   {
+    "season": "FMA",
+    "cold": 0,
+    "hot": 98,
+    "cells": 94
+   }
+  ]
+ },
+ "PER": {
+  "sst_max": 7.3,
+  "sst_mean": 5.5,
+  "rain": [
+   {
+    "season": "DJF",
+    "dry": 16,
+    "wet": 5,
+    "cells": 109
+   },
+   {
+    "season": "JFM",
+    "dry": 28,
+    "wet": 9,
+    "cells": 109
+   },
+   {
+    "season": "FMA",
+    "dry": 15,
+    "wet": 11,
+    "cells": 109
+   }
+  ],
+  "temp": [
+   {
+    "season": "DJF",
+    "cold": 0,
+    "hot": 99,
+    "cells": 109
+   },
+   {
+    "season": "JFM",
+    "cold": 0,
+    "hot": 96,
+    "cells": 109
+   },
+   {
+    "season": "FMA",
+    "cold": 0,
+    "hot": 95,
+    "cells": 109
+   }
+  ]
+ },
+ "ARG": {
+  "sst_max": 6.7,
+  "sst_mean": 1.6,
+  "rain": [
+   {
+    "season": "DJF",
+    "dry": 13,
+    "wet": 64,
+    "cells": 276
+   },
+   {
+    "season": "JFM",
+    "dry": 9,
+    "wet": 38,
+    "cells": 276
+   },
+   {
+    "season": "FMA",
+    "dry": 9,
+    "wet": 50,
+    "cells": 276
+   }
+  ],
+  "temp": [
+   {
+    "season": "DJF",
+    "cold": 35,
+    "hot": 39,
+    "cells": 276
+   },
+   {
+    "season": "JFM",
+    "cold": 20,
+    "hot": 37,
+    "cells": 276
+   },
+   {
+    "season": "FMA",
+    "cold": 25,
+    "hot": 39,
+    "cells": 276
+   }
+  ]
+ },
+ "SUR": {
+  "sst_max": 1.6,
+  "sst_mean": 0.7,
+  "rain": [
+   {
+    "season": "DJF",
+    "dry": 100,
+    "wet": 0,
+    "cells": 11
+   },
+   {
+    "season": "JFM",
+    "dry": 100,
+    "wet": 0,
+    "cells": 11
+   },
+   {
+    "season": "FMA",
+    "dry": 100,
+    "wet": 0,
+    "cells": 11
+   }
+  ],
+  "temp": [
+   {
+    "season": "DJF",
+    "cold": 0,
+    "hot": 73,
+    "cells": 11
+   },
+   {
+    "season": "JFM",
+    "cold": 0,
+    "hot": 73,
+    "cells": 11
+   },
+   {
+    "season": "FMA",
+    "cold": 0,
+    "hot": 73,
+    "cells": 11
+   }
+  ]
+ },
+ "GUY": {
+  "sst_max": 1.6,
+  "sst_mean": 1.0,
+  "rain": [
+   {
+    "season": "DJF",
+    "dry": 100,
+    "wet": 0,
+    "cells": 15
+   },
+   {
+    "season": "JFM",
+    "dry": 100,
+    "wet": 0,
+    "cells": 15
+   },
+   {
+    "season": "FMA",
+    "dry": 100,
+    "wet": 0,
+    "cells": 15
+   }
+  ],
+  "temp": [
+   {
+    "season": "DJF",
+    "cold": 0,
+    "hot": 60,
+    "cells": 15
+   },
+   {
+    "season": "JFM",
+    "cold": 0,
+    "hot": 60,
+    "cells": 15
+   },
+   {
+    "season": "FMA",
+    "cold": 0,
+    "hot": 60,
+    "cells": 15
+   }
+  ]
+ },
+ "CRI": {
+  "sst_max": 3.7,
+  "sst_mean": 2.7,
+  "rain": [
+   {
+    "season": "DJF",
+    "dry": 100,
+    "wet": 0,
+    "cells": 2
+   },
+   {
+    "season": "JFM",
+    "dry": 0,
+    "wet": 0,
+    "cells": 2
+   },
+   {
+    "season": "FMA",
+    "dry": 0,
+    "wet": 0,
+    "cells": 2
+   }
+  ],
+  "temp": [
+   {
+    "season": "DJF",
+    "cold": 0,
+    "hot": 0,
+    "cells": 2
+   },
+   {
+    "season": "JFM",
+    "cold": 0,
+    "hot": 0,
+    "cells": 2
+   },
+   {
+    "season": "FMA",
+    "cold": 0,
+    "hot": 0,
+    "cells": 2
+   }
+  ]
+ },
+ "NIC": {
+  "sst_max": 3.6,
+  "sst_mean": 2.0,
+  "rain": [
+   {
+    "season": "DJF",
+    "dry": 91,
+    "wet": 0,
+    "cells": 11
+   },
+   {
+    "season": "JFM",
+    "dry": 100,
+    "wet": 0,
+    "cells": 11
+   },
+   {
+    "season": "FMA",
+    "dry": 0,
+    "wet": 9,
+    "cells": 11
+   }
+  ],
+  "temp": [
+   {
+    "season": "DJF",
+    "cold": 0,
+    "hot": 64,
+    "cells": 11
+   },
+   {
+    "season": "JFM",
+    "cold": 0,
+    "hot": 55,
+    "cells": 11
+   },
+   {
+    "season": "FMA",
+    "cold": 0,
+    "hot": 64,
+    "cells": 11
+   }
+  ]
+ },
+ "MAF": {
+  "sst_max": 1.8,
+  "sst_mean": 1.5
+ },
+ "SXM": {
+  "sst_max": 1.8,
+  "sst_mean": 1.5
+ },
+ "BRA": {
+  "sst_max": 4.1,
+  "sst_mean": 1.5,
+  "rain": [
+   {
+    "season": "DJF",
+    "dry": 61,
+    "wet": 9,
+    "cells": 706
+   },
+   {
+    "season": "JFM",
+    "dry": 57,
+    "wet": 12,
+    "cells": 706
+   },
+   {
+    "season": "FMA",
+    "dry": 61,
+    "wet": 8,
+    "cells": 706
+   }
+  ],
+  "temp": [
+   {
+    "season": "DJF",
+    "cold": 0,
+    "hot": 90,
+    "cells": 706
+   },
+   {
+    "season": "JFM",
+    "cold": 0,
+    "hot": 90,
+    "cells": 706
+   },
+   {
+    "season": "FMA",
+    "cold": 0,
+    "hot": 88,
+    "cells": 706
+   }
+  ]
+ },
+ "URY": {
+  "sst_max": 6.7,
+  "sst_mean": 2.1,
+  "rain": [
+   {
+    "season": "DJF",
+    "dry": 0,
+    "wet": 100,
+    "cells": 16
+   },
+   {
+    "season": "JFM",
+    "dry": 0,
+    "wet": 62,
+    "cells": 16
+   },
+   {
+    "season": "FMA",
+    "dry": 0,
+    "wet": 100,
+    "cells": 16
+   }
+  ],
+  "temp": [
+   {
+    "season": "DJF",
+    "cold": 12,
+    "hot": 0,
+    "cells": 16
+   },
+   {
+    "season": "JFM",
+    "cold": 6,
+    "hot": 0,
+    "cells": 16
+   },
+   {
+    "season": "FMA",
+    "cold": 38,
+    "hot": 0,
+    "cells": 16
+   }
+  ]
+ },
+ "HTI": {
+  "sst_max": 2.2,
+  "sst_mean": 1.4,
+  "rain": [
+   {
+    "season": "DJF",
+    "dry": 0,
+    "wet": 0,
+    "cells": 1
+   },
+   {
+    "season": "JFM",
+    "dry": 0,
+    "wet": 100,
+    "cells": 1
+   },
+   {
+    "season": "FMA",
+    "dry": 0,
+    "wet": 100,
+    "cells": 1
+   }
+  ],
+  "temp": [
+   {
+    "season": "DJF",
+    "cold": 0,
+    "hot": 0,
+    "cells": 1
+   },
+   {
+    "season": "JFM",
+    "cold": 0,
+    "hot": 0,
+    "cells": 1
+   },
+   {
+    "season": "FMA",
+    "cold": 0,
+    "hot": 0,
+    "cells": 1
+   }
+  ]
+ },
+ "DOM": {
+  "sst_max": 2.2,
+  "sst_mean": 1.6,
+  "rain": [
+   {
+    "season": "DJF",
+    "dry": 0,
+    "wet": 0,
+    "cells": 3
+   },
+   {
+    "season": "JFM",
+    "dry": 0,
+    "wet": 33,
+    "cells": 3
+   },
+   {
+    "season": "FMA",
+    "dry": 0,
+    "wet": 33,
+    "cells": 3
+   }
+  ],
+  "temp": [
+   {
+    "season": "DJF",
+    "cold": 0,
+    "hot": 33,
+    "cells": 3
+   },
+   {
+    "season": "JFM",
+    "cold": 0,
+    "hot": 33,
+    "cells": 3
+   },
+   {
+    "season": "FMA",
+    "cold": 0,
+    "hot": 33,
+    "cells": 3
+   }
+  ]
+ },
+ "SLV": {
+  "sst_max": 3.1,
+  "sst_mean": 2.1,
+  "rain": [
+   {
+    "season": "DJF",
+    "dry": 100,
+    "wet": 0,
+    "cells": 1
+   },
+   {
+    "season": "JFM",
+    "dry": 100,
+    "wet": 0,
+    "cells": 1
+   },
+   {
+    "season": "FMA",
+    "dry": 0,
+    "wet": 0,
+    "cells": 1
+   }
+  ],
+  "temp": [
+   {
+    "season": "DJF",
+    "cold": 0,
+    "hot": 100,
+    "cells": 1
+   },
+   {
+    "season": "JFM",
+    "cold": 0,
+    "hot": 0,
+    "cells": 1
+   },
+   {
+    "season": "FMA",
+    "cold": 0,
+    "hot": 100,
+    "cells": 1
+   }
+  ]
+ },
+ "GTM": {
+  "sst_max": 2.8,
+  "sst_mean": 1.8,
+  "rain": [
+   {
+    "season": "DJF",
+    "dry": 56,
+    "wet": 0,
+    "cells": 9
+   },
+   {
+    "season": "JFM",
+    "dry": 89,
+    "wet": 0,
+    "cells": 9
+   },
+   {
+    "season": "FMA",
+    "dry": 89,
+    "wet": 0,
+    "cells": 9
+   }
+  ],
+  "temp": [
+   {
+    "season": "DJF",
+    "cold": 0,
+    "hot": 100,
+    "cells": 9
+   },
+   {
+    "season": "JFM",
+    "cold": 0,
+    "hot": 89,
+    "cells": 9
+   },
+   {
+    "season": "FMA",
+    "cold": 0,
+    "hot": 89,
+    "cells": 9
+   }
+  ]
+ },
+ "CUB": {
+  "sst_max": 2.7,
+  "sst_mean": 1.3,
+  "rain": [
+   {
+    "season": "DJF",
+    "dry": 0,
+    "wet": 100,
+    "cells": 12
+   },
+   {
+    "season": "JFM",
+    "dry": 0,
+    "wet": 100,
+    "cells": 12
+   },
+   {
+    "season": "FMA",
+    "dry": 0,
+    "wet": 92,
+    "cells": 12
+   }
+  ],
+  "temp": [
+   {
+    "season": "DJF",
+    "cold": 0,
+    "hot": 42,
+    "cells": 12
+   },
+   {
+    "season": "JFM",
+    "cold": 0,
+    "hot": 33,
+    "cells": 12
+   },
+   {
+    "season": "FMA",
+    "cold": 0,
+    "hot": 33,
+    "cells": 12
+   }
+  ]
+ },
+ "HND": {
+  "sst_max": 3.1,
+  "sst_mean": 1.6,
+  "rain": [
+   {
+    "season": "DJF",
+    "dry": 100,
+    "wet": 0,
+    "cells": 9
+   },
+   {
+    "season": "JFM",
+    "dry": 78,
+    "wet": 0,
+    "cells": 9
+   },
+   {
+    "season": "FMA",
+    "dry": 11,
+    "wet": 0,
+    "cells": 9
+   }
+  ],
+  "temp": [
+   {
+    "season": "DJF",
+    "cold": 0,
+    "hot": 33,
+    "cells": 9
+   },
+   {
+    "season": "JFM",
+    "cold": 0,
+    "hot": 0,
+    "cells": 9
+   },
+   {
+    "season": "FMA",
+    "cold": 0,
+    "hot": 22,
+    "cells": 9
+   }
+  ]
+ },
+ "ECU": {
+  "sst_max": 7.3,
+  "sst_mean": 5.1,
+  "rain": [
+   {
+    "season": "DJF",
+    "dry": 25,
+    "wet": 0,
+    "cells": 20
+   },
+   {
+    "season": "JFM",
+    "dry": 25,
+    "wet": 10,
+    "cells": 20
+   },
+   {
+    "season": "FMA",
+    "dry": 0,
+    "wet": 5,
+    "cells": 20
+   }
+  ],
+  "temp": [
+   {
+    "season": "DJF",
+    "cold": 0,
+    "hot": 90,
+    "cells": 20
+   },
+   {
+    "season": "JFM",
+    "cold": 0,
+    "hot": 90,
+    "cells": 20
+   },
+   {
+    "season": "FMA",
+    "cold": 0,
+    "hot": 95,
+    "cells": 20
+   }
+  ]
+ },
+ "COL": {
+  "sst_max": 3.5,
+  "sst_mean": 1.6,
+  "rain": [
+   {
+    "season": "DJF",
+    "dry": 52,
+    "wet": 3,
+    "cells": 97
+   },
+   {
+    "season": "JFM",
+    "dry": 32,
+    "wet": 22,
+    "cells": 97
+   },
+   {
+    "season": "FMA",
+    "dry": 5,
+    "wet": 19,
+    "cells": 97
+   }
+  ],
+  "temp": [
+   {
+    "season": "DJF",
+    "cold": 0,
+    "hot": 87,
+    "cells": 97
+   },
+   {
+    "season": "JFM",
+    "cold": 0,
+    "hot": 90,
+    "cells": 97
+   },
+   {
+    "season": "FMA",
+    "cold": 0,
+    "hot": 85,
+    "cells": 97
+   }
+  ]
+ },
+ "PRY": {
+  "rain": [
+   {
+    "season": "DJF",
+    "dry": 0,
+    "wet": 66,
+    "cells": 35
+   },
+   {
+    "season": "JFM",
+    "dry": 0,
+    "wet": 43,
+    "cells": 35
+   },
+   {
+    "season": "FMA",
+    "dry": 0,
+    "wet": 46,
+    "cells": 35
+   }
+  ],
+  "temp": [
+   {
+    "season": "DJF",
+    "cold": 0,
+    "hot": 100,
+    "cells": 35
+   },
+   {
+    "season": "JFM",
+    "cold": 0,
+    "hot": 83,
+    "cells": 35
+   },
+   {
+    "season": "FMA",
+    "cold": 0,
+    "hot": 74,
+    "cells": 35
+   }
+  ]
+ },
+ "MEX": {
+  "sst_max": 5.4,
+  "sst_mean": 2.0,
+  "rain": [
+   {
+    "season": "DJF",
+    "dry": 38,
+    "wet": 12,
+    "cells": 180
+   },
+   {
+    "season": "JFM",
+    "dry": 63,
+    "wet": 13,
+    "cells": 180
+   },
+   {
+    "season": "FMA",
+    "dry": 63,
+    "wet": 13,
+    "cells": 180
+   }
+  ],
+  "temp": [
+   {
+    "season": "DJF",
+    "cold": 13,
+    "hot": 34,
+    "cells": 180
+   },
+   {
+    "season": "JFM",
+    "cold": 33,
+    "hot": 26,
+    "cells": 180
+   },
+   {
+    "season": "FMA",
+    "cold": 30,
+    "hot": 31,
+    "cells": 180
+   }
+  ]
+ },
+ "BLZ": {
+  "sst_max": 1.8,
+  "sst_mean": 1.5,
+  "rain": [
+   {
+    "season": "DJF",
+    "dry": 100,
+    "wet": 0,
+    "cells": 2
+   },
+   {
+    "season": "JFM",
+    "dry": 100,
+    "wet": 0,
+    "cells": 2
+   },
+   {
+    "season": "FMA",
+    "dry": 100,
+    "wet": 0,
+    "cells": 2
+   }
+  ],
+  "temp": [
+   {
+    "season": "DJF",
+    "cold": 0,
+    "hot": 0,
+    "cells": 2
+   },
+   {
+    "season": "JFM",
+    "cold": 0,
+    "hot": 0,
+    "cells": 2
+   },
+   {
+    "season": "FMA",
+    "cold": 0,
+    "hot": 0,
+    "cells": 2
+   }
+  ]
+ },
+ "PAN": {
+  "sst_max": 3.6,
+  "sst_mean": 1.9,
+  "rain": [
+   {
+    "season": "DJF",
+    "dry": 100,
+    "wet": 0,
+    "cells": 5
+   },
+   {
+    "season": "JFM",
+    "dry": 0,
+    "wet": 0,
+    "cells": 5
+   },
+   {
+    "season": "FMA",
+    "dry": 0,
+    "wet": 100,
+    "cells": 5
+   }
+  ],
+  "temp": [
+   {
+    "season": "DJF",
+    "cold": 0,
+    "hot": 40,
+    "cells": 5
+   },
+   {
+    "season": "JFM",
+    "cold": 0,
+    "hot": 40,
+    "cells": 5
+   },
+   {
+    "season": "FMA",
+    "cold": 0,
+    "hot": 40,
+    "cells": 5
+   }
+  ]
+ },
+ "VEN": {
+  "sst_max": 1.9,
+  "sst_mean": 1.2,
+  "rain": [
+   {
+    "season": "DJF",
+    "dry": 95,
+    "wet": 0,
+    "cells": 76
+   },
+   {
+    "season": "JFM",
+    "dry": 57,
+    "wet": 5,
+    "cells": 76
+   },
+   {
+    "season": "FMA",
+    "dry": 7,
+    "wet": 42,
+    "cells": 76
+   }
+  ],
+  "temp": [
+   {
+    "season": "DJF",
+    "cold": 0,
+    "hot": 72,
+    "cells": 76
+   },
+   {
+    "season": "JFM",
+    "cold": 0,
+    "hot": 79,
+    "cells": 76
+   },
+   {
+    "season": "FMA",
+    "cold": 0,
+    "hot": 82,
+    "cells": 76
+   }
+  ]
+ },
+ "CUW": {
+  "sst_max": 1.9,
+  "sst_mean": 0.9
+ },
+ "ABW": {
+  "sst_max": 1.9,
+  "sst_mean": 1.0
+ },
+ "BHS": {
+  "sst_max": 2.7,
+  "sst_mean": 1.5,
+  "rain": [
+   {
+    "season": "DJF",
+    "dry": 0,
+    "wet": 100,
+    "cells": 1
+   },
+   {
+    "season": "JFM",
+    "dry": 0,
+    "wet": 100,
+    "cells": 1
+   },
+   {
+    "season": "FMA",
+    "dry": 0,
+    "wet": 100,
+    "cells": 1
+   }
+  ],
+  "temp": [
+   {
+    "season": "DJF",
+    "cold": 0,
+    "hot": 100,
+    "cells": 1
+   },
+   {
+    "season": "JFM",
+    "cold": 0,
+    "hot": 100,
+    "cells": 1
+   },
+   {
+    "season": "FMA",
+    "cold": 0,
+    "hot": 100,
+    "cells": 1
+   }
+  ]
+ },
+ "TCA": {
+  "sst_max": 2.0,
+  "sst_mean": 1.5
+ },
+ "TTO": {
+  "sst_max": 1.8,
+  "sst_mean": 1.3
+ },
+ "GRD": {
+  "sst_max": 1.8,
+  "sst_mean": 1.4
+ },
+ "VCT": {
+  "sst_max": 1.6,
+  "sst_mean": 1.4
+ },
+ "BRB": {
+  "sst_max": 1.6,
+  "sst_mean": 1.4
+ },
+ "LCA": {
+  "sst_max": 1.6,
+  "sst_mean": 1.4,
+  "rain": [
+   {
+    "season": "DJF",
+    "dry": 100,
+    "wet": 0,
+    "cells": 1
+   },
+   {
+    "season": "JFM",
+    "dry": 100,
+    "wet": 0,
+    "cells": 1
+   },
+   {
+    "season": "FMA",
+    "dry": 0,
+    "wet": 0,
+    "cells": 1
+   }
+  ],
+  "temp": [
+   {
+    "season": "DJF",
+    "cold": 0,
+    "hot": 100,
+    "cells": 1
+   },
+   {
+    "season": "JFM",
+    "cold": 0,
+    "hot": 100,
+    "cells": 1
+   },
+   {
+    "season": "FMA",
+    "cold": 0,
+    "hot": 100,
+    "cells": 1
+   }
+  ]
+ },
+ "DMA": {
+  "sst_max": 1.6,
+  "sst_mean": 1.4
+ },
+ "MSR": {
+  "sst_max": 1.6,
+  "sst_mean": 1.4
+ },
+ "ATG": {
+  "sst_max": 1.6,
+  "sst_mean": 1.4
+ },
+ "KNA": {
+  "sst_max": 1.6,
+  "sst_mean": 1.4
+ },
+ "VIR": {
+  "sst_max": 2.0,
+  "sst_mean": 1.6
+ },
+ "BLM": {
+  "sst_max": 1.8,
+  "sst_mean": 1.5
+ },
+ "PRI": {
+  "sst_max": 2.0,
+  "sst_mean": 1.6,
+  "rain": [
+   {
+    "season": "DJF",
+    "dry": 50,
+    "wet": 0,
+    "cells": 2
+   },
+   {
+    "season": "JFM",
+    "dry": 0,
+    "wet": 0,
+    "cells": 2
+   },
+   {
+    "season": "FMA",
+    "dry": 0,
+    "wet": 50,
+    "cells": 2
+   }
+  ],
+  "temp": [
+   {
+    "season": "DJF",
+    "cold": 0,
+    "hot": 100,
+    "cells": 2
+   },
+   {
+    "season": "JFM",
+    "cold": 0,
+    "hot": 100,
+    "cells": 2
+   },
+   {
+    "season": "FMA",
+    "cold": 0,
+    "hot": 100,
+    "cells": 2
+   }
+  ]
+ },
+ "AIA": {
+  "sst_max": 1.9,
+  "sst_mean": 1.5
+ },
+ "VGB": {
+  "sst_max": 2.0,
+  "sst_mean": 1.6
+ },
+ "JAM": {
+  "sst_max": 1.6,
+  "sst_mean": 1.3,
+  "rain": [
+   {
+    "season": "DJF",
+    "dry": 100,
+    "wet": 0,
+    "cells": 1
+   },
+   {
+    "season": "JFM",
+    "dry": 0,
+    "wet": 0,
+    "cells": 1
+   },
+   {
+    "season": "FMA",
+    "dry": 0,
+    "wet": 0,
+    "cells": 1
+   }
+  ],
+  "temp": [
+   {
+    "season": "DJF",
+    "cold": 0,
+    "hot": 0,
+    "cells": 1
+   },
+   {
+    "season": "JFM",
+    "cold": 0,
+    "hot": 0,
+    "cells": 1
+   },
+   {
+    "season": "FMA",
+    "cold": 0,
+    "hot": 0,
+    "cells": 1
+   }
+  ]
+ },
+ "CYM": {
+  "sst_max": 1.7,
+  "sst_mean": 1.3
+ }
+}

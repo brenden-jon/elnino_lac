@@ -1,0 +1,478 @@
+{
+ "_note": "Pre-arranged financing by country. Figures are committed or approved amounts in US$ million, not confirmed undrawn balances. TBC = not public. Compiled July 2026 from public project documents, updated with later public announcements. Country teams should verify before operational use.",
+ "_as_of": "2026-12-25",
+ "instruments": {
+  "MEX": {
+   "wb_catddo": "In preparation (Q1 FY27)",
+   "wb_rro": "No",
+   "idb_ccf": "—",
+   "caf": "—",
+   "ccrif": "No",
+   "other": "Cat bonds ~575 (earthquake, named storm)"
+  },
+  "BRA": {
+   "wb_catddo": "None",
+   "wb_rro": "No",
+   "idb_ccf": "—",
+   "caf": "—",
+   "ccrif": "No",
+   "other": "No"
+  },
+  "COL": {
+   "wb_catddo": "Cat DDO IV, 200",
+   "wb_rro": "TBC",
+   "idb_ccf": "400 (first CCF, May 2024)",
+   "caf": "Member; no dedicated line identified",
+   "ccrif": "No",
+   "other": "Cat bond expired 2021"
+  },
+  "PER": {
+   "wb_catddo": "None (P169058 dropped 2019)",
+   "wb_rro": "No",
+   "idb_ccf": "Historical user, TBC",
+   "caf": "~300",
+   "ccrif": "No",
+   "other": "2018 cat bond expired"
+  },
+  "ECU": {
+   "wb_catddo": "200 (first ever, P510158, approved 26 Nov 2025)",
+   "wb_rro": "TBC",
+   "idb_ccf": "Active (2016 payout US$160m)",
+   "caf": "Contingent TBC; US$450m DRM loan approved Mar 2026",
+   "ccrif": "No",
+   "other": "No"
+  },
+  "VEN": {
+   "wb_catddo": "None",
+   "wb_rro": "No",
+   "idb_ccf": "Frozen (arrears)",
+   "caf": "Barred from new approvals",
+   "ccrif": "No",
+   "other": "No"
+  },
+  "BOL": {
+   "wb_catddo": "None",
+   "wb_rro": "No",
+   "idb_ccf": "250 (2024, first ex-ante DRF)",
+   "caf": "~75",
+   "ccrif": "No",
+   "other": "No"
+  },
+  "CHL": {
+   "wb_catddo": "None",
+   "wb_rro": "No",
+   "idb_ccf": "TBC",
+   "caf": "~300",
+   "ccrif": "No",
+   "other": "2018 cat bond expired"
+  },
+  "ARG": {
+   "wb_catddo": "None",
+   "wb_rro": "No",
+   "idb_ccf": "AR-O0016 active, TBC",
+   "caf": "Member",
+   "ccrif": "No",
+   "other": "No"
+  },
+  "URY": {
+   "wb_catddo": "None (ceiling of ~400 unused)",
+   "wb_rro": "No",
+   "idb_ccf": "100 (UR-O1166)",
+   "caf": "Member",
+   "ccrif": "No",
+   "other": "No"
+  },
+  "PRY": {
+   "wb_catddo": "None",
+   "wb_rro": "No",
+   "idb_ccf": "250 (PR-O0006, Nov 2020)",
+   "caf": "300 contingent line (CAF, Dec 2026)",
+   "ccrif": "No",
+   "other": "No"
+  },
+  "GUY": {
+   "wb_catddo": "None",
+   "wb_rro": "No",
+   "idb_ccf": "TBC",
+   "caf": "—",
+   "ccrif": "No",
+   "other": "No"
+  },
+  "SUR": {
+   "wb_catddo": "None",
+   "wb_rro": "No",
+   "idb_ccf": "TBC",
+   "caf": "—",
+   "ccrif": "No",
+   "other": "No"
+  },
+  "GTM": {
+   "wb_catddo": "430 (pending Congress)",
+   "wb_rro": "No",
+   "idb_ccf": "TBC",
+   "caf": "—",
+   "ccrif": "Yes (TC, XSR)",
+   "other": "No"
+  },
+  "HND": {
+   "wb_catddo": "119 (+2nd in preparation)",
+   "wb_rro": "Yes (Dec 2024)",
+   "idb_ccf": "TBC",
+   "caf": "—",
+   "ccrif": "Yes (XSR)",
+   "other": "No"
+  },
+  "SLV": {
+   "wb_catddo": "100 (tranche within 350 DPF)",
+   "wb_rro": "Yes",
+   "idb_ccf": "TBC",
+   "caf": "—",
+   "ccrif": "No",
+   "other": "No"
+  },
+  "NIC": {
+   "wb_catddo": "None (no WB approvals since 2018)",
+   "wb_rro": "No",
+   "idb_ccf": "TBC",
+   "caf": "—",
+   "ccrif": "Yes (TC, XSR)",
+   "other": "No"
+  },
+  "CRI": {
+   "wb_catddo": "~160 undrawn + 200 SRM DPL-DDO",
+   "wb_rro": "Yes (not yet effective)",
+   "idb_ccf": "TBC",
+   "caf": "—",
+   "ccrif": "No",
+   "other": "No"
+  },
+  "PAN": {
+   "wb_catddo": "100 (P174191, Mar 2022)",
+   "wb_rro": "Yes",
+   "idb_ccf": "TBC",
+   "caf": "—",
+   "ccrif": "Yes (XSR)",
+   "other": "No"
+  },
+  "BLZ": {
+   "wb_catddo": "20",
+   "wb_rro": "No",
+   "idb_ccf": "TBC",
+   "caf": "—",
+   "ccrif": "Yes (TC, XSR, EQ)",
+   "other": "No"
+  }
+ },
+ "readiness": {
+  "MEX": {
+   "drm": "Weak",
+   "drm_mdb": "No",
+   "sp": "Adequate",
+   "sp_mdb": "No",
+   "agri": "Weak",
+   "agri_mdb": "No",
+   "water": "Absent",
+   "water_mdb": "No",
+   "energy": "Absent",
+   "energy_mdb": "No",
+   "other": "Sovereign risk transfer: Adequate",
+   "confidence": "Medium to high"
+  },
+  "GTM": {
+   "drm": "Weak",
+   "drm_mdb": "No",
+   "sp": "Adequate",
+   "sp_mdb": "No",
+   "agri": "Adequate",
+   "agri_mdb": "No",
+   "water": "Absent",
+   "water_mdb": "No",
+   "energy": "Absent",
+   "energy_mdb": "No",
+   "other": "—",
+   "confidence": "Medium"
+  },
+  "BLZ": {
+   "drm": "Weak",
+   "drm_mdb": "Yes",
+   "sp": "Adequate",
+   "sp_mdb": "No",
+   "agri": "Weak",
+   "agri_mdb": "No",
+   "water": "Absent",
+   "water_mdb": "Partial",
+   "energy": "Absent",
+   "energy_mdb": "No",
+   "other": "Sovereign risk transfer: Adequate",
+   "confidence": "Medium to high"
+  },
+  "HND": {
+   "drm": "Weak",
+   "drm_mdb": "No",
+   "sp": "Adequate",
+   "sp_mdb": "Yes",
+   "agri": "Weak",
+   "agri_mdb": "No",
+   "water": "Absent",
+   "water_mdb": "No",
+   "energy": "Absent",
+   "energy_mdb": "No",
+   "other": "—",
+   "confidence": "High on FONAPRE, the SINAGER Law outcome and the World Bank portfolio, all taken from Bank project documents rather than secondary reporting"
+  },
+  "SLV": {
+   "drm": "Weak",
+   "drm_mdb": "No",
+   "sp": "Weak",
+   "sp_mdb": "Yes",
+   "agri": "Weak",
+   "agri_mdb": "No",
+   "water": "Absent",
+   "water_mdb": "No",
+   "energy": "Adequate",
+   "energy_mdb": "No",
+   "other": "—",
+   "confidence": "Medium to high"
+  },
+  "NIC": {
+   "drm": "Unknown",
+   "drm_mdb": "No",
+   "sp": "Weak",
+   "sp_mdb": "No",
+   "agri": "Weak",
+   "agri_mdb": "No",
+   "water": "Absent",
+   "water_mdb": "No",
+   "energy": "Absent",
+   "energy_mdb": "No",
+   "other": "—",
+   "confidence": "Low, and that is the correct grade rather than a gap to be filled"
+  },
+  "CRI": {
+   "drm": "Strong",
+   "drm_mdb": "Yes",
+   "sp": "Strong",
+   "sp_mdb": "No",
+   "agri": "Adequate",
+   "agri_mdb": "No",
+   "water": "Weak",
+   "water_mdb": "No",
+   "energy": "Absent",
+   "energy_mdb": "No",
+   "other": "—",
+   "confidence": "High"
+  },
+  "PAN": {
+   "drm": "Absent",
+   "drm_mdb": "No",
+   "sp": "Adequate",
+   "sp_mdb": "Yes",
+   "agri": "Adequate",
+   "agri_mdb": "No",
+   "water": "Weak",
+   "water_mdb": "No",
+   "energy": "Adequate",
+   "energy_mdb": "No",
+   "other": "Sovereign savings: Weak",
+   "confidence": "Medium"
+  },
+  "COL": {
+   "drm": "Weak",
+   "drm_mdb": "No",
+   "sp": "Adequate",
+   "sp_mdb": "Partial",
+   "agri": "Adequate",
+   "agri_mdb": "No",
+   "water": "Weak",
+   "water_mdb": "No",
+   "energy": "Weak",
+   "energy_mdb": "No",
+   "other": "Reconstruction vehicle: Unknown",
+   "confidence": "Medium to high"
+  },
+  "VEN": {
+   "drm": "Unknown",
+   "drm_mdb": "No",
+   "sp": "Unknown",
+   "sp_mdb": "No",
+   "agri": "Unknown",
+   "agri_mdb": "No",
+   "water": "Unknown",
+   "water_mdb": "No",
+   "energy": "Weak",
+   "energy_mdb": "No",
+   "other": "—",
+   "confidence": "Low, driven by the near-total absence of published fiscal and programme data rather than by shallow searching"
+  },
+  "ECU": {
+   "drm": "Weak",
+   "drm_mdb": "No",
+   "sp": "Adequate",
+   "sp_mdb": "Yes",
+   "agri": "Weak",
+   "agri_mdb": "No",
+   "water": "Absent",
+   "water_mdb": "No",
+   "energy": "Weak",
+   "energy_mdb": "No",
+   "other": "—",
+   "confidence": "Medium to high for social protection and the DRM instruments, medium for agriculture and energy"
+  },
+  "PER": {
+   "drm": "Adequate",
+   "drm_mdb": "No",
+   "sp": "Adequate",
+   "sp_mdb": "Yes",
+   "agri": "Adequate",
+   "agri_mdb": "No",
+   "water": "Weak",
+   "water_mdb": "No",
+   "energy": "Absent",
+   "energy_mdb": "No",
+   "other": "Contingent framework: Adequate",
+   "confidence": "Medium to high"
+  },
+  "BOL": {
+   "drm": "Weak",
+   "drm_mdb": "Yes",
+   "sp": "Adequate",
+   "sp_mdb": "Yes",
+   "agri": "Weak",
+   "agri_mdb": "No",
+   "water": "Absent",
+   "water_mdb": "Partial",
+   "energy": "Weak",
+   "energy_mdb": "No",
+   "other": "—",
+   "confidence": "Medium to high"
+  },
+  "BRA": {
+   "drm": "Adequate",
+   "drm_mdb": "No",
+   "sp": "Strong",
+   "sp_mdb": "Yes",
+   "agri": "Strong",
+   "agri_mdb": "No",
+   "water": "Adequate",
+   "water_mdb": "No",
+   "energy": "Strong",
+   "energy_mdb": "No",
+   "other": "Subnational: Unknown",
+   "confidence": "Medium to high"
+  },
+  "PRY": {
+   "drm": "Unknown",
+   "drm_mdb": "No",
+   "sp": "Adequate",
+   "sp_mdb": "No",
+   "agri": "Absent",
+   "agri_mdb": "No",
+   "water": "Absent",
+   "water_mdb": "No",
+   "energy": "Absent",
+   "energy_mdb": "No",
+   "other": "—",
+   "confidence": "Medium"
+  },
+  "URY": {
+   "drm": "Weak",
+   "drm_mdb": "Partial",
+   "sp": "Strong",
+   "sp_mdb": "No",
+   "agri": "Adequate",
+   "agri_mdb": "Partial",
+   "water": "Weak",
+   "water_mdb": "No",
+   "energy": "Adequate",
+   "energy_mdb": "No",
+   "other": "—",
+   "confidence": "Medium"
+  },
+  "ARG": {
+   "drm": "Weak",
+   "drm_mdb": "No",
+   "sp": "Strong",
+   "sp_mdb": "Yes",
+   "agri": "Weak",
+   "agri_mdb": "No",
+   "water": "Absent",
+   "water_mdb": "No",
+   "energy": "Adequate",
+   "energy_mdb": "Yes",
+   "other": "—",
+   "confidence": "Medium to high"
+  },
+  "CHL": {
+   "drm": "Adequate",
+   "drm_mdb": "Yes",
+   "sp": "Strong",
+   "sp_mdb": "Yes",
+   "agri": "Adequate",
+   "agri_mdb": "Yes",
+   "water": "Weak",
+   "water_mdb": "Partial",
+   "energy": "Adequate",
+   "energy_mdb": "No",
+   "other": "Sovereign fund: Strong",
+   "confidence": "Medium to high"
+  }
+ },
+ "events": [
+  {
+   "date": "2026-12-13",
+   "iso3": "ECU",
+   "kind": "trigger",
+   "text": "A national emergency was declared on 13 Dec. Under the Ecuador DRM DPF with Cat DDO (P510158, US$200m), an emergency declaration is the drawdown trigger. No drawdown had been reported publicly by 25 Dec.",
+   "url": "https://www.bancomundial.org/es/news/press-release/2025/11/26/world-bank-supports-economic-reform-agenda-and-disaster-risk-management-efforts-in-ecuador"
+  },
+  {
+   "date": "2026-12-23",
+   "iso3": "PRY",
+   "kind": "response",
+   "text": "CAF: humanitarian grant of up to US$250,000, US$25m for SMEs via AFD, and a reminder that Paraguay holds a US$300m contingent credit line.",
+   "url": "https://www.abc.com.py/economia/2026/12/23/caf-anuncia-ayuda-humanitaria-de-hasta-us-250000-para-damnificados/"
+  },
+  {
+   "date": "2026-12-17",
+   "iso3": "PRY",
+   "kind": "context",
+   "text": "A World Bank US$150m DPF (growth and jobs) approved by government. It is not an emergency operation.",
+   "url": "https://www.lanacion.com.py/negocios/2026/12/17/gobierno-aprueba-un-prestamo-de-usd-150-millones-del-banco-mundial-para-impulsar-el-empleo/"
+  },
+  {
+   "date": "2026-12-25",
+   "iso3": "PER",
+   "kind": "government",
+   "text": "DU 026-2026: extraordinary economic measures for districts under emergency, valid to end-2027, including an emergency housing rental bonus.",
+   "url": "https://www.notiperu.com.pe/peru/noticia-peru-gobierno-aprueba-medidas-economicas-extraordinarias-nino-fines-2027-20261225125449.html"
+  },
+  {
+   "date": "2026-12-25",
+   "iso3": "ARG",
+   "kind": "government",
+   "text": "Federal government transferred almost ARS 20,000 million to five provinces for the floods.",
+   "url": "https://www.infobae.com/economia/2026/12/25/el-gobierno-giro-casi-20000-millones-a-cinco-provincias-para-enfrentar-las-inundaciones/"
+  },
+  {
+   "date": "2026-09-10",
+   "iso3": "PER",
+   "kind": "government",
+   "text": "The 2027 budget bill includes S/2,489 million to address El Niño.",
+   "url": "https://elcomercio.pe/economia/ejecutivo-anuncia-s2489-millones-para-afrontar-el-fenomeno-de-el-nino-en-proyecto-de-presupuesto-publico-2027-noticia/"
+  },
+  {
+   "date": "2026-10-07",
+   "iso3": "SLV",
+   "kind": "government",
+   "text": "National drought emergency; about US$30m committed to the response.",
+   "url": ""
+  },
+  {
+   "date": "2026-03-01",
+   "iso3": "ECU",
+   "kind": "context",
+   "text": "CAF approved US$450m for security and disaster-response capacity.",
+   "url": "https://www.caf.com/es/actualidad/noticias/caf-aprueba-usd-450-millones-para-fortalecer-la-seguridad-y-la-capacidad-de-respuesta-ante-desastres-naturales-en-ecuador/"
+  }
+ ]
+}

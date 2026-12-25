@@ -1,0 +1,312 @@
+{
+ "source": "World Bank WDI API (NY.GDP.MKTP.CD, NY.GDP.PCAP.CD, SP.POP.TOTL), latest year available",
+ "retrieved": "2026-12-25",
+ "data": {
+  "ARG": {
+   "gdp": 685206867644.0,
+   "gdp_year": 2025,
+   "gdppc": 14944.08,
+   "gdppc_year": 2025,
+   "gdppc_2017": 14532.5,
+   "pop": 45851378,
+   "pop_year": 2025
+  },
+  "ATG": {
+   "gdp": 2249425926.0,
+   "gdp_year": 2025,
+   "gdppc": 23876.97,
+   "gdppc_year": 2025,
+   "gdppc_2017": 16965.73,
+   "pop": 94209,
+   "pop_year": 2025
+  },
+  "BHS": {
+   "gdp": 17218700000,
+   "gdp_year": 2025,
+   "gdppc": 42722.8,
+   "gdppc_year": 2025,
+   "gdppc_2017": 31901.35,
+   "pop": 403033,
+   "pop_year": 2025
+  },
+  "BLZ": {
+   "gdp": 3334451638.0,
+   "gdp_year": 2025,
+   "gdppc": 7884.28,
+   "gdppc_year": 2025,
+   "gdppc_2017": 6071.24,
+   "pop": 422924,
+   "pop_year": 2025
+  },
+  "BOL": {
+   "gdp": 64768947525.0,
+   "gdp_year": 2025,
+   "gdppc": 5147.81,
+   "gdppc_year": 2025,
+   "gdppc_2017": 4048.4,
+   "pop": 12581843,
+   "pop_year": 2025
+  },
+  "BRA": {
+   "gdp": 2279920092492.0,
+   "gdp_year": 2025,
+   "gdppc": 10713.29,
+   "gdppc_year": 2025,
+   "gdppc_2017": 10080.51,
+   "pop": 212812405,
+   "pop_year": 2025
+  },
+  "BRB": {
+   "gdp": 8016550000,
+   "gdp_year": 2025,
+   "gdppc": 28364.82,
+   "gdppc_year": 2025,
+   "gdppc_2017": 20870.76,
+   "pop": 282623,
+   "pop_year": 2025
+  },
+  "CHL": {
+   "gdp": 357371159575.0,
+   "gdp_year": 2025,
+   "gdppc": 17994.59,
+   "gdppc_year": 2025,
+   "gdppc_2017": 14879.91,
+   "pop": 19859921,
+   "pop_year": 2025
+  },
+  "COL": {
+   "gdp": 457095462916.0,
+   "gdp_year": 2025,
+   "gdppc": 8555.73,
+   "gdppc_year": 2025,
+   "gdppc_2017": 6479.53,
+   "pop": 53425635,
+   "pop_year": 2025
+  },
+  "CRI": {
+   "gdp": 102904921157.0,
+   "gdp_year": 2025,
+   "gdppc": 19970.1,
+   "gdppc_year": 2025,
+   "gdppc_2017": 12317.09,
+   "pop": 5152950,
+   "pop_year": 2025
+  },
+  "CUB": {
+   "gdp": 107352000000,
+   "gdp_year": 2020,
+   "gdppc": 9605.28,
+   "gdppc_year": 2020,
+   "gdppc_2017": 8610.61,
+   "pop": 10937203,
+   "pop_year": 2025
+  },
+  "DMA": {
+   "gdp": 738200000,
+   "gdp_year": 2025,
+   "gdppc": 11206.75,
+   "gdppc_year": 2025,
+   "gdppc_2017": 8224.65,
+   "pop": 65871,
+   "pop_year": 2025
+  },
+  "DOM": {
+   "gdp": 127407463759.0,
+   "gdp_year": 2025,
+   "gdppc": 11059.21,
+   "gdppc_year": 2025,
+   "gdppc_2017": 7412.72,
+   "pop": 11520487,
+   "pop_year": 2025
+  },
+  "ECU": {
+   "gdp": 130320560400,
+   "gdp_year": 2025,
+   "gdppc": 7125.28,
+   "gdppc_year": 2025,
+   "gdppc_2017": 6233.32,
+   "pop": 18289896,
+   "pop_year": 2025
+  },
+  "GRD": {
+   "gdp": 1460345626.0,
+   "gdp_year": 2025,
+   "gdppc": 12449.35,
+   "gdppc_year": 2025,
+   "gdppc_2017": 9751.43,
+   "pop": 117303,
+   "pop_year": 2025
+  },
+  "GTM": {
+   "gdp": 123306008821.0,
+   "gdp_year": 2025,
+   "gdppc": 6598.18,
+   "gdppc_year": 2025,
+   "gdppc_2017": 4325.0,
+   "pop": 18687881,
+   "pop_year": 2025
+  },
+  "GUY": {
+   "gdp": 26764944844.0,
+   "gdp_year": 2025,
+   "gdppc": 32016.02,
+   "gdppc_year": 2025,
+   "gdppc_2017": 6178.67,
+   "pop": 835986,
+   "pop_year": 2025
+  },
+  "HND": {
+   "gdp": 39601409103.0,
+   "gdp_year": 2025,
+   "gdppc": 3598.21,
+   "gdppc_year": 2025,
+   "gdppc_2017": 2413.01,
+   "pop": 11005850,
+   "pop_year": 2025
+  },
+  "HTI": {
+   "gdp": 32077278491.0,
+   "gdp_year": 2025,
+   "gdppc": 2694.19,
+   "gdppc_year": 2025,
+   "gdppc_2017": 1395.24,
+   "pop": 11906095,
+   "pop_year": 2025
+  },
+  "JAM": {
+   "gdp": 22704903218.0,
+   "gdp_year": 2025,
+   "gdppc": 8002.92,
+   "gdppc_year": 2025,
+   "gdppc_2017": 5605.43,
+   "pop": 2837077,
+   "pop_year": 2025
+  },
+  "KNA": {
+   "gdp": 1173518519.0,
+   "gdp_year": 2025,
+   "gdppc": 25009.99,
+   "gdppc_year": 2025,
+   "gdppc_2017": 22464.99,
+   "pop": 46922,
+   "pop_year": 2025
+  },
+  "LCA": {
+   "gdp": 2656448148.0,
+   "gdp_year": 2025,
+   "gdppc": 14745.84,
+   "gdppc_year": 2025,
+   "gdppc_2017": 11340.67,
+   "pop": 180149,
+   "pop_year": 2025
+  },
+  "MEX": {
+   "gdp": 1835039399230.0,
+   "gdp_year": 2025,
+   "gdppc": 13907.41,
+   "gdppc_year": 2025,
+   "gdppc_2017": 9649.28,
+   "pop": 131946900,
+   "pop_year": 2025
+  },
+  "NIC": {
+   "gdp": 22237175864.0,
+   "gdp_year": 2025,
+   "gdppc": 3173.34,
+   "gdppc_year": 2025,
+   "gdppc_2017": 2182.61,
+   "pop": 7007502,
+   "pop_year": 2025
+  },
+  "PAN": {
+   "gdp": 90698788153.0,
+   "gdp_year": 2025,
+   "gdppc": 19841.4,
+   "gdppc_year": 2025,
+   "gdppc_2017": 15694.63,
+   "pop": 4571189,
+   "pop_year": 2025
+  },
+  "PER": {
+   "gdp": 334854659182.0,
+   "gdp_year": 2025,
+   "gdppc": 9684.41,
+   "gdppc_year": 2025,
+   "gdppc_2017": 6736.17,
+   "pop": 34576665,
+   "pop_year": 2025
+  },
+  "PRI": {
+   "gdp": 129368484000,
+   "gdp_year": 2025,
+   "gdppc": 40620.15,
+   "gdppc_year": 2025,
+   "gdppc_2017": 30328.48,
+   "pop": 3184835,
+   "pop_year": 2025
+  },
+  "PRY": {
+   "gdp": 49278227554.0,
+   "gdp_year": 2025,
+   "gdppc": 7026.62,
+   "gdppc_year": 2025,
+   "gdppc_2017": 6152.27,
+   "pop": 7013078,
+   "pop_year": 2025
+  },
+  "SLV": {
+   "gdp": 36708110000,
+   "gdp_year": 2025,
+   "gdppc": 5766.73,
+   "gdppc_year": 2025,
+   "gdppc_2017": 4020.13,
+   "pop": 6365503,
+   "pop_year": 2025
+  },
+  "SUR": {
+   "gdp": 4745177947.0,
+   "gdp_year": 2025,
+   "gdppc": 7416.08,
+   "gdppc_year": 2025,
+   "gdppc_2017": 6049.52,
+   "pop": 639850,
+   "pop_year": 2025
+  },
+  "TTO": {
+   "gdp": 25925646607.0,
+   "gdp_year": 2025,
+   "gdppc": 18954.77,
+   "gdppc_year": 2025,
+   "gdppc_2017": 17569.43,
+   "pop": 1367764,
+   "pop_year": 2025
+  },
+  "URY": {
+   "gdp": 85346772166.0,
+   "gdp_year": 2025,
+   "gdppc": 25215.55,
+   "gdppc_year": 2025,
+   "gdppc_2017": 19184.66,
+   "pop": 3384688,
+   "pop_year": 2025
+  },
+  "VCT": {
+   "gdp": 1195514815.0,
+   "gdp_year": 2025,
+   "gdppc": 11964.24,
+   "gdppc_year": 2025,
+   "gdppc_2017": 7988.04,
+   "pop": 99924,
+   "pop_year": 2025
+  },
+  "VEN": {
+   "gdp": 99661244156.0,
+   "gdp_year": 2025,
+   "gdppc": 3494.81,
+   "gdppc_year": 2025,
+   "gdppc_2017": 3795.15,
+   "pop": 28516896,
+   "pop_year": 2025
+  }
+ }
+}

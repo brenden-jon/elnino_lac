@@ -1,0 +1,809 @@
+{
+ "CHL": {
+  "en": "Chile",
+  "es": "Chile",
+  "pt": "Chile",
+  "fr": null,
+  "alt": [],
+  "gl": "CL",
+  "q": [
+   [
+    "es",
+    "\"El Niño\" Chile"
+   ],
+   [
+    "es",
+    "(inundaciones OR lluvias OR deslizamientos OR huaicos) Chile"
+   ],
+   [
+    "es",
+    "(sequía OR \"déficit hídrico\" OR racionamiento OR \"escasez de agua\") Chile"
+   ],
+   [
+    "es",
+    "(pesca OR anchoveta OR \"temperatura del mar\" OR oleaje) Chile"
+   ]
+  ],
+  "iso2": "CL"
+ },
+ "BOL": {
+  "en": "Bolivia",
+  "es": "Bolivia",
+  "pt": "Bolívia",
+  "fr": null,
+  "alt": [
+   "Bolivia"
+  ],
+  "gl": "BO",
+  "q": [
+   [
+    "es",
+    "\"El Niño\" Bolivia"
+   ],
+   [
+    "es",
+    "(inundaciones OR lluvias OR deslizamientos OR huaicos) Bolivia"
+   ],
+   [
+    "es",
+    "(sequía OR \"déficit hídrico\" OR racionamiento OR \"escasez de agua\") Bolivia"
+   ]
+  ],
+  "iso2": "BO"
+ },
+ "PER": {
+  "en": "Peru",
+  "es": "Perú",
+  "pt": "Peru",
+  "fr": null,
+  "alt": [
+   "Peru"
+  ],
+  "gl": "PE",
+  "q": [
+   [
+    "es",
+    "\"El Niño\" Perú"
+   ],
+   [
+    "es",
+    "(inundaciones OR lluvias OR deslizamientos OR huaicos) Perú"
+   ],
+   [
+    "es",
+    "(sequía OR \"déficit hídrico\" OR racionamiento OR \"escasez de agua\") Perú"
+   ],
+   [
+    "es",
+    "(pesca OR anchoveta OR \"temperatura del mar\" OR oleaje) Perú"
+   ]
+  ],
+  "iso2": "PE"
+ },
+ "ARG": {
+  "en": "Argentina",
+  "es": "Argentina",
+  "pt": "Argentina",
+  "fr": null,
+  "alt": [],
+  "gl": "AR",
+  "q": [
+   [
+    "es",
+    "\"El Niño\" Argentina"
+   ],
+   [
+    "es",
+    "(inundaciones OR lluvias OR deslizamientos OR huaicos) Argentina"
+   ],
+   [
+    "es",
+    "(sequía OR \"déficit hídrico\" OR racionamiento OR \"escasez de agua\") Argentina"
+   ]
+  ],
+  "iso2": "AR"
+ },
+ "SUR": {
+  "en": "Suriname",
+  "es": "Surinam",
+  "pt": "Suriname",
+  "fr": null,
+  "alt": [],
+  "gl": "US",
+  "q": [
+   [
+    "en",
+    "\"El Niño\" Suriname"
+   ],
+   [
+    "en",
+    "(drought OR flooding OR \"water shortage\" OR \"coral bleaching\") Suriname"
+   ]
+  ],
+  "iso2": "SR"
+ },
+ "GUY": {
+  "en": "Guyana",
+  "es": "Guyana",
+  "pt": "Guiana",
+  "fr": null,
+  "alt": [],
+  "gl": "US",
+  "q": [
+   [
+    "en",
+    "\"El Niño\" Guyana"
+   ],
+   [
+    "en",
+    "(drought OR flooding OR \"water shortage\" OR \"coral bleaching\") Guyana"
+   ]
+  ],
+  "iso2": "GY"
+ },
+ "CRI": {
+  "en": "Costa Rica",
+  "es": "Costa Rica",
+  "pt": "Costa Rica",
+  "fr": null,
+  "alt": [],
+  "gl": "CR",
+  "q": [
+   [
+    "es",
+    "\"El Niño\" Costa Rica"
+   ],
+   [
+    "es",
+    "(inundaciones OR lluvias OR deslizamientos OR huaicos) Costa Rica"
+   ],
+   [
+    "es",
+    "(sequía OR \"déficit hídrico\" OR racionamiento OR \"escasez de agua\") Costa Rica"
+   ]
+  ],
+  "iso2": "CR"
+ },
+ "NIC": {
+  "en": "Nicaragua",
+  "es": "Nicaragua",
+  "pt": "Nicarágua",
+  "fr": null,
+  "alt": [],
+  "gl": "NI",
+  "q": [
+   [
+    "es",
+    "\"El Niño\" Nicaragua"
+   ],
+   [
+    "es",
+    "(inundaciones OR lluvias OR deslizamientos OR huaicos) Nicaragua"
+   ],
+   [
+    "es",
+    "(sequía OR \"déficit hídrico\" OR racionamiento OR \"escasez de agua\") Nicaragua"
+   ],
+   [
+    "es",
+    "(\"Corredor Seco\" OR \"inseguridad alimentaria\" OR cosechas) Nicaragua"
+   ]
+  ],
+  "iso2": "NI"
+ },
+ "BRA": {
+  "en": "Brazil",
+  "es": "Brasil",
+  "pt": "Brasil",
+  "fr": null,
+  "alt": [
+   "Brasil",
+   "Brazil"
+  ],
+  "gl": "BR",
+  "q": [
+   [
+    "pt",
+    "\"El Niño\" Brasil"
+   ],
+   [
+    "pt",
+    "(enchentes OR chuvas OR alagamentos) \"El Niño\""
+   ],
+   [
+    "pt",
+    "(seca OR estiagem) (Amazônia OR Nordeste OR \"Rio Negro\")"
+   ],
+   [
+    "pt",
+    "(safra OR trigo OR soja) \"El Niño\""
+   ]
+  ],
+  "iso2": "BR"
+ },
+ "URY": {
+  "en": "Uruguay",
+  "es": "Uruguay",
+  "pt": "Uruguai",
+  "fr": null,
+  "alt": [],
+  "gl": "UY",
+  "q": [
+   [
+    "es",
+    "\"El Niño\" Uruguay"
+   ],
+   [
+    "es",
+    "(inundaciones OR lluvias OR deslizamientos OR huaicos) Uruguay"
+   ],
+   [
+    "es",
+    "(sequía OR \"déficit hídrico\" OR racionamiento OR \"escasez de agua\") Uruguay"
+   ]
+  ],
+  "iso2": "UY"
+ },
+ "HTI": {
+  "en": "Haiti",
+  "es": "Haití",
+  "pt": "Haiti",
+  "fr": "Haïti",
+  "alt": [
+   "Haiti",
+   "Haïti"
+  ],
+  "gl": "US",
+  "q": [
+   [
+    "fr",
+    "\"El Niño\" Haïti"
+   ],
+   [
+    "fr",
+    "(sécheresse OR inondations) Haïti"
+   ],
+   [
+    "en",
+    "Haiti (drought OR flooding OR \"El Niño\")"
+   ]
+  ],
+  "iso2": "HT"
+ },
+ "DOM": {
+  "en": "Dominican Republic",
+  "es": "República Dominicana",
+  "pt": "República Dominicana",
+  "fr": null,
+  "alt": [
+   "Dominicana",
+   "RD"
+  ],
+  "gl": "DO",
+  "q": [
+   [
+    "es",
+    "\"El Niño\" República Dominicana"
+   ],
+   [
+    "es",
+    "(inundaciones OR lluvias OR deslizamientos OR huaicos) República Dominicana"
+   ],
+   [
+    "es",
+    "(sequía OR \"déficit hídrico\" OR racionamiento OR \"escasez de agua\") República Dominicana"
+   ]
+  ],
+  "iso2": "DO"
+ },
+ "SLV": {
+  "en": "El Salvador",
+  "es": "El Salvador",
+  "pt": "El Salvador",
+  "fr": null,
+  "alt": [
+   "Salvador"
+  ],
+  "gl": "SV",
+  "q": [
+   [
+    "es",
+    "\"El Niño\" El Salvador"
+   ],
+   [
+    "es",
+    "(inundaciones OR lluvias OR deslizamientos OR huaicos) El Salvador"
+   ],
+   [
+    "es",
+    "(sequía OR \"déficit hídrico\" OR racionamiento OR \"escasez de agua\") El Salvador"
+   ],
+   [
+    "es",
+    "(\"Corredor Seco\" OR \"inseguridad alimentaria\" OR cosechas) El Salvador"
+   ]
+  ],
+  "iso2": "SV"
+ },
+ "GTM": {
+  "en": "Guatemala",
+  "es": "Guatemala",
+  "pt": "Guatemala",
+  "fr": null,
+  "alt": [],
+  "gl": "GT",
+  "q": [
+   [
+    "es",
+    "\"El Niño\" Guatemala"
+   ],
+   [
+    "es",
+    "(inundaciones OR lluvias OR deslizamientos OR huaicos) Guatemala"
+   ],
+   [
+    "es",
+    "(sequía OR \"déficit hídrico\" OR racionamiento OR \"escasez de agua\") Guatemala"
+   ],
+   [
+    "es",
+    "(\"Corredor Seco\" OR \"inseguridad alimentaria\" OR cosechas) Guatemala"
+   ]
+  ],
+  "iso2": "GT"
+ },
+ "CUB": {
+  "en": "Cuba",
+  "es": "Cuba",
+  "pt": "Cuba",
+  "fr": null,
+  "alt": [],
+  "gl": "CU",
+  "q": [
+   [
+    "es",
+    "\"El Niño\" Cuba"
+   ],
+   [
+    "es",
+    "(inundaciones OR lluvias OR deslizamientos OR huaicos) Cuba"
+   ],
+   [
+    "es",
+    "(sequía OR \"déficit hídrico\" OR racionamiento OR \"escasez de agua\") Cuba"
+   ]
+  ],
+  "iso2": "CU"
+ },
+ "HND": {
+  "en": "Honduras",
+  "es": "Honduras",
+  "pt": "Honduras",
+  "fr": null,
+  "alt": [],
+  "gl": "HN",
+  "q": [
+   [
+    "es",
+    "\"El Niño\" Honduras"
+   ],
+   [
+    "es",
+    "(inundaciones OR lluvias OR deslizamientos OR huaicos) Honduras"
+   ],
+   [
+    "es",
+    "(sequía OR \"déficit hídrico\" OR racionamiento OR \"escasez de agua\") Honduras"
+   ],
+   [
+    "es",
+    "(\"Corredor Seco\" OR \"inseguridad alimentaria\" OR cosechas) Honduras"
+   ]
+  ],
+  "iso2": "HN"
+ },
+ "ECU": {
+  "en": "Ecuador",
+  "es": "Ecuador",
+  "pt": "Equador",
+  "fr": null,
+  "alt": [],
+  "gl": "EC",
+  "q": [
+   [
+    "es",
+    "\"El Niño\" Ecuador"
+   ],
+   [
+    "es",
+    "(inundaciones OR lluvias OR deslizamientos OR huaicos) Ecuador"
+   ],
+   [
+    "es",
+    "(sequía OR \"déficit hídrico\" OR racionamiento OR \"escasez de agua\") Ecuador"
+   ],
+   [
+    "es",
+    "(pesca OR anchoveta OR \"temperatura del mar\" OR oleaje) Ecuador"
+   ],
+   [
+    "es",
+    "(apagones OR embalses OR \"Canal de Panamá\" OR energía) \"El Niño\" Ecuador"
+   ]
+  ],
+  "iso2": "EC"
+ },
+ "COL": {
+  "en": "Colombia",
+  "es": "Colombia",
+  "pt": "Colômbia",
+  "fr": null,
+  "alt": [],
+  "gl": "CO",
+  "q": [
+   [
+    "es",
+    "\"El Niño\" Colombia"
+   ],
+   [
+    "es",
+    "(inundaciones OR lluvias OR deslizamientos OR huaicos) Colombia"
+   ],
+   [
+    "es",
+    "(sequía OR \"déficit hídrico\" OR racionamiento OR \"escasez de agua\") Colombia"
+   ],
+   [
+    "es",
+    "(apagones OR embalses OR \"Canal de Panamá\" OR energía) \"El Niño\" Colombia"
+   ]
+  ],
+  "iso2": "CO"
+ },
+ "PRY": {
+  "en": "Paraguay",
+  "es": "Paraguay",
+  "pt": "Paraguai",
+  "fr": null,
+  "alt": [],
+  "gl": "PY",
+  "q": [
+   [
+    "es",
+    "\"El Niño\" Paraguay"
+   ],
+   [
+    "es",
+    "(inundaciones OR lluvias OR deslizamientos OR huaicos) Paraguay"
+   ],
+   [
+    "es",
+    "(sequía OR \"déficit hídrico\" OR racionamiento OR \"escasez de agua\") Paraguay"
+   ]
+  ],
+  "iso2": "PY"
+ },
+ "MEX": {
+  "en": "Mexico",
+  "es": "México",
+  "pt": "México",
+  "fr": null,
+  "alt": [
+   "Mexico"
+  ],
+  "gl": "MX",
+  "q": [
+   [
+    "es",
+    "\"El Niño\" México"
+   ],
+   [
+    "es",
+    "(inundaciones OR lluvias OR deslizamientos OR huaicos) México"
+   ],
+   [
+    "es",
+    "(sequía OR \"déficit hídrico\" OR racionamiento OR \"escasez de agua\") México"
+   ]
+  ],
+  "iso2": "MX"
+ },
+ "BLZ": {
+  "en": "Belize",
+  "es": "Belice",
+  "pt": "Belize",
+  "fr": null,
+  "alt": [],
+  "gl": "US",
+  "q": [
+   [
+    "es",
+    "\"El Niño\" Belice"
+   ],
+   [
+    "es",
+    "(inundaciones OR lluvias OR deslizamientos OR huaicos) Belice"
+   ],
+   [
+    "es",
+    "(sequía OR \"déficit hídrico\" OR racionamiento OR \"escasez de agua\") Belice"
+   ]
+  ],
+  "iso2": "BZ"
+ },
+ "PAN": {
+  "en": "Panama",
+  "es": "Panamá",
+  "pt": "Panamá",
+  "fr": null,
+  "alt": [
+   "Panama"
+  ],
+  "gl": "PA",
+  "q": [
+   [
+    "es",
+    "\"El Niño\" Panamá"
+   ],
+   [
+    "es",
+    "(inundaciones OR lluvias OR deslizamientos OR huaicos) Panamá"
+   ],
+   [
+    "es",
+    "(sequía OR \"déficit hídrico\" OR racionamiento OR \"escasez de agua\") Panamá"
+   ],
+   [
+    "es",
+    "(apagones OR embalses OR \"Canal de Panamá\" OR energía) \"El Niño\" Panamá"
+   ]
+  ],
+  "iso2": "PA"
+ },
+ "VEN": {
+  "en": "Venezuela",
+  "es": "Venezuela",
+  "pt": "Venezuela",
+  "fr": null,
+  "alt": [
+   "Venezuela"
+  ],
+  "gl": "VE",
+  "q": [
+   [
+    "es",
+    "\"El Niño\" Venezuela"
+   ],
+   [
+    "es",
+    "(inundaciones OR lluvias OR deslizamientos OR huaicos) Venezuela"
+   ],
+   [
+    "es",
+    "(sequía OR \"déficit hídrico\" OR racionamiento OR \"escasez de agua\") Venezuela"
+   ]
+  ],
+  "iso2": "VE"
+ },
+ "BHS": {
+  "en": "The Bahamas",
+  "es": "Bahamas",
+  "pt": "Bahamas",
+  "fr": null,
+  "alt": [
+   "Bahamas"
+  ],
+  "gl": "US",
+  "q": [
+   [
+    "en",
+    "\"El Niño\" Bahamas"
+   ],
+   [
+    "en",
+    "(drought OR flooding OR \"water shortage\" OR \"coral bleaching\") Bahamas"
+   ]
+  ],
+  "iso2": "BS"
+ },
+ "TTO": {
+  "en": "Trinidad and Tobago",
+  "es": "Trinidad y Tobago",
+  "pt": "Trinidad e Tobago",
+  "fr": null,
+  "alt": [
+   "Trinidad",
+   "Tobago"
+  ],
+  "gl": "US",
+  "q": [
+   [
+    "en",
+    "\"El Niño\" Trinidad Tobago"
+   ],
+   [
+    "en",
+    "(drought OR flooding OR \"water shortage\" OR \"coral bleaching\") Trinidad Tobago"
+   ]
+  ],
+  "iso2": "TT"
+ },
+ "GRD": {
+  "en": "Grenada",
+  "es": "Granada",
+  "pt": "Granada",
+  "fr": null,
+  "alt": [],
+  "gl": "US",
+  "q": [
+   [
+    "en",
+    "\"El Niño\" Grenada"
+   ],
+   [
+    "en",
+    "(drought OR flooding OR \"water shortage\" OR \"coral bleaching\") Grenada"
+   ]
+  ],
+  "iso2": "GD"
+ },
+ "VCT": {
+  "en": "Saint Vincent and the Grenadines",
+  "es": "San Vicente y las Granadinas",
+  "pt": "São Vicente e Granadinas",
+  "fr": null,
+  "alt": [],
+  "gl": "US",
+  "q": [
+   [
+    "en",
+    "\"El Niño\" St Vincent Grenadines"
+   ],
+   [
+    "en",
+    "(drought OR flooding OR \"water shortage\" OR \"coral bleaching\") St Vincent Grenadines"
+   ]
+  ],
+  "iso2": "VC"
+ },
+ "BRB": {
+  "en": "Barbados",
+  "es": "Barbados",
+  "pt": "Barbados",
+  "fr": null,
+  "alt": [],
+  "gl": "US",
+  "q": [
+   [
+    "en",
+    "\"El Niño\" Barbados"
+   ],
+   [
+    "en",
+    "(drought OR flooding OR \"water shortage\" OR \"coral bleaching\") Barbados"
+   ]
+  ],
+  "iso2": "BB"
+ },
+ "LCA": {
+  "en": "Saint Lucia",
+  "es": "Santa Lucía",
+  "pt": "Santa Lúcia",
+  "fr": null,
+  "alt": [],
+  "gl": "US",
+  "q": [
+   [
+    "en",
+    "\"El Niño\" Saint Lucia"
+   ],
+   [
+    "en",
+    "(drought OR flooding OR \"water shortage\" OR \"coral bleaching\") Saint Lucia"
+   ]
+  ],
+  "iso2": "LC"
+ },
+ "DMA": {
+  "en": "Dominica",
+  "es": "Dominica",
+  "pt": "Dominica",
+  "fr": null,
+  "alt": [],
+  "gl": "US",
+  "q": [
+   [
+    "en",
+    "\"El Niño\" Dominica"
+   ],
+   [
+    "en",
+    "(drought OR flooding OR \"water shortage\" OR \"coral bleaching\") Dominica"
+   ]
+  ],
+  "iso2": "DM"
+ },
+ "ATG": {
+  "en": "Antigua and Barbuda",
+  "es": "Antigua y Barbuda",
+  "pt": "Antígua e Barbuda",
+  "fr": null,
+  "alt": [],
+  "gl": "US",
+  "q": [
+   [
+    "en",
+    "\"El Niño\" Antigua Barbuda"
+   ],
+   [
+    "en",
+    "(drought OR flooding OR \"water shortage\" OR \"coral bleaching\") Antigua Barbuda"
+   ]
+  ],
+  "iso2": "AG"
+ },
+ "KNA": {
+  "en": "Saint Kitts and Nevis",
+  "es": "San Cristóbal y Nieves",
+  "pt": "São Cristóvão e Nevis",
+  "fr": null,
+  "alt": [],
+  "gl": "US",
+  "q": [
+   [
+    "en",
+    "\"El Niño\" St Kitts Nevis"
+   ],
+   [
+    "en",
+    "(drought OR flooding OR \"water shortage\" OR \"coral bleaching\") St Kitts Nevis"
+   ]
+  ],
+  "iso2": "KN"
+ },
+ "PRI": {
+  "en": "Puerto Rico",
+  "es": "Puerto Rico",
+  "pt": "Porto Rico",
+  "fr": null,
+  "alt": [
+   "Puerto Rico",
+   "Boricua"
+  ],
+  "gl": "US",
+  "q": [
+   [
+    "es",
+    "\"El Niño\" Puerto Rico"
+   ],
+   [
+    "es",
+    "(inundaciones OR lluvias OR deslizamientos OR huaicos) Puerto Rico"
+   ],
+   [
+    "es",
+    "(sequía OR \"déficit hídrico\" OR racionamiento OR \"escasez de agua\") Puerto Rico"
+   ]
+  ],
+  "iso2": null
+ },
+ "JAM": {
+  "en": "Jamaica",
+  "es": "Jamaica",
+  "pt": "Jamaica",
+  "fr": null,
+  "alt": [],
+  "gl": "US",
+  "q": [
+   [
+    "en",
+    "\"El Niño\" Jamaica"
+   ],
+   [
+    "en",
+    "(drought OR flooding OR \"water shortage\" OR \"coral bleaching\") Jamaica"
+   ]
+  ],
+  "iso2": "JM"
+ }
+}

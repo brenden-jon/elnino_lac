@@ -1,0 +1,44 @@
+# Updating the El Niño LAC tracker
+
+## What runs by itself (GitHub Actions)
+
+| Workflow | When | Does |
+|---|---|---|
+| `feeds.yml` | every 3 h | `update_feeds.py enso gdacs news`: CPC Niño indices, ONI, RONI and ENSO discussion; GDACS events; Google News per country (publisher link, lead image, geolocation); then `build_data.py` |
+| `daily.yml` | 06:40 UTC | `update_grids.py` (OISST 7-day SST anomaly, NMME rain and temperature outlooks, country shares) and `update_feeds.py wb` (World Bank active projects) |
+
+Both commit to `data/` themselves. **Always `git pull` before editing**, because the bot commits several times a day.
+Live satellite layers (VIIRS floods, IMERG, SMAP, Coral Reef Watch) load straight from NASA and NOAA in the visitor's browser.
+
+## What is edited by hand (in `raw/`), then `python3 scripts/build_data.py`
+
+| File | Content |
+|---|---|
+| `raw/regional.json` | Regional headline, key points (each with a URL), unknowns, `as_of` date |
+| `raw/countries.json` | Per country: `status` (emergency / impacts / watch), `headline`, `pattern`, `declarations[]`, `impacts[]` (date, hazard, place, lat, lon, text, figures, source, url), `money_reported[]` |
+| `raw/rapid_estimates.json` | Inputs for each active flood (people, homes, bridges, roads, crops), unit costs and the analogue. Update the counts and `as_of` when official figures change |
+| `raw/financing.json` | Pre-arranged instruments, readiness ratings, `events[]` (drawdowns, government funds, MDB announcements) |
+| `raw/expected_losses.json` | Pre-season model estimates and revision direction |
+| `raw/image_review.json` | `{"<news id or image url>": "ok" | "hide" | "generic"}`. Hidden and generic images are dropped |
+| `raw/news_hide.json` | List of news ids to drop (wrong country, irrelevant) |
+| `raw/country_names.json` | Country names and the news queries per country (language, query) |
+
+Rules: every figure needs a source URL; never estimate a number that a source does not give, except in the rapid estimates, where the method is shown; mark projections as projections.
+
+## A curated update, step by step
+
+1. `git pull`
+2. Read the latest official sources: SNGR (Ecuador), INDECI/COEN (Peru), SEN and DMH (Paraguay), Defensa Civil and VIDECI (Bolivia), XM (Colombia), ACP (Panama), CONRED and COPECO (Guatemala, Honduras), PAHO situation reports, OCHA and ReliefWeb, IFRC GO, FEWS NET and the WFP/FAO hunger hotspots, CariCOF.
+3. Edit `raw/countries.json` (status, headline, new declarations and impacts), `raw/regional.json` and the rapid-estimate inputs.
+4. `python3 scripts/build_data.py`, then preview with `python3 -m http.server 8766` and open http://127.0.0.1:8766
+5. After changing `index.html` or `assets/`, run `scripts/bump_assets.sh` so browsers fetch the new files.
+6. `git add -A && git commit -m "Curated update YYYY-MM-DD" && git push`
+
+## Running the automatic parts locally
+
+```
+python3 scripts/update_feeds.py enso gdacs news wb   # standard library only
+pip install -r requirements.txt && python3 scripts/update_grids.py
+```
+
+`scripts/setup_geo.py` rebuilds `data/geo/` (World Bank boundaries, GeoNames gazetteer); it only needs to run again if the boundaries change.

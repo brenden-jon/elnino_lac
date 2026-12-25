@@ -1,0 +1,137 @@
+{
+ "bounds": [
+  [
+   -60.0,
+   -125.0
+  ],
+  [
+   33.0,
+   -25.0
+  ]
+ ],
+ "updated": "2026-12-25T16:36Z",
+ "layers": {
+  "sst": {
+   "file": "sst_anom.png",
+   "from": "2026-12-17",
+   "to": "2026-12-23",
+   "levels": [
+    -30,
+    -2,
+    -1,
+    -0.5,
+    0.5,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    30
+   ],
+   "colors": [
+    "#3b6fb6",
+    "#7ea6d6",
+    "#bcd3ec",
+    null,
+    "#fbe2d5",
+    "#f6bfa6",
+    "#ef9374",
+    "#e0634a",
+    "#c43a31",
+    "#99172a",
+    "#5e0a1f"
+   ],
+   "source": "NOAA OISST v2.1 (preliminary), anomaly vs 1991-2020, 7-day mean",
+   "url": "https://www.ncei.noaa.gov/products/optimum-interpolation-sst"
+  },
+  "rain": {
+   "init": "Dec 2026",
+   "seasons": [
+    {
+     "file": "rain_0.png",
+     "season": "DJF",
+     "label": "Dec 2026 \u2013 Feb 2027",
+     "label_es": "dic 2026 \u2013 feb 2027"
+    },
+    {
+     "file": "rain_1.png",
+     "season": "JFM",
+     "label": "Jan 2027 \u2013 Mar 2027",
+     "label_es": "ene 2027 \u2013 mar 2027"
+    },
+    {
+     "file": "rain_2.png",
+     "season": "FMA",
+     "label": "Feb 2027 \u2013 Apr 2027",
+     "label_es": "feb 2027 \u2013 abr 2027"
+    }
+   ],
+   "levels": [
+    -101,
+    -60,
+    -50,
+    -40,
+    40,
+    50,
+    60,
+    101
+   ],
+   "colors": [
+    "#a86a1e",
+    "#d9a24c",
+    "#efd49b",
+    null,
+    "#b9dde6",
+    "#62a9c2",
+    "#22708f"
+   ],
+   "source": "NOAA CPC NMME probabilistic forecast (prate), 2026-12 initial conditions",
+   "url": "https://www.cpc.ncep.noaa.gov/products/NMME/"
+  },
+  "temp": {
+   "init": "Dec 2026",
+   "seasons": [
+    {
+     "file": "temp_0.png",
+     "season": "DJF",
+     "label": "Dec 2026 \u2013 Feb 2027",
+     "label_es": "dic 2026 \u2013 feb 2027"
+    },
+    {
+     "file": "temp_1.png",
+     "season": "JFM",
+     "label": "Jan 2027 \u2013 Mar 2027",
+     "label_es": "ene 2027 \u2013 mar 2027"
+    },
+    {
+     "file": "temp_2.png",
+     "season": "FMA",
+     "label": "Feb 2027 \u2013 Apr 2027",
+     "label_es": "feb 2027 \u2013 abr 2027"
+    }
+   ],
+   "levels": [
+    -101,
+    -60,
+    -50,
+    -40,
+    40,
+    50,
+    60,
+    101
+   ],
+   "colors": [
+    "#4a74b5",
+    "#8fb0db",
+    "#cfdcef",
+    null,
+    "#f6d0b8",
+    "#e9906a",
+    "#c4452f"
+   ],
+   "source": "NOAA CPC NMME probabilistic forecast (tmp2m), 2026-12 initial conditions",
+   "url": "https://www.cpc.ncep.noaa.gov/products/NMME/"
+  }
+ }
+}

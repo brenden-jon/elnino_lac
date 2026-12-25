@@ -1,0 +1,866 @@
+{
+ "_note": "Curated country records. Every figure needs a source URL. status: emergency (formal El Niño-related emergency or disaster declaration in force) | impacts (impacts reported, no national declaration found) | watch (outlook only). Edit, then run scripts/build_data.py. Dates are publication or cut-off dates.",
+ "_as_of": "2026-12-25",
+ "ECU": {
+  "status": "emergency",
+  "headline": "Coastal floods months ahead of the usual season: 88 dead and more than 350,000 people affected, with a national emergency declared on 13 December.",
+  "pattern": "Very wet coast (Litoral) from October, usually peaking January–April; warm sea and high swell; at the same time a hydropower shortfall in the Amazon-side basins.",
+  "declarations": [
+   {
+    "date": "2026-12-13",
+    "title": "National state of emergency for El Niño rains, 90 days",
+    "source": "EFE via Infobae, 22 Dec 2026",
+    "url": "https://www.infobae.com/america/agencias/2026/12/22/asciende-a-88-la-cifra-de-fallecidos-por-las-lluvias-asociadas-a-el-nino-en-ecuador/"
+   },
+   {
+    "date": "2026-08-29",
+    "title": "National red alert, Resolución SNGR-238-2026 (an alert, not an emergency decree)",
+    "source": "SNGR alerts portal",
+    "url": ""
+   }
+  ],
+  "impacts": [
+   {
+    "date": "2026-12-22",
+    "hazard": "flood",
+    "place": "National (Manabí, Los Ríos, Guayas, Esmeraldas worst hit)",
+    "lat": -1.05,
+    "lon": -80.45,
+    "text": "88 deaths, 350,483 people affected and 175,588 damnificados; 84,500 homes affected and 332 destroyed; about 100 km of roads and 82 bridges damaged. Manabí has the most deaths (32).",
+    "figures": {
+     "deaths": 88,
+     "affected": 350483,
+     "damnificados": 175588,
+     "homes_affected": 84500,
+     "homes_destroyed": 332,
+     "bridges": 82,
+     "road_km": 100
+    },
+    "source": "SNGR via EFE/Infobae, 22 Dec 2026",
+    "url": "https://www.infobae.com/america/agencias/2026/12/22/asciende-a-88-la-cifra-de-fallecidos-por-las-lluvias-asociadas-a-el-nino-en-ecuador/"
+   },
+   {
+    "date": "2026-12-10",
+    "hazard": "food",
+    "place": "Guayas",
+    "lat": -1.96,
+    "lon": -79.72,
+    "text": "19,286 ha of crops lost and a further 12,277 ha partly damaged; Guayas accounts for 16,283 ha of the losses.",
+    "figures": {
+     "crop_ha_lost": 19286,
+     "crop_ha_partial": 12277
+    },
+    "source": "SNGR report of 10 Dec 2026, via El Productor",
+    "url": "https://www.elproductor.com/articulo/el-nino-deja-mas-de-19000-hectareas-agricolas-perdidas-en-ecuador"
+   },
+   {
+    "date": "2026-10-02",
+    "hazard": "food",
+    "place": "Sugar mills, Guayas basin",
+    "lat": -2.2,
+    "lon": -79.5,
+    "text": "Early halt of the sugarcane harvest: about 109,410 t of sugar not processed, losses of up to US$60.8 million (MAG and sugar federation).",
+    "figures": {
+     "loss_usd": 60800000
+    },
+    "source": "Panorama Ecuador, 2 Oct 2026",
+    "url": "https://panoramaecuador.com/economia/suspension-de-zafra-por-el-nino-genera-perdidas-de-usd-60-8-millones-20261002.html"
+   },
+   {
+    "date": "2026-11-03",
+    "hazard": "energy",
+    "place": "Paute–Mazar hydropower complex",
+    "lat": -2.6,
+    "lon": -78.6,
+    "text": "Power deficit of about 1,391 MW; industry on scheduled load shedding from 12 October.",
+    "source": "PREPARA Reality Check, 3 Nov 2026 (compiled from CENACE and press)",
+    "url": ""
+   }
+  ],
+  "money_reported": [
+   {
+    "item": "Sugarcane harvest halted early",
+    "usd": 60800000,
+    "kind": "loss",
+    "source": "MAG / sugar federation via Panorama Ecuador",
+    "url": "https://panoramaecuador.com/economia/suspension-de-zafra-por-el-nino-genera-perdidas-de-usd-60-8-millones-20261002.html"
+   },
+   {
+    "item": "Agricultural losses reported by October (all crops)",
+    "usd": 60000000,
+    "kind": "loss",
+    "approx": true,
+    "source": "El Diario, 27 Oct 2026",
+    "url": "https://www.eldiario.ec/ecuador/el-nino-deja-mas-de-60-millones-en-perdidas-agricolas-cuales-son-las-provincias-mas-afectadas-27102026/"
+   },
+   {
+    "item": "Central Bank: a strong El Niño could cut 2027 GDP by up to 1.4 points (~US$1.8bn)",
+    "usd": 1825000000,
+    "kind": "projection",
+    "source": "Banco Central del Ecuador, via Primicias",
+    "url": "https://www.primicias.ec/economia/gobierno-fenomeno-nino-perdida-hectareas-ecuador-arroz-maiz-cultivos-losrios-productores-seguro-agricola-126864/"
+   }
+  ]
+ },
+ "PER": {
+  "status": "emergency",
+  "headline": "The clearest confirmation in the region: the second anchoveta season was cancelled, the north coast is flooding early, and red alerts are in force for Tumbes, Piura and Lambayeque over Christmas.",
+  "pattern": "Coastal El Niño: heavy rain, river floods and huaicos (mudflows) on the north coast from December to April; collapse of upwelling and fisheries; drought in the southern highlands and Altiplano.",
+  "declarations": [
+   {
+    "date": "2026-12-25",
+    "title": "Decreto de Urgencia 026-2026: extraordinary economic and financial measures for El Niño 2026–27 in districts under emergency, valid to 31 Dec 2027 (including an emergency housing rental bonus)",
+    "source": "NotiPerú, 25 Dec 2026",
+    "url": "https://www.notiperu.com.pe/peru/noticia-peru-gobierno-aprueba-medidas-economicas-extraordinarias-nino-fines-2027-20261225125449.html"
+   },
+   {
+    "date": "2026-11-03",
+    "title": "DS 149-2026-PCM: state of emergency for imminent danger from El Niño rains in 1,380 districts of 24 departments and Callao, 60 days",
+    "source": "El Peruano / Correo",
+    "url": ""
+   },
+   {
+    "date": "2026-08-18",
+    "title": "Decreto de Urgencia 008-2026: more than S/179 million for prevention",
+    "source": "Diario El Pueblo, 19 Aug 2026",
+    "url": "https://diarioelpueblo.com.pe/2026/08/19/decreto-de-urgencia-por-fenomeno-el-nino-y-destina-mas-de-s-179-millones-a-prevencion/"
+   }
+  ],
+  "impacts": [
+   {
+    "date": "2026-10-16",
+    "hazard": "fisheries",
+    "place": "North–centre anchoveta fishery (Chimbote)",
+    "lat": -9.07,
+    "lon": -78.59,
+    "text": "PRODUCE did not open the second anchoveta season: IMARPE found biomass 27.9% below the summer survey, with juveniles at 79% by number. The first season landed only 24.6% of its quota. The industry warns of more than a year without fishing; ComexPerú puts up to 78,000 jobs at risk.",
+    "source": "Diario Correo; Diario de Chimbote, 16 Oct 2026",
+    "url": "https://diariocorreo.pe/economia/fenomeno-el-nino-pesca-de-anchoveta-produce-descarta-nueva-temporada-por-condiciones-biologicas-desfavorables-noticia/"
+   },
+   {
+    "date": "2026-12-23",
+    "hazard": "flood",
+    "place": "Piura",
+    "lat": -5.19,
+    "lon": -80.63,
+    "text": "Two girls died when a wall collapsed in a storm, bringing deaths in Piura since November to six. Rainfall reached 143 mm in places, and more than a million people are exposed.",
+    "figures": {
+     "deaths": 6
+    },
+    "source": "EFE via Infobae, 23 Dec 2026",
+    "url": "https://www.infobae.com/america/agencias/2026/12/23/dos-ninas-mueren-por-el-derrumbe-de-una-casa-tras-una-intensa-tormenta-en-el-norte-de-peru/"
+   },
+   {
+    "date": "2026-12-10",
+    "hazard": "flood",
+    "place": "Piura region",
+    "lat": -5.0,
+    "lon": -80.4,
+    "text": "More than 6,000 damnificados and 2,020 homes affected in Piura (INDECI); destroyed bridges in several regions.",
+    "figures": {
+     "damnificados": 6000,
+     "homes_affected": 2020
+    },
+    "source": "La República, 10 Dec 2026",
+    "url": "https://larepublica.pe/sociedad/2026/12/10/lluvias-por-el-nino-continuan-golpeando-varias-regiones-puentes-destruidos-inundaciones-y-millones-de-personas-en-riesgo-669940"
+   },
+   {
+    "date": "2026-12-24",
+    "hazard": "flood",
+    "place": "Tumbes",
+    "lat": -3.57,
+    "lon": -80.45,
+    "text": "INDECI red notice for possible mudflow (quebrada) activation in ten departments; SENAMHI at extreme rainfall level for Tumbes, Piura and Lambayeque through 26 December; the Tumbes river passed its red threshold.",
+    "source": "Infobae, 24 Dec 2026",
+    "url": "https://www.infobae.com/peru/2026/12/24/lluvias-intensas-en-navidad-elevan-el-riesgo-de-huaicos-indeci-advierte-posible-activacion-de-quebradas-en-diez-regiones/"
+   },
+   {
+    "date": "2026-11-03",
+    "hazard": "drought",
+    "place": "Lake Titicaca / Altiplano",
+    "lat": -15.9,
+    "lon": -69.4,
+    "text": "Water deficit across almost the whole Altiplano; Titicaca down 53 cm since May.",
+    "source": "PREPARA Reality Check, 3 Nov 2026",
+    "url": ""
+   },
+   {
+    "date": "2026-11-03",
+    "hazard": "marine",
+    "place": "Talara",
+    "lat": -4.58,
+    "lon": -81.27,
+    "text": "Sea level 57 cm above normal at Talara; ENFEN coastal alert at extraordinary magnitude.",
+    "source": "PREPARA Reality Check, 3 Nov 2026 (ENFEN)",
+    "url": ""
+   }
+  ],
+  "money_reported": [
+   {
+    "item": "Fishmeal exports Jan–Aug 2026 (US$1,025m, down 31% year on year); September exports down 88.7% in value",
+    "usd": null,
+    "kind": "indicator",
+    "source": "SUNAT via Gestión",
+    "url": "https://gestion.pe/economia/aceite-de-pescado-en-rojo-exportaciones-retroceden-pero-pesqueros-explican-la-razon-noticia/"
+   },
+   {
+    "item": "Industry estimate of exports at stake from a cancelled season (conditional scenario, not a confirmed loss)",
+    "usd": 1000000000,
+    "kind": "projection",
+    "approx": true,
+    "source": "Sociedad Nacional de Pesquería (SNP)",
+    "url": ""
+   }
+  ]
+ },
+ "PRY": {
+  "status": "emergency",
+  "headline": "Record-threatening Paraguay River flood: 26 dead and about 42,000 families affected. The river is at 8.68 m in Asunción against a 1983 record of 9.01 m, and a further rise is forecast to early January.",
+  "pattern": "Wetter than normal; Paraguay and Paraná rivers in high flow; Itaipú/Yacyretá hydropower gain.",
+  "declarations": [
+   {
+    "date": "2026-12-14",
+    "title": "National emergency declared after the 8–9 December storms, freeing resources for municipalities; later extended (Decree 7320)",
+    "source": "Diario HOY, 14 Dec 2026; La Tribuna, 23 Dec 2026",
+    "url": "https://www.hoy.com.py/nacionales/2026/12/14/tras-los-temporales-declaran-emergencia-nacional-y-habilitan-recursos-para-municipios"
+   }
+  ],
+  "impacts": [
+   {
+    "date": "2026-12-22",
+    "hazard": "flood",
+    "place": "Asunción",
+    "lat": -25.28,
+    "lon": -57.63,
+    "text": "41,919 families affected nationally (21 Dec); river at 8.68 m in Asunción on 22 Dec, 33 cm short of the 1983 record. About 55,905 people in 152 shelters in Asunción; water reached the Palacio de López.",
+    "figures": {
+     "families_affected": 41919,
+     "people_sheltered": 55905,
+     "river_m": 8.68
+    },
+    "source": "La Nación (PY), 22 Dec 2026",
+    "url": "https://www.lanacion.com.py/politica/2026/12/22/inundaciones-afectan-a-41919-familias-mientras-el-rio-paraguay-sube-a-868-metros-en-asuncion/"
+   },
+   {
+    "date": "2026-12-22",
+    "hazard": "flood",
+    "place": "National",
+    "lat": -25.5,
+    "lon": -57.0,
+    "text": "Death toll of 25–26 (figures differ by outlet and date). Forecast of 9.50 m in Asunción, 9.80 m in Concepción and 9.70 m in Pilar between 26 Dec and 5 Jan.",
+    "figures": {
+     "deaths": 26
+    },
+    "source": "La Nación (AR), 22 Dec 2026",
+    "url": "https://www.lanacion.com.ar/el-mundo/emergencia-en-paraguay-las-inundaciones-dejan-25-muertos-y-el-rio-amenaza-con-superar-su-record-nid22122026/"
+   },
+   {
+    "date": "2026-12-20",
+    "hazard": "health",
+    "place": "Asunción, Presidente Hayes, Ñeembucú, Concepción",
+    "lat": -24.5,
+    "lon": -57.5,
+    "text": "17,261 medical consultations; public-health risk rated high (respiratory and diarrhoeal disease, leptospirosis). The ESSAP Viñas Cué water plant was hit by electrical damage.",
+    "source": "PAHO/WHO Situation Report #3, 20 Dec 2026",
+    "url": "https://www.paho.org/sites/default/files/2026/12/sitrep3el-ninodic201226.pdf"
+   },
+   {
+    "date": "2026-12-20",
+    "hazard": "flood",
+    "place": "San Pedro (Jejuí river bridge)",
+    "lat": -24.1,
+    "lon": -56.6,
+    "text": "MOPC reports damage to bridges and roads in San Pedro, Cordillera and Ñeembucú, including the Jejuí and Mbói bridges and the Piraý bridge (scoured abutment).",
+    "source": "PAHO/WHO Situation Report #3",
+    "url": "https://www.paho.org/sites/default/files/2026/12/sitrep3el-ninodic201226.pdf"
+   }
+  ],
+  "money_reported": [
+   {
+    "item": "CAF humanitarian grant",
+    "usd": 250000,
+    "kind": "response",
+    "source": "ABC Color, 23 Dec 2026",
+    "url": "https://www.abc.com.py/economia/2026/12/23/caf-anuncia-ayuda-humanitaria-de-hasta-us-250000-para-damnificados/"
+   },
+   {
+    "item": "CAF credit for SMEs via AFD",
+    "usd": 25000000,
+    "kind": "response",
+    "source": "ABC Color, 23 Dec 2026",
+    "url": "https://www.abc.com.py/economia/2026/12/23/caf-anuncia-ayuda-humanitaria-de-hasta-us-250000-para-damnificados/"
+   }
+  ]
+ },
+ "BOL": {
+  "status": "emergency",
+  "headline": "Drought in the Altiplano, and now deadly floods in northern La Paz: 6–8 dead, about 910 families affected and miners trapped in a flooded gold mine.",
+  "pattern": "Highland and Altiplano drought; floods possible in the eastern lowlands.",
+  "declarations": [
+   {
+    "date": "2026-10-31",
+    "title": "DS 5759: national emergency for drought and El Niño 2026–27 risks",
+    "source": "Red Uno, 31 Oct 2026; El Deber, 1 Nov 2026",
+    "url": ""
+   }
+  ],
+  "impacts": [
+   {
+    "date": "2026-12-23",
+    "hazard": "flood",
+    "place": "Sorata, Mapiri, Tipuani, Guanay (north La Paz)",
+    "lat": -15.5,
+    "lon": -68.2,
+    "text": "Floods and river overflows: at least six dead (one count gives eight), about 910 families affected, four bridges destroyed in Sorata. 25 miners were rescued from a flooded mine and one died; reports of missing people are unconfirmed.",
+    "figures": {
+     "deaths": 6,
+     "families_affected": 910,
+     "bridges": 4
+    },
+    "source": "La Tercera; La República (PE), 22–24 Dec 2026",
+    "url": "https://www.latercera.com/mundo/noticia/inundaciones-dejan-seis-muertos-y-mas-de-910-familias-damnificadas-en-el-norte-de-la-paz-en-bolivia/"
+   },
+   {
+    "date": "2026-11-01",
+    "hazard": "drought",
+    "place": "Oruro / Altiplano",
+    "lat": -17.97,
+    "lon": -67.11,
+    "text": "Drought has affected 114,048 families in 63 municipalities (June–October); 17 municipalities in Oruro in severe to extreme drought.",
+    "figures": {
+     "families_affected": 114048
+    },
+    "source": "Defensa Civil via El Deber / teleSUR",
+    "url": ""
+   }
+  ],
+  "money_reported": []
+ },
+ "ARG": {
+  "status": "impacts",
+  "headline": "Paraguay and Paraná floods in the north-east: about 10,000 people evacuated across six provinces, with federal transfers of nearly ARS 20 billion.",
+  "pattern": "Wetter Pampas and Litoral (normally a gain for soy and maize), with flood risk along the Paraná and Paraguay rivers.",
+  "declarations": [],
+  "impacts": [
+   {
+    "date": "2026-12-24",
+    "hazard": "flood",
+    "place": "Clorinda (Formosa)",
+    "lat": -25.28,
+    "lon": -57.72,
+    "text": "About 10,000 people evacuated in Formosa, Chaco, Corrientes, Misiones, Santa Fe and Entre Ríos. Some 4,000 in Clorinda had to leave their homes; Chaco has 2,840 evacuated and 1,628 isolated; Corrientes more than 750, with Itatí worst hit. INA expects river flows to keep rising.",
+    "figures": {
+     "evacuated": 10000
+    },
+    "source": "Diario Huarpe, 25 Dec 2026; Infobae, 23 Dec 2026",
+    "url": "https://www.infobae.com/sociedad/2026/12/23/siguen-los-operativos-por-las-inundaciones-que-golpean-al-litoral-hay-miles-de-evacuados-y-crece-la-preocupacion/"
+   },
+   {
+    "date": "2026-11-03",
+    "hazard": "food",
+    "place": "Pampas",
+    "lat": -34.0,
+    "lon": -61.0,
+    "text": "First grain estimate 10% below last season's record; drought in the west even as the Litoral floods.",
+    "source": "PREPARA Reality Check, 3 Nov 2026",
+    "url": ""
+   }
+  ],
+  "money_reported": [
+   {
+    "item": "Federal transfers of almost ARS 20,000 million to five provinces for the floods",
+    "usd": null,
+    "ars": 20000000000,
+    "kind": "response",
+    "source": "Infobae, 25 Dec 2026",
+    "url": "https://www.infobae.com/economia/2026/12/25/el-gobierno-giro-casi-20000-millones-a-cinco-provincias-para-enfrentar-las-inundaciones/"
+   }
+  ]
+ },
+ "URY": {
+  "status": "impacts",
+  "headline": "The weakest match with the expected pattern on the continent: wet north and flooding along the Uruguay river, while the south ran below normal.",
+  "pattern": "Wetter spring and summer; crop and hydropower gain; river flooding in the north-west littoral.",
+  "declarations": [],
+  "impacts": [
+   {
+    "date": "2026-11-03",
+    "hazard": "flood",
+    "place": "Northern littoral (Salto, Artigas)",
+    "lat": -30.9,
+    "lon": -57.5,
+    "text": "2,101 people displaced in the northern littoral, partly from Brazilian inflow; August–October below normal in the south.",
+    "figures": {
+     "displaced": 2101
+    },
+    "source": "PREPARA Reality Check, 3 Nov 2026 (SINAE)",
+    "url": ""
+   }
+  ],
+  "money_reported": []
+ },
+ "BRA": {
+  "status": "emergency",
+  "headline": "Amazon drought with state emergencies in Amazonas (55 of 62 municipalities) and Pará, fire hotspots in Maranhão, and crop damage from excess rain in the South.",
+  "pattern": "Drought and fire in the Amazon and the North-East; more rain in the South (normally good for grain, with flood risk).",
+  "declarations": [
+   {
+    "date": "2026-11-11",
+    "title": "Pará: Decreto 5.767, environmental and climate emergency (drought, fire), 120 days",
+    "source": "Meteored, 16 Nov 2026",
+    "url": ""
+   },
+   {
+    "date": "2026-09-21",
+    "title": "Amazonas: Decreto 55.486, drought emergency citing El Niño",
+    "source": "Amazônia Plural",
+    "url": ""
+   }
+  ],
+  "impacts": [
+   {
+    "date": "2026-12-20",
+    "hazard": "drought",
+    "place": "Amazonas (Manaus)",
+    "lat": -3.1,
+    "lon": -60.02,
+    "text": "55 of 62 municipalities in emergency and the other seven on alert; more than 170,000 families affected by the drought.",
+    "figures": {
+     "families_affected": 170000
+    },
+    "source": "Revista Cenarium",
+    "url": "https://revistacenarium.com.br/seca-atinge-mais-de-170-mil-familias-e-mantem-todo-o-amazonas-em-emergencia-ou-alerta/"
+   },
+   {
+    "date": "2026-12-08",
+    "hazard": "fire",
+    "place": "Maranhão",
+    "lat": -5.0,
+    "lon": -45.3,
+    "text": "1,574 fire hotspots from 1 to 7 December (INPE), the most in Brazil; federal drought emergency recognised in two municipalities.",
+    "source": "Revista Amazônia",
+    "url": "https://revistaamazonia.com.br/seca-roraima-maranhao-amazonas-dezembro-2026"
+   },
+   {
+    "date": "2026-11-03",
+    "hazard": "food",
+    "place": "Rio Grande do Sul",
+    "lat": -29.7,
+    "lon": -53.2,
+    "text": "Wheat down 37.5% on last year after record September rain; wheat imports raised from 7.5 to 9 Mt; CONAB cut soybean yields.",
+    "source": "PREPARA Reality Check, 3 Nov 2026 (Emater/CONAB)",
+    "url": ""
+   },
+   {
+    "date": "2026-11-03",
+    "hazard": "drought",
+    "place": "Rio Negro at Manaus",
+    "lat": -3.14,
+    "lon": -60.03,
+    "text": "Rio Negro at 16.50 m on 30 Oct, about seven metres above 2024: the third most severe low water, not a record.",
+    "source": "PREPARA Reality Check, 3 Nov 2026 (Porto de Manaus)",
+    "url": ""
+   }
+  ],
+  "money_reported": []
+ },
+ "COL": {
+  "status": "emergency",
+  "headline": "National disaster declared for El Niño; reservoirs at 72% against an 80% target going into the dry season, voltage reduction in force, and a risk of rationing in early 2027.",
+  "pattern": "Drier than normal December–March; hydropower and urban water stress; fire; health (dengue).",
+  "declarations": [
+   {
+    "date": "2026-07-23",
+    "title": "Decreto 0802: national-scale disaster situation for El Niño, 12 months",
+    "source": "Diario Oficial 53.562",
+    "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/"
+   }
+  ],
+  "impacts": [
+   {
+    "date": "2026-12-22",
+    "hazard": "energy",
+    "place": "National hydropower reservoirs (Antioquia)",
+    "lat": 6.23,
+    "lon": -75.16,
+    "text": "Useful national reservoir level 72.2% on 22 Dec (XM Boletín Energético 374), down from 74.7% on 9 Dec. Voltage reduction since 3 Dec to cut demand; XM warns of rationing risk in early 2027; the reserve has to last until May.",
+    "figures": {
+     "reservoir_pct": 72.2
+    },
+    "source": "Infobae, 24 Dec 2026; El Colombiano",
+    "url": "https://www.infobae.com/colombia/2026/12/24/alertan-sobre-riesgo-de-racionamiento-de-energia-en-colombia-durante-2027-por-el-fenomeno-de-el-nino/"
+   }
+  ],
+  "money_reported": []
+ },
+ "VEN": {
+  "status": "impacts",
+  "headline": "Power rationing, the worst since 2007, is blamed on El Niño, but Guri is about 88% full; the bigger drought risk falls in 2027.",
+  "pattern": "Drier dry season (December–April); hydropower risk at Guri.",
+  "declarations": [],
+  "impacts": [
+   {
+    "date": "2026-11-03",
+    "hazard": "energy",
+    "place": "Guri reservoir",
+    "lat": 7.76,
+    "lon": -62.99,
+    "text": "Rationing is the worst since 2007, but Guri was at about 88% of useful storage with 7 of 20 turbines out and record demand of 16,030 MW. Caroní inflows are reported as the weakest since 1950. The attribution to El Niño is weak for now.",
+    "source": "PREPARA Reality Check, 3 Nov 2026",
+    "url": ""
+   }
+  ],
+  "money_reported": []
+ },
+ "PAN": {
+  "status": "emergency",
+  "headline": "After a wet October, November was the driest in the Canal's hydrological record; maximum Neopanamax draft cut to 49 ft from 27 December.",
+  "pattern": "Dry Pacific slope and Canal watershed in the December–May dry season; the Caribbean side is normally wetter.",
+  "declarations": [
+   {
+    "date": "2026-08-25",
+    "title": "Resolución de Gabinete N° 80: national emergency for El Niño (Gaceta Oficial 30603-D, 2 Sep 2026)",
+    "source": "Gaceta Oficial",
+    "url": ""
+   }
+  ],
+  "impacts": [
+   {
+    "date": "2026-12-20",
+    "hazard": "canal",
+    "place": "Gatún Lake",
+    "lat": 9.21,
+    "lon": -79.92,
+    "text": "ACP: November 2026 the driest month in the Canal's water record. Maximum Neopanamax draft cut from 50 to 49 ft (14.94 m) from 27 Dec (ADV-44-26). Gatún at 86.43 ft on 18 Dec; a cut in daily transits from 34 to 32 is planned for 2027.",
+    "source": "Infobae, 20 Dec 2026; DataPortuaria",
+    "url": "https://www.infobae.com/panama/2026/12/20/las-lluvias-de-diciembre-no-han-sido-suficientes-para-recuperar-las-reservas-de-agua-del-canal-de-panama/"
+   },
+   {
+    "date": "2026-11-03",
+    "hazard": "drought",
+    "place": "Lago Bayano",
+    "lat": 9.13,
+    "lon": -78.85,
+    "text": "Pacific slope dry as forecast; Lago Bayano at 19% of normal inflow for December.",
+    "source": "PREPARA Reality Check, 3 Nov 2026",
+    "url": ""
+   }
+  ],
+  "money_reported": []
+ },
+ "CRI": {
+  "status": "impacts",
+  "headline": "Dry on both slopes: deficits near 80% at some stations, and a forecast Caribbean surplus turned into a deficit.",
+  "pattern": "Dry North Pacific (Guanacaste); hydropower risk at Arenal; wetter Caribbean slope (not happening).",
+  "declarations": [],
+  "impacts": [
+   {
+    "date": "2026-11-03",
+    "hazard": "drought",
+    "place": "Guanacaste / Alajuela",
+    "lat": 10.6,
+    "lon": -85.4,
+    "text": "October deficits near 80% at stations near Alajuela; the November–January outlook for the Caribbean flipped to −30%.",
+    "source": "PREPARA Reality Check, 3 Nov 2026 (IMN)",
+    "url": ""
+   }
+  ],
+  "money_reported": []
+ },
+ "NIC": {
+  "status": "impacts",
+  "headline": "The mildest of the Dry Corridor four: primera losses in grains, groundnuts and sugarcane; no emergency declared.",
+  "pattern": "Pacific and Centre-North drought; first and second planting seasons at risk.",
+  "declarations": [],
+  "impacts": [
+   {
+    "date": "2026-11-03",
+    "hazard": "drought",
+    "place": "Pacific / Centre-North (Estelí)",
+    "lat": 13.09,
+    "lon": -86.35,
+    "text": "Pacific and Centre-North in deficit but officially 'not severe'; primera losses in grains, groundnuts and sugarcane.",
+    "source": "PREPARA Reality Check, 3 Nov 2026 (INETER)",
+    "url": ""
+   }
+  ],
+  "money_reported": []
+ },
+ "HND": {
+  "status": "impacts",
+  "headline": "Dry Corridor drought: 590,000 families affected, and WFP warns at least 500,000 more people could become food insecure.",
+  "pattern": "Dry Corridor drought; El Cajón hydropower not filling; food insecurity peaking March–August 2027.",
+  "declarations": [
+   {
+    "date": "2026-08-20",
+    "title": "PCM-016-2026: emergency in 75 municipalities for drought, 120 days (citing El Niño) — check whether it has been extended",
+    "source": "La Gaceta via Tu Nota; IFRC DREF MDRHN028",
+    "url": ""
+   }
+  ],
+  "impacts": [
+   {
+    "date": "2026-11-03",
+    "hazard": "food",
+    "place": "Choluteca / Dry Corridor",
+    "lat": 13.3,
+    "lon": -87.2,
+    "text": "103 municipalities on red alert and 82 on yellow; 590,000 families affected, 68,000 in food crisis; over 708,000 people may need assistance. Reservoirs not expected to fill.",
+    "figures": {
+     "families_affected": 590000
+    },
+    "source": "PREPARA Reality Check, 3 Nov 2026 (COPECO, SAG)",
+    "url": ""
+   },
+   {
+    "date": "2026-11-27",
+    "hazard": "food",
+    "place": "National",
+    "lat": 14.1,
+    "lon": -87.2,
+    "text": "WFP: at least 500,000 more people could fall into food insecurity.",
+    "source": "Infobae, 27 Nov 2026",
+    "url": "https://www.infobae.com/el-salvador/2026/11/27/el-nino-deja-sin-cosechas-a-millones-en-centroamerica/"
+   }
+  ],
+  "money_reported": []
+ },
+ "SLV": {
+  "status": "emergency",
+  "headline": "National drought emergency since 7 October: four dry spells totalling 89 dry days, and 2.47 million quintales of maize and beans lost.",
+  "pattern": "Dry Corridor drought; primera and postrera failures; food insecurity peaking in 2027.",
+  "declarations": [
+   {
+    "date": "2026-10-07",
+    "title": "National emergency for drought approved by the Legislative Assembly, 6 months (59 of 60 votes)",
+    "source": "Infobae/EFE, 7 Oct 2026",
+    "url": ""
+   }
+  ],
+  "impacts": [
+   {
+    "date": "2026-11-03",
+    "hazard": "food",
+    "place": "La Unión",
+    "lat": 13.34,
+    "lon": -87.84,
+    "text": "89 dry days in four dry spells, up to 45 rainless days in La Unión; 2.47 million quintales of maize and beans lost; US$30 million committed.",
+    "source": "PREPARA Reality Check, 3 Nov 2026 (MAG, MARN)",
+    "url": ""
+   }
+  ],
+  "money_reported": [
+   {
+    "item": "Government response committed",
+    "usd": 30000000,
+    "kind": "response",
+    "source": "PREPARA Reality Check, 3 Nov 2026",
+    "url": ""
+   }
+  ]
+ },
+ "GTM": {
+  "status": "impacts",
+  "headline": "3.2 million people in acute food insecurity (IPC 3+) to February 2027; CONRED counts 779,063 families and 323,754 ha of crops affected by drought.",
+  "pattern": "Dry Corridor drought; maize and bean losses; coffee yield drop; food insecurity peaking in 2027.",
+  "declarations": [],
+  "impacts": [
+   {
+    "date": "2026-11-27",
+    "hazard": "food",
+    "place": "Dry Corridor (Chiquimula)",
+    "lat": 14.8,
+    "lon": -89.55,
+    "text": "FAO–WFP: about 3.2 million people in IPC Phase 3+ from October 2026 to February 2027, including about 176,000 in Phase 4. CONRED: 779,063 families and 323,754 ha of crops affected by drought.",
+    "figures": {
+     "ipc3plus": 3200000,
+     "families_affected": 779063,
+     "crop_ha": 323754
+    },
+    "source": "Infobae, 27 Nov 2026; El Diario de Hoy",
+    "url": "https://www.infobae.com/el-salvador/2026/11/27/el-nino-deja-sin-cosechas-a-millones-en-centroamerica/"
+   }
+  ],
+  "money_reported": []
+ },
+ "MEX": {
+  "status": "watch",
+  "headline": "Rain-fed crop losses from the September deficit are already in; East Pacific cyclone rain then refilled reservoirs (Cutzamala at 94%).",
+  "pattern": "Drier south and centre; wetter northern winter; heat.",
+  "declarations": [],
+  "impacts": [
+   {
+    "date": "2026-11-03",
+    "hazard": "drought",
+    "place": "Southern and central states",
+    "lat": 17.0,
+    "lon": -96.7,
+    "text": "September rainfall deficit of 32.6% with dams 13% below average, then an October reversal (deficit 7.2%) from East Pacific cyclone rain; Cutzamala back to 94%.",
+    "source": "PREPARA Reality Check, 3 Nov 2026 (CONAGUA/SMN)",
+    "url": ""
+   }
+  ],
+  "money_reported": []
+ },
+ "CHL": {
+  "status": "impacts",
+  "headline": "A wetter centre (central-zone deficit wiped out, snowpack 91% above normal), but a fisheries hit in the north and record rain in Tarapacá.",
+  "pattern": "Wetter central Chile winter and spring; warm sea in the north affecting fisheries.",
+  "declarations": [],
+  "impacts": [
+   {
+    "date": "2026-10-23",
+    "hazard": "fisheries",
+    "place": "Arica–Iquique–Mejillones",
+    "lat": -20.21,
+    "lon": -70.15,
+    "text": "Corpesca catches down 60%; no anchovy landed in Arica, Iquique or Mejillones in one October week.",
+    "source": "BioBioChile, 23 Oct 2026",
+    "url": ""
+   },
+   {
+    "date": "2026-11-03",
+    "hazard": "flood",
+    "place": "Valparaíso to Valdivia",
+    "lat": -35.5,
+    "lon": -71.5,
+    "text": "October above normal from Valparaíso to Valdivia, reversing the central deficit; snowpack depth +91%. A benefit for water supply.",
+    "source": "PREPARA Reality Check, 3 Nov 2026 (DMC, DGA)",
+    "url": ""
+   }
+  ],
+  "money_reported": []
+ },
+ "PRI": {
+  "status": "emergency",
+  "headline": "Drought emergency (OE-2026-035) in force since 31 July.",
+  "pattern": "Drier than normal Caribbean dry season, heat, coral bleaching risk.",
+  "declarations": [
+   {
+    "date": "2026-07-31",
+    "title": "Executive Order OE-2026-035: drought emergency (still in force on 13 Nov)",
+    "source": "Infobae/EFE 31 Jul 2026; Metro PR 13 Nov 2026",
+    "url": ""
+   }
+  ],
+  "impacts": [],
+  "money_reported": []
+ },
+ "DOM": {
+  "status": "impacts",
+  "headline": "Santo Domingo's drinking-water output fell 33–68% in August, attributed to El Niño; CariCOF expects drought in parts of Hispaniola into early 2027.",
+  "pattern": "Drought in parts of Hispaniola; heat; coral bleaching risk.",
+  "declarations": [],
+  "impacts": [
+   {
+    "date": "2026-08-27",
+    "hazard": "drought",
+    "place": "Santo Domingo",
+    "lat": 18.48,
+    "lon": -69.9,
+    "text": "Drinking-water production down 33–68% (El Niño cited).",
+    "source": "Dominican Today, 27 Aug 2026",
+    "url": ""
+   }
+  ],
+  "money_reported": []
+ },
+ "JAM": {
+  "status": "watch",
+  "headline": "CariCOF expects drought in parts of Jamaica into early 2027, with long dry spells likely around February.",
+  "pattern": "Drought, heat and bushfire risk in the 2027 dry season.",
+  "declarations": [],
+  "impacts": [],
+  "money_reported": [],
+  "links": [
+   {
+    "title": "Jamaica Observer, 21 Dec 2026: Caribbean advised to prepare for hotter, drier conditions",
+    "url": "https://www.jamaicaobserver.com/2026/12/21/caribbean-advised-prepare-hotter-drier-conditions-2027/"
+   }
+  ]
+ },
+ "HTI": {
+  "status": "watch",
+  "headline": "CariCOF expects drought in parts of Hispaniola into early 2027, on top of an existing food crisis.",
+  "pattern": "Drought, heat, food insecurity.",
+  "declarations": [],
+  "impacts": [],
+  "money_reported": []
+ },
+ "CUB": {
+  "status": "watch",
+  "headline": "Greater Antilles: drier dry season and coral bleaching potential flagged by CariCOF.",
+  "pattern": "Drought and heat in the dry season; bleaching.",
+  "declarations": [],
+  "impacts": [],
+  "money_reported": []
+ },
+ "BHS": {
+  "status": "watch",
+  "headline": "CariCOF flags coral bleaching potential around the Bahamas.",
+  "pattern": "Marine heat and bleaching risk.",
+  "declarations": [],
+  "impacts": [],
+  "money_reported": []
+ },
+ "BLZ": {
+  "status": "watch",
+  "headline": "CariCOF warns of extreme drought, heat and bushfire risk in parts of Belize.",
+  "pattern": "Drought and bushfires in the dry season.",
+  "declarations": [],
+  "impacts": [],
+  "money_reported": [],
+  "links": [
+   {
+    "title": "Breaking Belize News, 21 Dec 2026",
+    "url": "https://www.breakingbelizenews.com/2026/12/21/caribbean-climate-experts-warn-of-extreme-drought-heat-and-bushfire-risks-including-in-parts-of-belize/"
+   }
+  ]
+ },
+ "GUY": {
+  "status": "watch",
+  "headline": "Drier than normal outlook; not re-examined since September.",
+  "pattern": "Drought; agriculture (non-oil) and water supply.",
+  "declarations": [],
+  "impacts": [],
+  "money_reported": []
+ },
+ "SUR": {
+  "status": "watch",
+  "headline": "Drier than normal outlook; Afobaka hydropower at risk; not re-examined since September.",
+  "pattern": "Drought; hydropower.",
+  "declarations": [],
+  "impacts": [],
+  "money_reported": []
+ },
+ "TTO": {
+  "status": "watch",
+  "headline": "CariCOF: drought likely over parts of the southern and eastern Caribbean.",
+  "pattern": "Drought and heat.",
+  "declarations": [],
+  "impacts": [],
+  "money_reported": []
+ },
+ "BRB": {
+  "status": "watch",
+  "headline": "CariCOF: drought likely over the Windward and Leeward Islands.",
+  "pattern": "Drought and heat; bleaching in the far south-east Caribbean through December.",
+  "declarations": [],
+  "impacts": [],
+  "money_reported": []
+ },
+ "_caribbean_small": {
+  "status": "watch",
+  "headline": "CariCOF: drought likely across most of the Windward and Leeward Islands and the ABC islands; heat stress and possible coral bleaching through December.",
+  "pattern": "Drought, heat, bleaching.",
+  "declarations": [],
+  "impacts": [],
+  "money_reported": [],
+  "links": [
+   {
+    "title": "CariCOF / CIMH DJF 2026–27 Caribbean Tourism Climatic Bulletin",
+    "url": "https://rcc.cimh.edu.bb/files/2026/12/FINAL-DJF-2026_2027-CARIBBEAN-TOURISM-CLIMATIC-BULLETIN.pdf"
+   }
+  ]
+ }
+}

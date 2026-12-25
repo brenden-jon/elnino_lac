@@ -1,0 +1,113 @@
+{
+ "_note": "Pre-season model estimates of net economic impact (US$ billion, 2024 prices; losses negative, gains positive) for a STRONG El Niño, from the September 2026 regional assessment, and the direction of revision from the November 2026 reality check. The event is in the very strong range: the regional net for very strong is about −US$34bn, which the November note treats as a floor.",
+ "regional": {
+  "weak": -1.5,
+  "moderate": -5.0,
+  "strong": -14.6,
+  "very_strong": -33.7,
+  "gdp_share_strong": -0.22,
+  "gdp_share_very_strong": -0.52
+ },
+ "countries": {
+  "BRA": {
+   "strong_net_usd_bn": -7.0,
+   "revision": "down",
+   "note": "Most likely overstatement: Amazon drought milder than the 2023–24 analogue; southern gain turned into crop damage."
+  },
+  "MEX": {
+   "strong_net_usd_bn": -2.6,
+   "revision": "hold",
+   "note": "Hold. Water-supply risk eased; rain-fed crop loss already banked."
+  },
+  "COL": {
+   "strong_net_usd_bn": -2.35,
+   "revision": "hold",
+   "note": "Holds; reservoir risk concentrated Dec–May."
+  },
+  "ECU": {
+   "strong_net_usd_bn": -2.1,
+   "revision": "up",
+   "note": "At or above; coastal flood and power channels firing at once."
+  },
+  "PER": {
+   "strong_net_usd_bn": -2.05,
+   "revision": "up",
+   "note": "At or above; fisheries season cancelled."
+  },
+  "VEN": {
+   "strong_net_usd_bn": -1.67,
+   "revision": "later",
+   "note": "Misdated rather than mis-sized; drawdown risk loads into 2027."
+  },
+  "PAN": {
+   "strong_net_usd_bn": -0.8,
+   "revision": "down",
+   "note": "Clearest downward revision in November because the Canal channel had not fired; since then November proved the driest on record and draft is cut from 27 Dec, so part of the Canal channel is back."
+  },
+  "GTM": {
+   "strong_net_usd_bn": -0.37,
+   "revision": "up",
+   "note": "At or above; peak need May–Aug 2027."
+  },
+  "HND": {
+   "strong_net_usd_bn": -0.34,
+   "revision": "up",
+   "note": "Above; peak need Apr–Aug 2027."
+  },
+  "BOL": {
+   "strong_net_usd_bn": -0.28,
+   "revision": "up",
+   "note": "Probably understated; national emergency, then December floods."
+  },
+  "CRI": {
+   "strong_net_usd_bn": -0.27,
+   "revision": "up",
+   "note": "Above; the Caribbean slope was meant to be wet and is not."
+  },
+  "NIC": {
+   "strong_net_usd_bn": -0.19,
+   "revision": "hold",
+   "note": "Holds; the constraint is response capacity."
+  },
+  "SLV": {
+   "strong_net_usd_bn": -0.18,
+   "revision": "up",
+   "note": "Well above; most advanced policy response in the region."
+  },
+  "SUR": {
+   "strong_net_usd_bn": -0.085,
+   "revision": "na",
+   "note": "Not re-examined."
+  },
+  "GUY": {
+   "strong_net_usd_bn": -0.075,
+   "revision": "na",
+   "note": "Not re-examined."
+  },
+  "BLZ": {
+   "strong_net_usd_bn": -0.02,
+   "revision": "hold",
+   "note": "Immaterial either way."
+  },
+  "CHL": {
+   "strong_net_usd_bn": 0.3,
+   "revision": "hold",
+   "note": "Holds; may understate the snowpack benefit."
+  },
+  "URY": {
+   "strong_net_usd_bn": 0.9,
+   "revision": "down",
+   "note": "The least supported gain in the table."
+  },
+  "PRY": {
+   "strong_net_usd_bn": 1.88,
+   "revision": "down",
+   "note": "Gain under review: hydropower gain real, but the December flood is a major loss not in the model."
+  },
+  "ARG": {
+   "strong_net_usd_bn": 2.6,
+   "revision": "down",
+   "note": "The most exposed gain assumption; Litoral floods and western drought."
+  }
+ }
+}
