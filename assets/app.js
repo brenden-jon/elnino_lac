@@ -244,14 +244,52 @@ function buildPoints() {
     L.circleMarker([e.lat, e.lon], { radius: r, color: "#0f2a43", weight: 1.5, dashArray: "3 3", fillColor: "#0f2a43", fillOpacity: .05 }).bindTooltip(`${esc(e.name)}: ${rapidRange(e)}`).bindPopup(
       `<div class="pk">${t("Rapid loss estimate")}</div><b>${esc(e.name)}</b><br><b>${rapidRange(e)}</b><br><span class="faint">${date(e.as_of)} · <a href="#${e.iso3}/losses">${t("method and detail")}</a></span>`).addTo(S.L.rapid);
   });
-  S.L.gdacs = L.layerGroup();
+  S.L.gdacs = L.featureGroup();
   const cut = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
   (site.events || []).filter(e => e.ongoing || (e.alert !== "Green" && e.to >= cut)).forEach(e => {
     const col = e.alert === "Red" ? "#c0222f" : e.alert === "Orange" ? "#e8892c" : "#3f9c5a", z = e.alert === "Green" ? 9 : 14;
     L.marker([e.lat, e.lon], { icon: L.divIcon({ className: "", html: `<div style="width:${z}px;height:${z}px;transform:rotate(45deg);background:${col};border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.3)"></div>`, iconSize: [z, z], iconAnchor: [z / 2, z / 2] }) })
       .bindPopup(`<div class="pk">GDACS</div><b>${esc(e.name || e.type)}</b><br>${hzTag(e.type)} ${esc(e.alert)} alert · ${date(e.from)} – ${date(e.to)}${e.ongoing ? " (ongoing)" : ""}<br>${esc(e.severity || "")}<br><a href="${esc(e.url)}" target="_blank" rel="noopener">GDACS report</a>`).addTo(S.L.gdacs);
   });
+  buildLabels();
   buildNewsLayer();
+  S.map.on("zoomend", () => { if (!S.iso) togglePts(); });
+}
+/* regional map: one summary label per affected country (hazards + headline figure); details appear when zoomed in */
+const DETAIL_ZOOM = 5.5;
+const detail = () => !!S.iso || (S.map && S.map.getZoom() >= DETAIL_ZOOM);
+function labelPoint(c) {
+  const pts = (c.impacts || []).filter(i => i.lat != null);
+  if (pts.length) return [pts.reduce((a, i) => a + i.lat, 0) / pts.length, pts.reduce((a, i) => a + i.lon, 0) / pts.length];
+  let lyr; S.L.countries.eachLayer(l => { if (l.feature.properties.iso3 === c.iso3) lyr = l; });
+  return lyr ? lyr.getBounds().getCenter() : null;
+}
+function countryFigure(c) {
+  const kf = c.kf || {};
+  if (kf.deaths) return `${fmtN(kf.deaths.v)} ${t("dead")}${kf.affected ? ` · ${compact(kf.affected.v)} ${t("affected")}` : kf.families ? ` · ${compact(kf.families.v)} ${t("fam.")}` : ""}`;
+  if (kf.affected) return `${compact(kf.affected.v)} ${t("affected")}`;
+  if (kf.families) return `${compact(kf.families.v)} ${t("families affected")}`;
+  if (kf.ipc3) return `${compact(kf.ipc3.v)} ${t("in food crisis")}`;
+  if (kf.displaced) return `${compact(kf.displaced.v)} ${t("displaced")}`;
+  return "";
+}
+/* crowded areas: labels sit offshore with a leader line to the country */
+const LABEL_AT = { GTM: [18.5, -101], SLV: [13.8, -100], NIC: [9.1, -98], CRI: [4.4, -96], HND: [18.6, -81.5], PAN: [13.6, -76], DOM: [23.5, -67.5], PRI: [18.8, -61.5], URY: [-37, -50], ARG: [-31.5, -45.5] };
+function buildLabels() {
+  S.L.labels = L.layerGroup();
+  mainList().filter(c => c.status !== "watch").forEach(c => {
+    const at = labelPoint(c); if (!at) return;
+    const p = LABEL_AT[c.iso3] || at;
+    if (LABEL_AT[c.iso3]) {
+      L.polyline([at, p], { color: "#5b6875", weight: 1, opacity: .7, interactive: false }).addTo(S.L.labels);
+      L.circleMarker(at, { radius: 3, color: "#fff", weight: 1, fillColor: ST[c.status], fillOpacity: 1, interactive: false }).addTo(S.L.labels);
+    }
+    const hz = [...new Set((c.impacts || []).map(i => i.hazard))].slice(0, 4), fig = countryFigure(c);
+    const html = `<div class="clab ${c.status}"><span class="l1"><b>${esc(cname(c.iso3))}</b><span class="hzd">${hz.map(h => `<i style="background:${HZ[h] || "#777"}" title="${esc(h)}"></i>`).join("")}</span></span>${fig ? `<span class="fig">${fig}</span>` : ""}</div>`;
+    L.marker(p, { icon: L.divIcon({ className: "clab-wrap", html, iconSize: null, iconAnchor: [0, 0] }), zIndexOffset: c.status === "emergency" ? 900 : 700, riseOnHover: true })
+      .bindTooltip(() => tipCountry(c.iso3), { direction: "top", className: "ctip", offset: [40, -4] })
+      .on("click", () => go(c.iso3, "map")).addTo(S.L.labels);
+  });
 }
 /* news: photos as thumbnails, reports as dots; in country view only that country's items */
 function buildNewsLayer() {
@@ -278,7 +316,9 @@ function newsPopup(n) {
    <span class="faint">${esc(n.source)} · ${date(n.date)} · ${esc(n.place || "")}${n.precision === "admin1" ? " (region)" : ""}</span><br>${n.hazards.map(hzTag).join("")}${n.elnino ? ' <span class="faint">El Niño</span>' : ""}`;
 }
 function togglePts() {
-  ["impacts", "news", "gdacs", "rapid", "hydro"].forEach(k => { const l = S.L[k]; if (!l) return; S.pts[k] ? l.addTo(S.map) : S.map.removeLayer(l); });
+  const d = detail();
+  const on = { impacts: S.pts.impacts && d, news: S.pts.news && d, rapid: S.pts.rapid && d, gdacs: S.pts.gdacs, hydro: S.pts.hydro, labels: S.pts.impacts && !d };
+  Object.keys(on).forEach(k => { const l = S.L[k]; if (!l) return; on[k] ? l.addTo(S.map) : S.map.removeLayer(l); });
   restyle(); updateLegend();
 }
 
@@ -298,8 +338,9 @@ function updateLegend() {
       <div class="src">Chance of the most likely tercile (≥ 40% shown; 33% = normal odds). NMME, ${esc(L_.init)} run.</div>`;
   }
   Object.keys(LIVE).forEach(k => { if (S.live[k]) h += LIVE[k].legend(); });
-  if (S.pts.status && !S.iso) h += `<div class="t">${t("Country status")}</div><div class="row">${["emergency", "impacts", "watch"].map(k => `<span class="sw" style="background:${ST[k]}"></span>${esc(t(ST_LABEL[k]))}`).join(" ")}</div>`;
-  h += `<div class="row" style="margin-top:5px"><span class="imp sm" style="background:#555">!</span>${t("verified impact")} <span class="ph sm"></span>${t("news photo")} <span class="pin" style="width:8px;height:8px;background:#555;display:inline-block"></span>${t("news report")} <span class="ring"></span>${t("loss estimate")}</div>`;
+  if (S.pts.status && !S.iso) h += `<div class="t">${t("Country status")}</div>${["emergency", "impacts", "watch"].map(k => `<div class="row"><span class="sw" style="background:${ST[k]}"></span>${esc(t(ST_LABEL[k]))}</div>`).join("")}`;
+  if (!detail()) h += `<div class="row" style="margin-top:5px"><span class="clab-sw"></span>${t("country summary: hazards, deaths, people affected, loss estimate")}</div><div class="row">${["flood", "drought", "fisheries", "food", "energy", "canal", "health", "marine"].map(k => `<i class="hzdot" style="background:${HZ[k]}"></i>${esc(S.lang === "es" ? HZ_ES[k] : k)}`).join(" ")}</div><div class="src">${t("Zoom in or pick a country to see verified impacts, news photos and reports.")}</div>`;
+  else h += `<div class="row" style="margin-top:5px"><span class="imp sm" style="background:#555">!</span>${t("verified impact")} <span class="ph sm"></span>${t("news photo")} <span class="pin" style="width:8px;height:8px;background:#555;display:inline-block"></span>${t("news report")} <span class="ring"></span>${t("loss estimate")}</div>`;
   $("#legend").innerHTML = `<div class="lgh">${t("Legend")} <span>▾</span></div><div class="lgb">${h}</div>`;
   $("#legend .lgh").onclick = () => $("#legend").classList.toggle("collapsed");
 }
