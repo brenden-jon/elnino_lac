@@ -162,4 +162,11 @@ if __name__ == "__main__":
     try:
         main()
     except Exception as e:
+        import traceback
         print("drought products failed, keeping previous:", e, file=sys.stderr)
+        # keep the reason in the repository: Action logs need a GitHub login to read
+        open(os.path.join(OUT, "last_error.txt"), "w").write(datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC\n") + traceback.format_exc())
+        sys.exit(1)
+    else:
+        p = os.path.join(OUT, "last_error.txt")
+        if os.path.exists(p): os.remove(p)
