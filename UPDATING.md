@@ -60,3 +60,8 @@ The site and the situation report switch fully between English and Spanish. The 
 - Curated text in `raw/*.json` is written in English. `raw/i18n_es.json` maps each English string (exact text) to Spanish; `build_data.py` copies it into `data/site.json` as `i18n_es`, and the page swaps the strings when Spanish is on. Any field `x` can also be given a `x_es` sibling, which wins over the map.
 - **When you add or edit a curated English string, add its Spanish version to `raw/i18n_es.json`**, or it will show in English on the Spanish page. Auto-generated response options carry their own Spanish (`title_es`/`text_es`).
 - Not translated on purpose: news headlines, World Bank project names and the titles of cited sources stay in their original language. The NOAA CPC outlook sentence is rendered in Spanish from its standard wording, with the English original as fallback.
+- **Check:** `python scripts/check_i18n.py` lists every curated string without Spanish (also written to `data/i18n_missing.json`; `--strict` exits 1). The daily Action runs it and shows a warning on the run when anything is missing.
+
+## Daily curation
+
+The Actions refresh the automatic feeds only. Web searching, verifying impacts and writing text is done by a curation pass: see `DAILY_CURATION.md` for the routine and a prompt for a scheduled Claude session.
