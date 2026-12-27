@@ -245,3 +245,5 @@ table.gauges td{vertical-align:middle}
 .secbar { display: flex; height: 16px; border-radius: 4px; overflow: hidden; margin: 4px 0 6px; }
 .secbar span { display: block; height: 100%; }
 .t.ep td { padding: 3px 6px; }
+
+.ctip-s{white-space:nowrap;padding:4px 8px}.ctip-s .tip-go{color:#7b8794;margin-left:8px;font-size:11px}

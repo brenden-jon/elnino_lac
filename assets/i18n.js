@@ -231,5 +231,6 @@ window.ES = {
   "Weak": "Débil",
   "Absent": "Ausente",
   "Unknown": "Desconocida",
-  "source": "fuente"
+  "source": "fuente",
+  "click to open": "clic para abrir"
 };

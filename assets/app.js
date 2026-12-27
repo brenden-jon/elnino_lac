@@ -164,7 +164,9 @@ function buildMap() {
     pane: "ctry", style: f => ctryStyle(f.properties.iso3),
     onEachFeature: (f, lyr) => {
       const iso = f.properties.iso3;
-      lyr.bindTooltip(() => tipCountry(iso), { sticky: true, className: "ctip" });
+      /* short hover label only; none over the selected country, whose details are already in the side panel */
+      lyr.bindTooltip(() => tipShort(iso), { sticky: true, direction: "top", offset: [0, -10], className: "ctip ctip-s" });
+      lyr.on("tooltipopen", () => { if (iso === S.iso) lyr.closeTooltip(); });
       lyr.on("click", () => go(iso, "map"));
       lyr.on("mouseover", () => lyr.setStyle({ weight: 2.4 })); lyr.on("mouseout", () => lyr.setStyle(ctryStyle(iso)));
     }
@@ -172,6 +174,10 @@ function buildMap() {
   buildPoints(); buildModeBar(); buildLayerControl(); setGrid(S.grid); updateLegend();
   $("#layers").classList.add("collapsed");
   if (window.innerWidth < 900) $("#legend").classList.add("collapsed");
+}
+function tipShort(iso) {
+  const c = C(iso);
+  return `<span class="tip-c">${esc(cname(iso))}</span> · <span style="color:${ST[c.status]}">${esc(t(ST_LABEL[c.status]))}</span><span class="tip-go">${t("click to open")}</span>`;
 }
 function tipCountry(iso) {
   const c = C(iso), kf = c.kf || {}, r = rapidOf(iso);
