@@ -130,12 +130,12 @@
   ]
  },
  "COL": {
-  "summary": "Cat DDO in place and a national disaster declared, but the power system and the loss of the IMF Flexible Credit Line leave the fiscal buffer thinner.",
+  "summary": "National disaster declared, but the World Bank Cat DDO was already drawn for the August earthquake, and the power system and the loss of the IMF Flexible Credit Line leave the fiscal buffer thinner.",
   "opportunities": [
    {
-    "t": "Fourth Disaster Risk Management DPF with Cat DDO (US$200m) is available following the national disaster declaration (Decree 0802).",
-    "s": "World Bank projects database, P181256",
-    "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P181256"
+    "t": "The IDB US$400m contingent credit (Colombia's first CCF) is the main pre-arranged line still available after the national disaster declaration (Decree 0802).",
+    "s": "IDB project CO-O0018",
+    "url": "https://www.iadb.org/en/project/CO-O0018"
    },
    {
     "t": "IDB Contingent Credit Facility of US$400m (first CCF, May 2024).",
@@ -147,6 +147,11 @@
    }
   ],
   "gaps": [
+   {
+    "t": "The World Bank Cat DDO IV (US$200m) was fully drawn in August 2026 for the Chocó earthquake, so there is no World Bank contingent money left for El Niño; options are CERCs, restructuring or a new operation.",
+    "s": "World Bank press release, 24 Sep 2026",
+    "url": "https://www.bancomundial.org/es/news/press-release/2026/09/24/world-bank-group-provides-additional-financing-to-support-colombia-earthquake"
+   },
    {
     "t": "The IMF Flexible Credit Line was cancelled from October 2025, removing a large precautionary buffer.",
     "s": "El Niño 2026 LATAM report (July 2026 draft; PREPARA country profiles)"

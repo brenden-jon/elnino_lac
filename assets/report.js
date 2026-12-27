@@ -1,6 +1,7 @@
 /* Situation report: region or one country, built in the browser from the same data as the tracker, printed to PDF. */
 const LANG = (new URLSearchParams(location.search).get("lang") || (() => { try { return localStorage.getItem("lang"); } catch (e) { return null; } })() || "en") === "es" ? "es" : "en";
 const ES = {
+ "already drawn": "ya desembolsado",
  "Pre-impact risk model (October 2026)": "Modelo de riesgo previo al impacto (octubre de 2026)", "expected damage and loss": "daños y pérdidas esperados", "of GDP": "del PIB", "median": "mediana", "Damage to assets": "Daños a activos", "lost flows": "flujos perdidos", "largest sectors": "sectores principales", "agriculture": "agricultura", "infrastructure": "infraestructura", "productive": "sectores productivos", "property": "vivienda y propiedad", "other": "otros", "expected damage and loss (pre-impact model)": "daños y pérdidas esperados (modelo previo al impacto)", "Expected damage and loss (pre-impact risk model)": "Daños y pérdidas esperados (modelo de riesgo previo al impacto)", "Expected": "Esperado", "% of GDP": "% del PIB", "Region": "Región", "Countries under US$300m expected are not listed.": "No se listan los países con menos de US$300 millones esperados.",
  "Whole region": "Toda la región", "Emergency declared": "Emergencia declarada", "Impacts reported": "Impactos reportados", "Watch": "Vigilancia",
  "deaths": "muertes", "people affected": "personas afectadas", "families affected": "familias afectadas", "displaced or evacuated": "desplazados o evacuados", "homes damaged": "viviendas dañadas", "ha of crops hit": "ha de cultivos afectadas", "in food crisis (IPC 3+)": "en crisis alimentaria (CIF 3+)",
@@ -179,12 +180,13 @@ function regionReport() {
   const decl = []; cs.forEach(c => (c.declarations || []).forEach(d => decl.push({ ...d, name: LANG === "es" ? c.name_es : c.name_en }))); decl.sort((a, b) => b.date.localeCompare(a.date));
   const cat = cs.filter(c => c.financing && (has(c.financing.wb_catddo) || has(c.financing.wb_rro))).sort((a, b) => a.name_en.localeCompare(b.name_en));
   const ex = SITE.expected.regional;
-  const catOn = v => /^\s*[~\d]|Cat DDO/i.test(String(v || "")) && !/pending|preparation/i.test(String(v));
+  const catOn = v => /^\s*[~\d]|Cat DDO/i.test(String(v || "")) && !/pending|preparation|\bdisbursed\b|\bdrawn\b/i.test(String(v));
+  const catDrawn = cs.filter(c => c.financing && /\bdisbursed\b|\bdrawn\b/i.test(String(c.financing.wb_catddo || ""))).map(c => LANG === "es" ? c.name_es : c.name_en);
   const nCat = cs.filter(c => c.financing && catOn(c.financing.wb_catddo)).length, emNoCat = cs.filter(c => c.status === "emergency" && c.financing && !has(c.financing.wb_catddo) && !has(c.financing.wb_rro)).map(c => LANG === "es" ? c.name_es : c.name_en);
   const glance = [
     `${cs.filter(c => c.status === "emergency").length} ${T("countries with an emergency declared")}, ${fmtN(deaths)} ${T("deaths reported")}.`,
     T("Main hotspots") + ": " + list.filter(c => c.status === "emergency").slice(0, 6).map(c => esc(LANG === "es" ? c.name_es : c.name_en)).join(", ") + ".",
-    `${nCat} ${T("countries hold an effective or approved World Bank Cat DDO")}; ${T("emergency countries without World Bank contingent financing")}: ${emNoCat.map(esc).join(", ") || "–"}.`,
+    `${nCat} ${T("countries hold an effective or approved World Bank Cat DDO")}${catDrawn.length ? ` (${T("already drawn")}: ${catDrawn.map(esc).join(", ")})` : ""}; ${T("emergency countries without World Bank contingent financing")}: ${emNoCat.map(esc).join(", ") || "–"}.`,
     esc(SITE.policy_region?.summary || "")].filter(Boolean);
   return `<p class="lead">${esc(r.headline)}</p>
     <div class="glance"><b>${T("At a glance")}</b><ul>${glance.map(g => `<li>${g}</li>`).join("")}</ul></div>

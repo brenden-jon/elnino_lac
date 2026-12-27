@@ -1,9 +1,9 @@
 {
  "_note": "Pre-arranged financing by country. Figures are committed or approved amounts in US$ million, not confirmed undrawn balances. TBC = not public. Compiled July 2026 from public project documents, updated with later public announcements. Country teams should verify before operational use.",
- "_as_of": "2026-12-25",
+ "_as_of": "2026-12-27",
  "instruments": {
   "MEX": {
-   "wb_catddo": "500 (P512359, listed as active in the World Bank projects database; status to confirm)",
+   "wb_catddo": "500 (first Cat DDO, P512359, approved 21 Oct 2026; covers disasters and health emergencies; no drawdown reported)",
    "wb_rro": "No",
    "idb_ccf": "—",
    "caf": "—",
@@ -19,7 +19,7 @@
    "other": "No"
   },
   "COL": {
-   "wb_catddo": "Cat DDO IV, 200",
+   "wb_catddo": "200 (Cat DDO IV): fully drawn in August 2026 for the Chocó earthquake, so not available for El Niño; a further US$200m was approved on 24 Sep 2026 for the earthquake response",
    "wb_rro": "TBC",
    "idb_ccf": "400 (first CCF, May 2024)",
    "caf": "Member; no dedicated line identified",
@@ -38,7 +38,7 @@
    "wb_catddo": "200 (first ever, P510158, approved 26 Nov 2025)",
    "wb_rro": "TBC",
    "idb_ccf": "Active (2016 payout US$160m)",
-   "caf": "Contingent TBC; US$450m DRM loan approved Mar 2026",
+   "caf": "100 contingent line (approved Mar 2026), drawn as part of a US$185m CAF package on 26 Dec 2026",
    "ccrif": "No",
    "other": "No"
   },
@@ -147,12 +147,12 @@
    "other": "No"
   },
   "PAN": {
-   "wb_catddo": "100 (P174191, Mar 2022)",
+   "wb_catddo": "100 (P174191, Mar 2022); undrawn balance not confirmed",
    "wb_rro": "Yes",
    "idb_ccf": "TBC",
    "caf": "—",
    "ccrif": "Yes (XSR)",
-   "other": "No"
+   "other": "Parametric earthquake insurance paid US$17.4m after the 9 Oct 2026 earthquake"
   },
   "BLZ": {
    "wb_catddo": "20",
@@ -422,7 +422,7 @@
    "date": "2026-12-13",
    "iso3": "ECU",
    "kind": "trigger",
-   "text": "A national emergency was declared on 13 Dec. Under the Ecuador DRM DPF with Cat DDO (P510158, US$200m), an emergency declaration is the drawdown trigger. No drawdown had been reported publicly by 25 Dec.",
+   "text": "A national emergency was declared on 13 Dec. Under the Ecuador DRM DPF with Cat DDO (P510158, US$200m), an emergency declaration is the drawdown trigger. No drawdown had been reported publicly by 27 Dec.",
    "url": "https://www.bancomundial.org/es/news/press-release/2025/11/26/world-bank-supports-economic-reform-agenda-and-disaster-risk-management-efforts-in-ecuador"
   },
   {
@@ -557,6 +557,48 @@
    "kind": "context",
    "text": "IDB is preparing US$2.2bn in new El Niño operations for Bolivia, Colombia, Costa Rica, El Salvador and Peru, for approval between December 2026 and early 2027; US$4bn of IDB contingent credit is already available to 14 countries.",
    "url": "https://www.infobae.com/america/agencias/2026/11/24/el-banco-interamericano-de-desarrollo-destinara-2200-millones-para-hacer-frente-a-el-nino/"
+  },
+  {
+   "date": "2026-08-13",
+   "iso3": "COL",
+   "kind": "context",
+   "text": "World Bank: Colombia drew its US$200m Cat DDO three days after the 10 Aug Chocó earthquake; the World Bank approved a further US$200m on 24 Sep. The Cat DDO is therefore no longer available for the El Niño response; Colombia still has the IDB US$400m contingent credit.",
+   "url": "https://www.bancomundial.org/es/news/press-release/2026/09/24/world-bank-group-provides-additional-financing-to-support-colombia-earthquake"
+  },
+  {
+   "date": "2026-10-21",
+   "iso3": "MEX",
+   "kind": "response",
+   "text": "World Bank approved US$500m, Mexico's first Cat DDO, giving fast access to funds after a declared disaster or health emergency; no drawdown reported.",
+   "url": "https://www.worldbank.org/en/news/press-release/2026/10/21/world-bank-approves-us-500-million-to-strengthen-mexico-resilience-to-disasters"
+  },
+  {
+   "date": "2026-10-15",
+   "iso3": "PAN",
+   "kind": "context",
+   "text": "Panama's parametric earthquake insurance paid US$17.4m after the 9 Oct earthquake (paid through the Fondo de Ahorro de Panamá).",
+   "url": "https://www.prensa.com/economia/panama-recibira-174-millones-de-seguro-catastrofico-tras-terremoto/"
+  },
+  {
+   "date": "2026-10-30",
+   "iso3": "PER",
+   "kind": "government",
+   "text": "Congress approved Law 32744: a supplementary budget of up to S/8,228m (about US$2.2bn) for El Niño 2026–27, about half to be financed by an international loan (lender not named).",
+   "url": "https://elcomercio.pe/economia/peru/mef-nuevo-credito-suplementario-en-enero-de-2027-para-financiar-colegios-y-programas-sociales-ultimas-noticia/"
+  },
+  {
+   "date": "2026-11-29",
+   "iso3": "PER",
+   "kind": "government",
+   "text": "MEF authorised more than S/1,154m in supplementary credits and transfers for El Niño impacts, and guarantees of up to 95% on loans to small firms affected by El Niño (Fondo Crecer).",
+   "url": "https://andina.pe/agencia/noticia-mef-autoriza-creditos-suplementarios-y-transferencias-mas-s-1154-millones-1101830.aspx"
+  },
+  {
+   "date": "2026-12-23",
+   "iso3": "PRY",
+   "kind": "response",
+   "text": "CAF approved up to US$250,000 in humanitarian aid, disbursed US$25m to AFD for loans to affected SMEs, and recalled Paraguay's US$300m CAF contingent credit line.",
+   "url": "https://www.abc.com.py/economia/2026/12/23/caf-anuncia-ayuda-humanitaria-de-hasta-us-250000-para-damnificados/"
   }
  ]
 }

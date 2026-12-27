@@ -146,7 +146,7 @@ def auto_options(iso3, c, fin_i, ready, projects, focus):
     cat_np = _re.sub(r"\(.*?\)", "", cat)
     pend = bool(_re.search(r"pending|preparation", cat_np, _re.I)) or (cat.strip().lower().startswith("in preparation"))
     if GTM_PENDING.search(cat): pend = True
-    if _num(cat) and not pend and _re.search(r"disbursed|drawn", cat, _re.I):
+    if _num(cat) and not pend and _re.search(r"\bdisbursed\b|\bdrawn\b", cat, _re.I):
         out.append({"kind": "contingent", "title": "Cat DDO already drawn", "text": f"{cat}. The contingent line is used; further World Bank support would come from restructuring or emergency components (CERC) of existing projects, or a new operation.", "url": PURL + catp["id"] if catp else None})
     elif _num(cat) and not pend:
         out.append({"kind": "contingent", "title": f"Cat DDO available: US${_num(cat).group(1)}m",
