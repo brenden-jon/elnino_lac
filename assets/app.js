@@ -47,9 +47,12 @@ const mainList = () => Object.values(S.site.countries).filter(c => !TERRITORIES.
   $("#home").onclick = e => { e.preventDefault(); if (S.mode !== "impacts") setMode("impacts"); go(null, "map"); };
   $("#lang-en").onclick = () => setLang("en"); $("#lang-es").onclick = () => setLang("es");
   buildScope(); buildMap();
+  const urlLang = new URLSearchParams(location.search).get("lang"); let saved = null; try { saved = localStorage.getItem("lang"); } catch (e) { }
+  const startLang = urlLang || saved || ((navigator.language || "").toLowerCase().startsWith("es") ? "es" : "en");
   const [a, b] = location.hash.slice(1).split("/");
   const iso = a && C(a.toUpperCase()) ? a.toUpperCase() : null, tab = ["losses", "finance", "news", "about"].includes(iso ? b : a) ? (iso ? b : a) : "map";
   go(iso, tab, true);
+  if (startLang === "es") setLang("es");
   const fromHash = () => { const [x, y] = location.hash.slice(1).split("/"); const i = x && C(x.toUpperCase()) ? x.toUpperCase() : null; const tb = ["losses", "finance", "news", "about"].includes(i ? y : x) ? (i ? y : x) : "map"; if (i !== S.iso || tb !== S.tab) go(i, tb, false, true); };
   window.addEventListener("popstate", fromHash); window.addEventListener("hashchange", fromHash);
 })().catch(e => { document.body.insertAdjacentHTML("beforeend", `<div class="note" style="position:fixed;top:70px;left:20px;z-index:9999">Data failed to load: ${esc(e.message)}</div>`); console.error(e); });
@@ -65,12 +68,13 @@ function go(iso, tab = S.tab, first = false, fromHistory = false) {
   document.querySelectorAll(".tab").forEach(s => s.classList.toggle("on", s.id === "tab-" + tab));
   const h = "#" + [iso, tab !== "map" ? tab : null].filter(Boolean).join("/");
   if (!fromHistory && location.hash !== h && !(h === "#" && !location.hash)) history[first ? "replaceState" : "pushState"](null, "", h === "#" ? location.pathname : h);
-  if (changed) { restyle(); buildNewsLayer(); if (S.map) iso ? flyTo(iso) : S.map.flyToBounds(REGION, { padding: [10, 10], duration: .6 }); if (iso && !["impacts", "flood"].includes(S.mode)) setMode("impacts"); }
+  if (changed) { restyle(); buildNewsLayer(); if (S.map) iso ? flyTo(iso) : S.map.flyToBounds(REGION, { padding: [10, 10], duration: .6 }); setMode(defaultMode(iso)); }
   if (tab === "map") { setTimeout(() => S.map.invalidateSize(), 50); iso ? renderCountry(iso) : renderRegion(); }
   if (tab === "losses") renderLosses();
   if (tab === "finance") renderFinance();
   if (tab === "news") renderNews();
   if (tab === "about") renderAbout();
+  const rb = $("#repbtn"); if (rb) { rb.href = "report.html?lang=" + S.lang + (iso ? "#" + iso : ""); rb.title = t("Printable situation report (PDF)") + ": " + (iso ? cname(iso) : t("whole region")); }
   document.title = (iso ? cname(iso) + " · " : "") + "El Niño 2026–27 · " + (S.lang === "es" ? "América Latina y el Caribe" : "Latin America and the Caribbean");
 }
 const linkIso = (iso, label) => `<a href="#" data-iso="${iso}">${esc(label ?? cname(iso))}</a>`;
@@ -87,7 +91,8 @@ function buildScope() {
 }
 
 function setLang(l) {
-  S.lang = l; $("#lang-en").classList.toggle("on", l === "en"); $("#lang-es").classList.toggle("on", l === "es");
+  S.lang = l; try { localStorage.setItem("lang", l); } catch (e) { }
+  $("#lang-en").classList.toggle("on", l === "en"); $("#lang-es").classList.toggle("on", l === "es");
   document.documentElement.lang = l;
   document.querySelectorAll("[data-i18n]").forEach(el => { el.dataset.en ??= el.textContent; el.textContent = t(el.dataset.en); });
   setUpdated(); buildScope(); buildModeBar(); buildLayerControl(); updateLegend(); go(S.iso, S.tab);
@@ -140,8 +145,9 @@ function tipCountry(iso) {
 }
 function ctryStyle(iso) {
   const st = C(iso)?.status || "watch", sel = iso === S.iso, focus = !!S.iso;
-  if (focus && !sel) return { color: "#b4bec8", weight: .6, fillColor: "#eef1f4", fillOpacity: Object.values(S.live).some(Boolean) ? .1 : S.grid === "none" ? .5 : .2 };
-  if (sel) return { color: "#0f2a43", weight: 3, fillColor: ST[st], fillOpacity: S.grid === "none" ? .06 : 0 };
+  const sit = S.mode === "fsit" || S.mode === "dsit";
+  if (focus && !sel) return { color: "#b4bec8", weight: .6, fillColor: "#eef1f4", fillOpacity: sit || Object.values(S.live).some(Boolean) ? .12 : S.grid === "none" ? .5 : .2 };
+  if (sel) return { color: "#0f2a43", weight: sit ? 2 : 3, fillColor: ST[st], fillOpacity: S.grid === "none" && !sit ? .06 : 0 };
   const fillOn = S.pts.status;
   return { color: st === "watch" ? "#8a96a3" : ST[st], weight: st === "watch" ? .7 : 1.4, fillColor: ST[st], fillOpacity: fillOn ? (st === "watch" ? .04 : (S.grid === "none" ? .32 : .08)) : 0 };
 }
@@ -157,6 +163,8 @@ function flyTo(iso) {
 /* map views: one click sets the right layers for a question */
 const MODES = [
   ["impacts", "Impacts", { grid: "none", live: [] }],
+  ["fsit", "Flood situation", { grid: "none", live: [], country: true }],
+  ["dsit", "Drought situation", { grid: "rain", live: ["smap"], country: true }],
   ["flood", "Flood water now", { grid: "none", live: ["flood"] }],
   ["sst", "Sea temperature", { grid: "sst", live: [] }],
   ["rain", "Rain outlook", { grid: "rain", live: [] }],
@@ -164,7 +172,9 @@ const MODES = [
 ];
 function buildModeBar() {
   const g = S.site.grids.layers, seas = k => (g[k]?.seasons || []).map((s, i) => `<option value="${i}" ${i === S.season ? "selected" : ""}>${esc(S.lang === "es" ? s.label_es : s.label)}</option>`).join("");
-  $("#modes").innerHTML = MODES.map(([k, l]) => `<button data-mode="${k}" class="${S.mode === k ? "on" : ""}">${esc(t(l))}</button>`).join("") +
+  const fc = S.iso ? (C(S.iso).focus || []) : [];
+  const show = ([k]) => k === "fsit" ? !!(S.iso && C(S.iso).floods) : k === "dsit" ? fc.includes("drought") : true;
+  $("#modes").innerHTML = MODES.filter(show).map(([k, l]) => `<button data-mode="${k}" class="${S.mode === k ? "on" : ""}">${esc(t(l))}</button>`).join("") +
     ((S.mode === "rain" || S.mode === "temp") ? `<select id="season" title="${t("Season")}">${seas(S.mode)}</select>` : "") +
     `<button class="more ${S.basemap === "topo" ? "on2" : ""}" id="basetoggle" title="${t("Detailed: towns, roads, terrain")}">${S.basemap === "topo" ? t("Light map") : t("Detailed map")}</button>` +
     `<button class="more" id="morelayers">${t("More layers")} ▾</button>`;
@@ -175,6 +185,8 @@ function buildModeBar() {
 }
 function setMode(k) {
   const m = MODES.find(x => x[0] === k)[2]; S.mode = k;
+  setSituation(k === "fsit" ? S.iso : null); if (S.sitSwap && k !== "fsit") { S.map.off("zoomend", S.sitSwap); S.sitSwap = null; }
+  setTimeout(togglePts, 0);
   Object.keys(LIVE).forEach(l => setLive(l, m.live.includes(l)));
   setGrid(m.grid); buildModeBar(); buildLayerControl();
 }
@@ -317,7 +329,7 @@ function newsPopup(n) {
 }
 function togglePts() {
   const d = detail();
-  const on = { impacts: S.pts.impacts && d, news: S.pts.news && d, rapid: S.pts.rapid && d, gdacs: S.pts.gdacs, hydro: S.pts.hydro, labels: S.pts.impacts && !d };
+  const on = { impacts: S.pts.impacts && d, news: S.pts.news && d && S.mode !== "fsit", rapid: S.pts.rapid && d, gdacs: S.pts.gdacs, hydro: S.pts.hydro, labels: S.pts.impacts && !d };
   Object.keys(on).forEach(k => { const l = S.L[k]; if (!l) return; on[k] ? l.addTo(S.map) : S.map.removeLayer(l); });
   restyle(); updateLegend();
 }
@@ -337,6 +349,7 @@ function updateLegend() {
       <span class="bar" style="width:80px">${c.slice(4).map(x => `<span style="background:${x}"></span>`).join("")}</span> ${dry ? "Wetter" : "Warmer"}</div>
       <div class="src">Chance of the most likely tercile (≥ 40% shown; 33% = normal odds). NMME, ${esc(L_.init)} run.</div>`;
   }
+  if (S.mode === "fsit") h += sitLegend();
   Object.keys(LIVE).forEach(k => { if (S.live[k]) h += LIVE[k].legend(); });
   if (S.pts.status && !S.iso) h += `<div class="t">${t("Country status")}</div>${["emergency", "impacts", "watch"].map(k => `<div class="row"><span class="sw" style="background:${ST[k]}"></span>${esc(t(ST_LABEL[k]))}</div>`).join("")}`;
   if (!detail()) h += `<div class="row" style="margin-top:5px"><span class="clab-sw"></span>${t("country summary: hazards, deaths, people affected, loss estimate")}</div><div class="row">${["flood", "drought", "fisheries", "food", "energy", "canal", "health", "marine"].map(k => `<i class="hzdot" style="background:${HZ[k]}"></i>${esc(S.lang === "es" ? HZ_ES[k] : k)}`).join(" ")}</div><div class="src">${t("Zoom in or pick a country to see verified impacts, news photos and reports.")}</div>`;
@@ -426,9 +439,10 @@ function renderCountry(iso) {
   $("#panel").innerHTML = `<div class="crumb"><a href="#" id="back">${t("Region")}</a> › <b>${esc(cname(iso))}</b></div>
     <h2>${esc(cname(iso))} <span class="badge ${c.status}">${esc(t(ST_LABEL[c.status]))}</span></h2>
     ${c.headline ? `<p class="lead">${esc(c.headline)}</p>` : ""}
-    <nav class="pnav"><a data-sec="p-imp">${t("Impacts")}</a><a data-sec="p-loss">${t("Losses")}</a><a data-sec="p-resp">${t("Response")}</a><a data-sec="p-out">${t("Outlook")}</a><a data-sec="p-news">${t("News & photos")}</a></nav>
+    <nav class="pnav"><a data-sec="p-imp">${t("Impacts")}</a>${c.floods ? `<a data-sec="p-ops">${t("Flood situation")}</a>` : ""}<a data-sec="p-loss">${t("Losses")}</a><a data-sec="p-resp">${t("Response")}</a><a data-sec="p-out">${t("Outlook")}</a><a data-sec="p-news">${t("News & photos")}</a></nav>
 
     <div id="p-imp"></div>${kfCards(c)}
+    <div id="p-ops"></div>
     ${photos.length ? `<div class="photos">${photos.map(n => `<a href="${esc(n.link)}" target="_blank" rel="noopener" title="${esc(n.title)}"><img src="${esc(n.image)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="cap">${esc(n.title.slice(0, 70))}${n.title.length > 70 ? "…" : ""}<br><i>${esc(n.source)} · ${date(n.date)}</i></span></a>`).join("")}</div>` : ""}
     ${imps.length ? `<div class="sec">${t("Verified impacts")} <span class="hint">${imps.length}</span></div>${imps.map((i, k) => `<div class="item ${k > 3 ? "more" : ""}">${hzTag(i.hazard)} <b>${esc(i.place || "")}</b> · <span class="faint">${date(i.date)}</span>${i.lat != null ? ` <a href="#" class="zoom" data-lat="${i.lat}" data-lon="${i.lon}" title="${t("show on map")}">⌖</a>` : ""}<br>${esc(i.text)}<div class="meta">${src(i.source, i.url)}</div></div>`).join("")}${imps.length > 4 ? `<a href="#" class="small showmore">${t("Show all")} ${imps.length} →</a>` : ""}` : ""}
     ${gdacs.length ? `<div class="small" style="margin-top:6px"><b>${t("Active GDACS alerts")}:</b> ${gdacs.slice(0, 5).map(e => `${hzTag(e.type)}<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.name)}</a> (${esc(e.alert)})`).join(" · ")}</div>` : ""}
@@ -446,6 +460,9 @@ function renderCountry(iso) {
     <table class="t inst">${inst.map(([l, v]) => `<tr><td>${t(l)}</td><td class="${has(v) ? "" : "faint"}">${esc(v || "—")}</td></tr>`).join("")}</table>
     ${fev.slice(0, 3).map(e => `<div class="item small"><b>${date(e.date)}</b> · <span class="faint">${esc(e.kind)}</span> · ${esc(e.text)} ${ext(e.url)}</div>`).join("")}
 
+    ${assessBlock(iso)}
+    ${respOptions(c)}
+    ${policyBlock(c.policy)}
     <div class="sec" id="p-out">${t("Outlook")}</div>
     ${c.pattern ? `<p class="small"><b>${t("Typical El Niño pattern")}:</b> ${esc(c.pattern)}</p>` : ""}
     ${g.rain ? `<table class="t"><tr><th>${t("Season")}</th><th class="n">${t("Area likely drier")}</th><th class="n">${t("Area likely wetter")}</th></tr>${outlook("rain", "dry", "wet")}</table>` : ""}
@@ -460,11 +477,12 @@ function renderCountry(iso) {
     <div class="ctx small faint">${t("Population")} ${w.pop ? (w.pop / 1e6).toFixed(1) + "M" : "–"} (${w.pop_year || ""}) · ${t("GDP")} ${money(w.gdp)} (${w.gdp_year || ""}) · ${t("GDP per person")} ${money(w.gdppc)}</div>`;
   const P = $("#panel");
   $("#back").onclick = e => { e.preventDefault(); go(null, "map"); };
-  P.querySelectorAll(".pnav a").forEach(a => a.onclick = () => P.scrollTo({ top: $("#" + a.dataset.sec).offsetTop - 70, behavior: "smooth" }));
+  P.querySelectorAll(".pnav a").forEach(a => a.onclick = () => { const el = $("#" + a.dataset.sec); if (P.scrollHeight > P.clientHeight + 5) P.scrollTo({ top: el.offsetTop - 70, behavior: "smooth" }); else window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 110, behavior: "smooth" }); });
   P.querySelectorAll(".zoom").forEach(a => a.onclick = e => { e.preventDefault(); S.map.flyTo([+a.dataset.lat, +a.dataset.lon], 9, { duration: .6 }); });
   P.querySelectorAll(".setmode").forEach(a => a.onclick = e => { e.preventDefault(); setMode(a.dataset.mode); });
   const sm = P.querySelector(".showmore"); if (sm) sm.onclick = e => { e.preventDefault(); P.querySelectorAll(".item.more").forEach(x => x.classList.remove("more")); sm.remove(); };
   bindIsoLinks(P); P.scrollTop = 0;
+  if (c.floods) loadFloods(iso).then(F => { if (S.iso === iso && $("#p-ops")) { $("#p-ops").innerHTML = opsBlock(F, c); bindOps($("#p-ops")); } }).catch(console.error);
 }
 
 // ------------------------------------------------------------------ Losses tab
@@ -515,7 +533,8 @@ function renderLosses() {
   <div style="margin-top:12px">${expRows.map(([i, c]) => { const v = c.expected.strong_net_usd_bn, w = 45 * Math.abs(v) / emax; return `<div class="exprow ${i === iso ? "sel" : ""}">
      ${linkIso(i)}<div class="exbar"><div style="${v < 0 ? `right:50%;width:${w}%;background:#c9483e` : `left:50%;width:${w}%;background:#3f8f5a`}"></div><div class="axis"></div></div>
      <span>${v > 0 ? "+" : ""}${v} <span class="faint">${REV[c.expected.revision]?.[0] || ""}</span></span></div>`; }).join("")}</div>
-  <p class="small faint">US$bn. ▲ ${t("losses likely higher than modelled")} · ▼ ${t("lower (or gain smaller)")} · ● ${t("holds")} · → ${t("shifts into 2027")} (${t("November 2026 review")}). ${t("Red = net loss, green = net gain.")}</p>`;
+  <p class="small faint">US$bn. ▲ ${t("losses likely higher than modelled")} · ▼ ${t("lower (or gain smaller)")} · ● ${t("holds")} · → ${t("shifts into 2027")} (${t("November 2026 review")}). ${t("Red = net loss, green = net gain.")}</p>
+  ${assessBlock(iso, true)}`;
   bindIsoLinks($("#losses"));
 }
 
@@ -523,7 +542,7 @@ function renderLosses() {
 function renderFinance() {
   const cs = S.site.countries, iso = S.iso, rc = v => `<td><span class="rd ${esc(v)}">${esc(v)}</span></td>`;
   if (iso) {
-    const c = C(iso), f = c.financing || {}, r = c.readiness, proj = (c.wb_projects || []).slice().sort((a, b) => (b.catddo - a.catddo) || (b.drm - a.drm) || b.approved.localeCompare(a.approved));
+    const c = C(iso), f = c.financing || {}, r = c.readiness, proj = (c.wb_projects || []).slice().sort((a, b) => (b.catddo - a.catddo) || (b.drm - a.drm) || ((b.sp || 0) - (a.sp || 0)) || b.approved.localeCompare(a.approved));
     const decl = (c.declarations || []).slice().sort((a, b) => b.date.localeCompare(a.date)), fev = (c.fin_events || []).slice().sort((a, b) => b.date.localeCompare(a.date));
     const inst = [["World Bank Cat DDO (US$m)", f.wb_catddo], ["World Bank RRO", f.wb_rro], ["IDB contingent credit (US$m)", f.idb_ccf], ["CAF contingent", f.caf], ["CCRIF SP", f.ccrif], ["Other", f.other]];
     $("#finance").innerHTML = scopeHead(t("Response and financing"), esc(S.site.financing_note)) + `
@@ -532,19 +551,21 @@ function renderFinance() {
     <div class="box"><h3>${t("Pre-arranged instruments")}</h3><table class="t inst">${inst.map(([l, v]) => `<tr><td>${t(l)}</td><td class="${has(v) ? "" : "faint"}">${esc(v || "—")}</td></tr>`).join("")}</table>
       <p class="small faint">${t("Committed or approved amounts, not confirmed undrawn balances.")}</p>
       ${r ? `<h3 style="margin-top:14px">${t("Readiness of national delivery systems")}</h3><table class="t"><tr><th>${t("System")}</th><th>${t("Readiness")}</th><th>${t("MDB-financed")}</th></tr>${[["Disaster risk management", "drm"], ["Social protection", "sp"], ["Agriculture", "agri"], ["Water", "water"], ["Energy", "energy"]].map(([l, k]) => `<tr><td>${t(l)}</td>${rc(r[k])}<td>${esc(r[k + "_mdb"])}</td></tr>`).join("")}</table>${has(r.other) ? `<div class="small">${esc(r.other)}</div>` : ""}<div class="small faint">${t("Assessment, Sept 2026. Confidence")}: ${esc(r.confidence)}.</div>` : ""}</div></div>
-    <h3 style="margin-top:22px">${t("Active World Bank projects relevant to the response")} (${proj.length})</h3>
+    ${respOptions(c, true)}${policyBlock(c.policy, true)}
+    <h3 style="margin-top:22px">${t("Active World Bank projects")} (${proj.length})</h3>
     <p class="small muted">${t("From the World Bank Projects API, refreshed daily. Many investment projects carry a Contingent Emergency Response Component (CERC), which the API does not flag; check project documents.")}</p>
     ${proj.length ? `<div style="overflow:auto"><table class="t"><tr><th>${t("Project")}</th><th class="n">${t("Commitment")}</th><th>${t("Approved")}</th><th>${t("Closes")}</th></tr>
-    ${proj.map(p => `<tr><td><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a> ${p.catddo ? '<span class="badge emergency">Cat DDO</span>' : p.drm ? '<span class="badge impacts">DRM</span>' : ""}<div class="faint">${esc(p.id)}</div></td><td class="n">${money(p.usd)}</td><td>${date(p.approved)}</td><td>${date(p.closing)}</td></tr>`).join("")}</table></div>` : `<p class="small faint">${t("None found.")}</p>`}`;
+    ${proj.map(p => `<tr><td><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a> ${projTags(p)}<div class="faint">${esc(p.id)}${p.sectors?.length ? " · " + esc(p.sectors.join(", ")) : ""}</div></td><td class="n">${money(p.usd)}</td><td>${date(p.approved)}</td><td>${date(p.closing)}</td></tr>`).join("")}</table></div>` : `<p class="small faint">${t("None found.")}</p>`}`;
     return bindIsoLinks($("#finance"));
   }
+  const polR = policyBlock(S.site.policy_region, true);
   const rows = mainList().filter(c => c.financing).sort((a, b) => (ST_RANK[a.status] - ST_RANK[b.status]) || cname(a.iso3).localeCompare(cname(b.iso3)));
   const evs = []; Object.values(cs).forEach(c => (c.fin_events || []).forEach(e => evs.push(e))); evs.sort((a, b) => b.date.localeCompare(a.date));
   const proj = []; Object.values(cs).forEach(c => (c.wb_projects || []).forEach(p => proj.push({ ...p, iso3: c.iso3 })));
-  const drm = proj.filter(p => p.drm || p.catddo).sort((a, b) => (b.catddo - a.catddo) || b.approved.localeCompare(a.approved));
+  const drm = proj.filter(p => p.drm || p.catddo || p.relevant === undefined).sort((a, b) => (b.catddo - a.catddo) || b.approved.localeCompare(a.approved));
   const rdRows = mainList().filter(c => c.readiness).sort((a, b) => (ST_RANK[a.status] - ST_RANK[b.status]) || cname(a.iso3).localeCompare(cname(b.iso3)));
   const cell = v => `<td class="${has(v) ? "" : "faint"}">${esc(v || "—")}</td>`;
-  $("#finance").innerHTML = scopeHead(t("Response and financing"), esc(S.site.financing_note)) + `
+  $("#finance").innerHTML = scopeHead(t("Response and financing"), esc(S.site.financing_note)) + `${polR}
   <h3 style="margin-top:18px">${t("Latest moves")}</h3>${evs.map(e => `<div class="item"><b>${date(e.date)}</b> · ${linkIso(e.iso3)} · <span class="faint">${esc(e.kind)}</span><br>${esc(e.text)} ${ext(e.url)}</div>`).join("")}
   <h3 style="margin-top:22px">${t("Pre-arranged instruments by country")}</h3>
   <div style="overflow:auto"><table class="t"><tr><th>${t("Country")}</th><th>${t("World Bank Cat DDO (US$m)")}</th><th>${t("WB RRO")}</th><th>${t("IDB contingent credit (US$m)")}</th><th>${t("CAF contingent")}</th><th>CCRIF SP</th><th>${t("Other")}</th></tr>
@@ -603,4 +624,126 @@ function renderAbout() {
   <div class="box" style="margin-top:16px"><h3>Boundaries</h3><p class="small">World Bank Official Boundaries (admin 0, 10 m). The boundaries, colours, denominations and any other information shown on these maps do not imply any judgement on the legal status of any territory, or any endorsement or acceptance of such boundaries. Falkland Islands (UK)/Islas Malvinas shown in grey.</p>
    <h3>Images</h3><p class="small">Photos are the lead images of news articles, shown with a link to the publisher; rights remain with the publishers. Generic or mismatched images are removed when reviewed.</p>
    <h3>Data files</h3><p class="small">Everything on this page is in the public repository as JSON: <code>data/site.json</code>, <code>data/news.json</code>, <code>data/events.json</code>, <code>data/enso.json</code>, <code>data/grids/</code>.</p></div>`;
+}
+
+// ------------------------------------------------------------------ country hazard focus: flood situation map + operational panel
+const defaultMode = iso => {
+  if (!iso) return "impacts";
+  const c = C(iso), f = (c.focus || [])[0];
+  if (f === "flood" && c.floods) return "fsit";
+  if (f === "flood") return "flood";
+  if (f === "drought") return "dsit";
+  return "impacts";
+};
+S.F = {};
+async function loadFloods(iso) {
+  if (!S.F[iso]) S.F[iso] = await getJSON(`data/floods/${iso}.json?v=${encodeURIComponent(C(iso).floods || "")}`);
+  return S.F[iso];
+}
+const gaugeState = g => {
+  if (g.level == null || g.max == null) return ["#7b8794", "no record"];
+  if (g.level >= g.max - 0.005) return ["#7a0019", "at or above record"];
+  const r = g.level / g.max;
+  return r >= .95 ? ["#c0222f", "within 5% of record"] : r >= .85 ? ["#e8892c", "high"] : ["#2f6f9f", "normal to elevated"];
+};
+const spark = (ser, w = 120, h = 28, rec) => {
+  const v = (ser || []).filter(r => r.v != null).slice(-30); if (v.length < 2) return "";
+  const vals = v.map(r => r.v).concat(rec != null ? [rec] : []), lo = Math.min(...vals), hi = Math.max(...vals), sx = i => (i / (v.length - 1)) * (w - 2) + 1, sy = x => h - 2 - ((x - lo) / ((hi - lo) || 1)) * (h - 4);
+  const pts = v.map((r, i) => `${sx(i).toFixed(1)},${sy(r.v).toFixed(1)}`).join(" ");
+  return `<svg class="spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${rec != null ? `<line x1="0" x2="${w}" y1="${sy(rec)}" y2="${sy(rec)}" stroke="#c0222f" stroke-dasharray="3 2" stroke-width="1"/>` : ""}<polyline points="${pts}" fill="none" stroke="#0f2a43" stroke-width="1.6"/></svg>`;
+};
+function setSituation(iso) {
+  if (S.L.sit) { S.map.removeLayer(S.L.sit); S.L.sit = null; }
+  if (!iso || !C(iso).floods) return;
+  loadFloods(iso).then(F => {
+    if (S.mode !== "fsit" || S.iso !== iso) return;
+    const g = S.L.sit = L.layerGroup(), v = encodeURIComponent(F.updated);
+    if (!S.map.getPane("sitpop")) { S.map.createPane("sitpop").style.zIndex = 335; S.map.createPane("sitflood").style.zIndex = 345; S.map.createPane("sitpts").style.zIndex = 610; }
+    if (F.pop && S.pts.popd !== false) L.imageOverlay(`data/floods/${F.pop.file}?v=${v}`, F.pop.bounds, { pane: "sitpop", opacity: .75, interactive: false }).addTo(g);
+    if (S.pts.fcst) L.tileLayer.wms("https://ows.globalfloods.eu/glofas-ows/ows.py", { layers: "sumAL42EGE", format: "image/png", transparent: true, version: "1.3.0", pane: "sitflood", opacity: .9, attribution: "GloFAS (Copernicus EMS)" }).addTo(g);
+    if (F.observed) {
+      const lo = L.imageOverlay(`data/floods/${F.observed.file_lo || F.observed.file}?v=${v}`, F.observed.bounds, { pane: "sitflood", opacity: .95, interactive: false });
+      const hi = L.imageOverlay(`data/floods/${F.observed.file}?v=${v}`, F.observed.bounds, { pane: "sitflood", opacity: .95, interactive: false });
+      const swap = () => { if (!S.L.sit) return; const z = S.map.getZoom() >= 8.5; (z ? hi : lo).addTo(g); g.removeLayer(z ? lo : hi); };
+      S.sitSwap && S.map.off("zoomend", S.sitSwap); S.sitSwap = swap; S.map.on("zoomend", swap); setTimeout(swap, 0);
+    }
+    (F.localities?.items || []).filter(l => l.pop >= 500).slice(0, 80).forEach(l => L.circleMarker([l.lat, l.lon], { pane: "sitpts", radius: 3 + Math.min(6, Math.log10(l.pop + 1) * 1.3), color: "#5b1a6e", weight: 1.4, fillColor: "#fff", fillOpacity: .9 })
+      .bindTooltip(`<b>${esc(l.name)}</b>${l.admin1 ? ", " + esc(l.admin1) : ""}<br>${l.pop ? t("population") + " ~" + fmtN(l.pop) + "<br>" : ""}${t("flood water within")} ${fmtN(F.localities.radius_m)} m · ${l.days_ago === 0 ? t("seen today") : t("seen") + " " + l.days_ago + " " + t("days ago")}`).addTo(g));
+    (F.gauges?.stations || []).filter(s => s.lat != null).forEach(s => {
+      const [col, lab] = gaugeState(s);
+      L.marker([s.lat, s.lon], { pane: "sitpts", zIndexOffset: 900, icon: L.divIcon({ className: "", html: `<div class="gauge" style="background:${col}">${s.level != null ? s.level.toFixed(1) : "?"}</div>`, iconSize: [34, 18], iconAnchor: [17, 9] }) })
+        .bindPopup(`<div class="pk">${t("River gauge")} · ${esc(s.river)}</div><b>${esc(s.name)}</b><br><b>${s.level} m</b> ${t("on")} ${date(s.date)} (${s.change_cm > 0 ? "+" : ""}${s.change_cm} cm ${t("in a day")})<br>${t("Record")}: ${s.max} m (${date(s.max_date)})<br><span style="color:${col}">${esc(t(lab))}</span><br>${spark(s.series, 200, 40, s.max)}<br><span class="faint">${src("DMH Paraguay", s.url)}</span>`).addTo(g);
+    });
+    g.addTo(S.map); updateLegend();
+  }).catch(console.error);
+}
+function sitLegend() {
+  const F = S.iso && S.F[S.iso]; if (!F) return `<div class="t">${t("Flood situation")}</div><div class="src">${t("loading…")}</div>`;
+  const o = F.observed;
+  return `<div class="t">${t("Flood situation")}</div>
+    ${o ? `<div class="row"><span class="sw" style="background:#c8001e"></span>${t("flood water, last 3 days")} <span class="sw" style="background:#e83e5a"></span>4–7 <span class="sw" style="background:#f68096"></span>8–${o.days} ${t("days")}</div>` : ""}
+    ${F.pop ? `<div class="row">${t("People per km²")} <span class="bar" style="width:90px">${F.pop.colors.map(c => `<span style="background:${c}"></span>`).join("")}</span> 25 → 5,000+</div>` : ""}
+    <div class="row"><span class="gauge sm" style="background:#7a0019">9.1</span>${t("river gauge, m (red = at record)")}</div>
+    <div class="row"><span class="locdot"></span>${t("locality next to flood water")}</div>
+    ${S.pts.fcst ? `<div class="row"><span class="sw" style="background:#c900ff"></span>&gt;20y <span class="sw" style="background:#e51a1a"></span>5–20y <span class="sw" style="background:#ffa500"></span>2–5y ${t("forecast flow, days 4–10")}</div>` : ""}
+    <label class="row small"><input type="checkbox" id="sit-fcst" ${S.pts.fcst ? "checked" : ""}> ${t("River flow forecast (GloFAS, days 4–10)")}</label>
+    <label class="row small"><input type="checkbox" id="sit-pop" ${S.pts.popd !== false ? "checked" : ""}> ${t("Where people live (WorldPop)")}</label>
+    <div class="src">${t("Observed flood")}: Copernicus GFM (Sentinel-1 radar), ${o ? date(o.passes.at(-1)?.date) + "–" + date(o.passes[0]?.date) : ""}. ${t("Radar sees through cloud but not under dense forest or in built-up areas.")}</div>`;
+}
+document.addEventListener("change", e => {
+  if (e.target.id === "sit-fcst") { S.pts.fcst = e.target.checked; setSituation(S.iso); }
+  if (e.target.id === "sit-pop") { S.pts.popd = e.target.checked; setSituation(S.iso); }
+});
+function opsBlock(F, c) {
+  const o = F.observed, x = F.exposure, L_ = F.localities, G = (F.gauges?.stations || []).filter(s => s.level != null && s.date >= new Date(Date.now() - 10 * 864e5).toISOString().slice(0, 10));
+  const main = G.filter(s => /Paraguay/i.test(s.river)).concat(G.filter(s => !/Paraguay/i.test(s.river))).sort((a, b) => (b.level / (b.max || 99)) - (a.level / (a.max || 99))).slice(0, 10);
+  const nRec = G.filter(s => s.max != null && s.level >= s.max - .005).length;
+  const top = (L_?.items || []).filter(l => l.pop > 0).slice(0, 10);
+  return `<div class="sec">${t("Flood situation")} <span class="hint">${t("updated")} ${date(F.updated.slice(0, 10))}</span></div>
+  <div class="lossgrid ops">
+    ${o ? `<div class="lbox"><span>${t("Flood water mapped")}</span><b>${fmtN(o.area_km2)} km²</b><i>${t("last")} ${o.days} ${t("days")}, Sentinel-1 · ${o.passes.length} ${t("passes")}</i></div>` : ""}
+    ${x ? `<div class="lbox"><span>${t("People living in the flooded area")}</span><b>${compact(x.lo)} – ${compact(x.hi)}</b><i>${t("WorldPop 2020; low = flooded share of each 1 km cell")}</i></div>` : ""}
+    ${L_ ? `<div class="lbox"><span>${t("Localities next to flood water")}</span><b>${fmtN(L_.n)}</b><i>${t("GeoNames places within")} ${fmtN(L_.radius_m)} m</i></div>` : ""}
+    ${G.length ? `<div class="lbox"><span>${t("River gauges at record")}</span><b class="${nRec ? "neg" : ""}">${nRec} / ${G.length}</b><i>DMH, ${date(G.map(s => s.date).sort().at(-1))}</i></div>` : ""}
+  </div>
+  ${c.flood_outlook ? `<div class="item opt small"><b>${t("Forecast")}:</b> ${esc(c.flood_outlook.text)} <span class="faint">${date(c.flood_outlook.date)} · ${src(c.flood_outlook.source, c.flood_outlook.url)}</span></div>` : ""}
+  ${main.length ? `<table class="t gauges"><tr><th>${t("Gauge")}</th><th class="n">${t("Level")}</th><th class="n">${t("24 h")}</th><th class="n">${t("Record")}</th><th>${t("Trend")}</th></tr>${main.map(s => { const [col] = gaugeState(s); return `<tr><td>${s.lat != null ? `<a href="#" class="zoom" data-lat="${s.lat}" data-lon="${s.lon}">${esc(s.name)}</a>` : esc(s.name)}<div class="faint">${esc(s.river)}</div></td><td class="n"><b style="color:${col}">${s.level.toFixed(2)}</b></td><td class="n">${s.change_cm > 0 ? "+" : ""}${s.change_cm}</td><td class="n">${s.max ?? "–"}<div class="faint">${s.max_date ? s.max_date.slice(0, 4) : ""}</div></td><td>${spark(s.series, 90, 22, s.max)}</td></tr>`; }).join("")}</table>
+  <div class="small faint">${t("Metres at the gauge (not depth). Where the record date is this month, the river has set a new record.")} ${src(F.gauges.source, F.gauges.url)}</div>` : ""}
+  ${top.length ? `<div class="small" style="margin-top:8px"><b>${t("Largest localities next to flood water")}:</b> ${top.map(l => `<a href="#" class="zoom" data-lat="${l.lat}" data-lon="${l.lon}">${esc(l.name)}</a> <span class="faint">(${compact(l.pop)})</span>`).join(", ")}</div>` : ""}
+  <div class="small faint" style="margin-top:6px">${t("Mapped from satellite radar by Copernicus GFM; people from WorldPop; places from GeoNames. A first indication for targeting, not a damage assessment.")} ${o ? src("Copernicus GFM", o.url) : ""}</div>
+  ${S.mode !== "fsit" ? `<p class="small"><a href="#" class="setmode" data-mode="fsit">${t("Show the flood situation map")} →</a></p>` : ""}`;
+}
+function bindOps(root) {
+  root.querySelectorAll(".zoom").forEach(a => a.onclick = e => { e.preventDefault(); S.map.flyTo([+a.dataset.lat, +a.dataset.lon], 10, { duration: .6 }); });
+  root.querySelectorAll(".setmode").forEach(a => a.onclick = e => { e.preventDefault(); setMode(a.dataset.mode); });
+}
+const projTags = p => (p.catddo ? '<span class="badge emergency">Cat DDO</span> ' : "") + (p.drm && !p.catddo ? '<span class="badge impacts">DRM</span> ' : "") + (p.sp ? '<span class="badge sp">Social protection</span> ' : "");
+const RO_ICON = { contingent: "⚠", cerc: "⚡", project: "▣", sp: "♥", budget: "$" };
+function respOptions(c, full) {
+  const ro = c.response_options || [], proj = (c.wb_projects || []);
+  const sp = proj.filter(p => p.sp), drm = proj.filter(p => p.drm || p.catddo);
+  if (!ro.length && !proj.length) return "";
+  return `<${full ? "h3" : "div class=\"sec\""} id="p-opt" style="${full ? "margin-top:22px" : ""}">${t("World Bank response options")}</${full ? "h3" : "div"}>
+    ${ro.map(o => `<div class="item opt"><b>${RO_ICON[o.kind] || "•"} ${esc(o.title)}</b><br>${esc(o.text)} ${o.url ? ext(o.url) : ""}</div>`).join("")}
+    ${!full && proj.length ? `<div class="small">${t("Active portfolio")}: ${proj.length} ${t("projects")} (${money(proj.reduce((a, p) => a + (p.usd || 0), 0))})${drm.length ? `; ${drm.length} DRM/Cat DDO` : ""}${sp.length ? `; ${sp.length} ${t("with social protection")}: ${sp.slice(0, 3).map(p => `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>`).join(", ")}` : ""}. <a href="#" data-go="finance">${t("All projects")} →</a></div>` : ""}`;
+}
+function policyBlock(p, full) {
+  if (!p) return "";
+  const li = x => `<li>${esc(x.t)} <span class="faint">— ${x.url ? src(x.s, x.url) : esc(x.s)}</span></li>`;
+  return `<${full ? "h3" : "div class=\"sec\""} id="p-pol" style="${full ? "margin-top:22px" : ""}">${t("Policy assessment")}</${full ? "h3" : "div"}>
+    ${p.summary ? `<p class="small"><b>${esc(p.summary)}</b></p>` : ""}
+    <div class="grid2 pol"><div><div class="polh ok">${t("Opportunities")}</div><ul class="small">${(p.opportunities || []).map(li).join("") || `<li class="faint">${t("None identified.")}</li>`}</ul></div>
+    <div><div class="polh gap">${t("Gaps")}</div><ul class="small">${(p.gaps || []).map(li).join("") || `<li class="faint">${t("None identified.")}</li>`}</ul></div></div>
+    <div class="small faint">${t("Brief assessment drafted with AI help from the sources shown; not an official view. Check with country teams before operational use.")}</div>`;
+}
+
+// ------------------------------------------------------------------ other organizations' impact assessments
+function assessBlock(iso, full) {
+  const A = (S.site.assessments || []).filter(a => !iso || a.countries.includes(iso) || (a.scope === "region" && !a.countries.length && full)).sort((a, b) => b.date.localeCompare(a.date));
+  const cand = full ? (S.site.assess_candidates || []).filter(i => !iso || i.countries.includes(iso)).slice(0, 8) : [];
+  if (!A.length && !cand.length) return "";
+  const H = full ? "h3" : "div";
+  return `<${H} class="${full ? "" : "sec"}" style="${full ? "margin-top:22px" : ""}">${t("Assessments by other organizations")}</${H}>
+   ${A.map(a => `<div class="item small"><b>${esc(a.org)}</b> · ${date(a.date)} · <span class="faint">${esc(t(a.kind))}${a.basis === "secondary" ? " · " + t("press report") : ""}</span>${a.figure ? ` · <b>${esc(a.figure)}</b>` : ""}<br>${esc(a.text)} ${ext(a.url)}</div>`).join("")}
+   ${cand.length ? `<div class="small" style="margin-top:6px"><b>${t("Found automatically, not yet reviewed")}:</b><ul>${cand.map(i => `<li>${i.url ? `<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a>` : esc(i.title)} <span class="faint">${esc(i.source)} · ${date(i.date)}</span></li>`).join("")}</ul></div>` : ""}`;
 }

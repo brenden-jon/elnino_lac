@@ -1,14 +1,42 @@
 {
- "as_of": "2026-12-25",
+ "as_of": "2026-12-27",
  "headline": "A very strong El Niño near its peak. Losses are concentrated in coastal Ecuador and northern Peru, Peru's fisheries, the Paraguay–Paraná river system, the Central American Dry Corridor and the Amazon.",
  "key_points": [
-  {"iso3": "ECU", "text": "Ecuador: 88 dead and more than 350,000 people affected by coastal floods that arrived months early; national emergency declared on 13 December.", "url": "https://www.infobae.com/america/agencias/2026/12/22/asciende-a-88-la-cifra-de-fallecidos-por-las-lluvias-asociadas-a-el-nino-en-ecuador/"},
-  {"iso3": "PRY", "text": "Paraguay: the Paraguay River reached 8.68 m in Asunción (record 9.01 m, 1983), with a rise to about 9.5 m forecast by early January; 26 dead and about 42,000 families affected. Downstream in Argentina, about 10,000 people are evacuated.", "url": "https://www.lanacion.com.py/politica/2026/12/22/inundaciones-afectan-a-41919-familias-mientras-el-rio-paraguay-sube-a-868-metros-en-asuncion/"},
-  {"iso3": "PER", "text": "Peru: no second anchoveta season this year; red alerts for extreme rain in Tumbes, Piura and Lambayeque over Christmas; new emergency economic measures (DU 026-2026) on 25 December.", "url": "https://www.infobae.com/peru/2026/12/24/lluvias-intensas-en-navidad-elevan-el-riesgo-de-huaicos-indeci-advierte-posible-activacion-de-quebradas-en-diez-regiones/"},
-  {"iso3": "GTM", "text": "Dry Corridor: 3.2 million people in acute food insecurity in Guatemala alone. Across the region the food-security peak comes in March–August 2027, so most response money is needed then.", "url": "https://www.infobae.com/el-salvador/2026/11/27/el-nino-deja-sin-cosechas-a-millones-en-centroamerica/"},
-  {"iso3": "PAN", "text": "Panama Canal: November was the driest month in the Canal's record; maximum Neopanamax draft is cut to 49 ft from 27 December.", "url": "https://www.infobae.com/panama/2026/12/20/las-lluvias-de-diciembre-no-han-sido-suficientes-para-recuperar-las-reservas-de-agua-del-canal-de-panama/"},
-  {"iso3": "COL", "text": "Colombia: reservoirs at 72.2% going into the dry season; voltage reduction since 3 December and a warning of rationing risk in early 2027.", "url": "https://www.infobae.com/colombia/2026/12/24/alertan-sobre-riesgo-de-racionamiento-de-energia-en-colombia-durante-2027-por-el-fenomeno-de-el-nino/"},
-  {"iso3": "BRA", "text": "Brazilian Amazon: 55 of 62 municipalities in Amazonas in emergency for drought, with more than 170,000 families affected; Pará in a 120-day climate emergency.", "url": "https://revistacenarium.com.br/seca-atinge-mais-de-170-mil-familias-e-mantem-todo-o-amazonas-em-emergencia-ou-alerta/"}
+  {
+   "iso3": "ECU",
+   "text": "Ecuador: 88 dead and more than 350,000 people affected by coastal floods that arrived months early; national emergency declared on 13 December.",
+   "url": "https://www.infobae.com/america/agencias/2026/12/22/asciende-a-88-la-cifra-de-fallecidos-por-las-lluvias-asociadas-a-el-nino-en-ecuador/"
+  },
+  {
+   "iso3": "PRY",
+   "text": "Paraguay: the Paraguay River passed its 1983 record in Asunción (9.09 m on 26 Dec, still rising); 28 dead, 45,610 families affected and more than 50,000 evacuated; a 120-day catastrophe decree is in force. Downstream in Argentina, about 10,000 people are evacuated.",
+   "url": "https://www.ultimahora.com/hay-45-610-familias-afectadas-y-mas-de-50-000-evacuados-por-las-inundaciones-en-paraguay"
+  },
+  {
+   "iso3": "PER",
+   "text": "Peru: no second anchoveta season this year; red alerts for extreme rain in Tumbes, Piura and Lambayeque over Christmas; new emergency economic measures (DU 026-2026) on 25 December.",
+   "url": "https://www.infobae.com/peru/2026/12/24/lluvias-intensas-en-navidad-elevan-el-riesgo-de-huaicos-indeci-advierte-posible-activacion-de-quebradas-en-diez-regiones/"
+  },
+  {
+   "iso3": "GTM",
+   "text": "Dry Corridor: 3.2 million people in acute food insecurity in Guatemala alone. Across the region the food-security peak comes in March–August 2027, so most response money is needed then.",
+   "url": "https://www.infobae.com/el-salvador/2026/11/27/el-nino-deja-sin-cosechas-a-millones-en-centroamerica/"
+  },
+  {
+   "iso3": "PAN",
+   "text": "Panama Canal: November was the driest month in the Canal's record; maximum Neopanamax draft is cut to 49 ft from 27 December.",
+   "url": "https://www.infobae.com/panama/2026/12/20/las-lluvias-de-diciembre-no-han-sido-suficientes-para-recuperar-las-reservas-de-agua-del-canal-de-panama/"
+  },
+  {
+   "iso3": "COL",
+   "text": "Colombia: reservoirs at 72.2% going into the dry season; voltage reduction since 3 December and a warning of rationing risk in early 2027.",
+   "url": "https://www.infobae.com/colombia/2026/12/24/alertan-sobre-riesgo-de-racionamiento-de-energia-en-colombia-durante-2027-por-el-fenomeno-de-el-nino/"
+  },
+  {
+   "iso3": "BRA",
+   "text": "Brazilian Amazon: 55 of 62 municipalities in Amazonas in emergency for drought, with more than 170,000 families affected; Pará in a 120-day climate emergency.",
+   "url": "https://revistacenarium.com.br/seca-atinge-mais-de-170-mil-familias-e-mantem-todo-o-amazonas-em-emergencia-ou-alerta/"
+  }
  ],
  "unknowns": [
   "No government has yet published a damage and loss assessment (PDNA or DaLA). Every monetary figure on this site is partial, a projection or our rapid indicative estimate.",

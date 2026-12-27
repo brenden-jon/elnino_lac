@@ -1,0 +1,97 @@
+{
+ "_note": "Impact assessments by other organizations, reviewed before listing. kind: monetary | sector | food | macro. basis: assessment (published by the organization) or secondary (reported in the press, original not seen). Candidates found automatically each day are in data/assessment_candidates.json.",
+ "items": [
+  {
+   "date": "2026-11-27",
+   "org": "FAO and WFP",
+   "scope": "region",
+   "countries": [
+    "GTM",
+    "HND",
+    "SLV",
+    "NIC"
+   ],
+   "kind": "food",
+   "basis": "assessment",
+   "title": "Hunger Hotspots, December 2026 to May 2027",
+   "text": "Central America's Dry Corridor is added as a hunger hotspot, with El Niño the main driver. The 2026 primera season was the driest in four decades, with crop losses above 75% in many areas; 3.2 million people in Guatemala are projected in acute food insecurity (IPC 3+) to February 2027.",
+   "figure": "3.2M people IPC 3+ (Guatemala)",
+   "url": "https://reliefweb.int/report/world/hunger-hotspots-fao-wfp-early-warnings-acute-food-insecurity-december-2026-may-2027-outlook"
+  },
+  {
+   "date": "2026-12-01",
+   "org": "WFP",
+   "scope": "region",
+   "countries": [
+    "GTM",
+    "HND",
+    "SLV",
+    "NIC"
+   ],
+   "kind": "food",
+   "basis": "secondary",
+   "title": "Central America food-insecurity projection",
+   "text": "WFP's regional director said El Niño drought could push 9.2 million people in Central America into food insecurity by late 2027, nearly double the roughly 5 million today. Reported in the press; methodology not published.",
+   "figure": "9.2M people by late 2027",
+   "url": "https://www.latinpost.com/articles/167797/20261201/5-million-92-million-how-el-nino-drought-reshaping-central-americas-food-outlook.htm"
+  },
+  {
+   "date": "2026-11-17",
+   "org": "ECLAC (CEPAL)",
+   "scope": "region",
+   "countries": [],
+   "kind": "macro",
+   "basis": "assessment",
+   "title": "The economics of climate change in Latin America and the Caribbean, 2026",
+   "text": "An extreme El Niño could cause cumulative losses of at least 2% of regional GDP over three years, half in the first year, and add up to 4.8 million people to poverty by the end of the decade. A scenario projection, not a damage assessment.",
+   "figure": "≥2% of regional GDP over 3 years",
+   "url": "https://www.infobae.com/america/agencias/2026/11/17/cepal-advierte-que-el-nino-podria-generar-perdidas-acumuladas-del-2-del-pib-regional/"
+  },
+  {
+   "date": "2026-12-18",
+   "org": "BBVA Research",
+   "scope": "country",
+   "countries": [
+    "PER"
+   ],
+   "kind": "monetary",
+   "basis": "secondary",
+   "title": "Peru: cumulative El Niño losses",
+   "text": "Cumulative losses in agriculture, fisheries, commerce and infrastructure of about US$3.5 billion; the government cut its growth forecast to 3.1%. Period and method not given in the press report.",
+   "figure": "~US$3.5bn",
+   "usd": 3500000000.0,
+   "url": "https://www.eldebate.com/internacional/iberoamerica/20261218/nino-golpea-fuerza-peru-ecuador-emergencia-danos-millonarios-alerta-sanitaria_492150.html"
+  },
+  {
+   "date": "2026-11-15",
+   "org": "Midagri (Peru agriculture ministry)",
+   "scope": "country",
+   "countries": [
+    "PER"
+   ],
+   "kind": "sector",
+   "basis": "secondary",
+   "title": "Peru agricultural output in October",
+   "text": "Agricultural production fell 15% year on year in October 2026, attributed to El Niño.",
+   "figure": "−15% agricultural output (Oct)",
+   "url": "https://elcomercio.pe/economia/peru/produccion-agricola-cae-15-en-octubre-de-2026-por-los-efectos-del-fenomeno-el-nino-l-ultimas-noticia/"
+  },
+  {
+   "date": "2026-12-20",
+   "org": "PAHO/WHO",
+   "scope": "region",
+   "countries": [
+    "PRY",
+    "ECU",
+    "PER",
+    "BOL"
+   ],
+   "kind": "sector",
+   "basis": "assessment",
+   "title": "El Niño situation report #3",
+   "text": "Health-sector situation report: medical consultations, public-health risk rated high in flood areas (respiratory and diarrhoeal disease, leptospirosis), and damage to water supply.",
+   "figure": "public-health risk high",
+   "url": "https://www.paho.org/sites/default/files/2026/12/sitrep3el-ninodic201226.pdf"
+  }
+ ]
+}

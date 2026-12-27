@@ -15,7 +15,7 @@ concurrency:
 jobs:
   daily:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,7 +24,11 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: python scripts/update_grids.py
-      - run: python scripts/update_feeds.py wb
+      - run: python scripts/update_feeds.py wb assess
+      - name: Flood situation products (observed floods, people, localities, river gauges)
+        run: python scripts/update_floods.py
+        continue-on-error: true
+      - run: python scripts/build_data.py
       - name: Commit if changed
         run: |
           git config user.name "feed-bot"

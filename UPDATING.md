@@ -42,3 +42,12 @@ pip install -r requirements.txt && python3 scripts/update_grids.py
 ```
 
 `scripts/setup_geo.py` rebuilds `data/geo/` (World Bank boundaries, GeoNames gazetteer); it only needs to run again if the boundaries change.
+
+## Country hazard focus and flood situation products (Dec 2026)
+
+- `raw/hazard_focus.json`: main hazards per country (first = default map view when the country opens: flood situation, drought situation or impacts) and `flood_products` (`gfm` = Copernicus GFM observed floods + people (WorldPop) + localities (GeoNames); `gauges_dmh` = Paraguay DMH river gauges). Add a country by giving it `iso2`, `bbox` and `flood_products: ["gfm"]`.
+- `scripts/update_floods.py [ISO3 ...]` runs daily in `daily.yml` and writes `data/floods/{ISO3}.json` plus the overlay PNGs. About 1–2 min per country; `SKIP_GFM=1` reuses the last flood map and only refreshes gauges.
+- Curated per country in `raw/countries.json`: `response_options` (World Bank options, shown in the panel and report) and `flood_outlook` (forecast line with source).
+- `raw/policy.json`: brief policy assessment per country (summary, opportunities, gaps; every point has a source), plus `_region`.
+- `raw/assessments.json`: reviewed impact assessments by other organizations. `update_feeds.py assess` (daily) adds candidates to `data/assessment_candidates.json`; review them, copy good ones into `raw/assessments.json`, and set `"status": "hide"` on the rest.
+- `report.html#ISO3?lang=es`: printable situation report (browser "Save as PDF"), built from the same data.

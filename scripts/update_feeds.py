@@ -323,22 +323,33 @@ WB_RELEVANT = re.compile(r"disaster|resilien|emergenc|climate|cat[- ]?ddo|risk|w
 
 def wb_projects():
     out = {}
+    try:
+        prev = json.load(open(D("data", "wb_projects.json"), encoding="utf-8")).get("projects", {})
+    except Exception:
+        prev = {}
     for iso3, c in COUNTRY_NAMES.items():
         if not c.get("iso2"):
             continue
         url = ("https://search.worldbank.org/api/v3/projects?format=json&status_exact=Active&rows=200"
                f"&countrycode_exact={c['iso2']}&fl=id,project_name,boardapprovaldate,closingdate,totalamt,curr_total_commitment,theme_list,major_sector_name")
-        try:
-            d = json.loads(get(url, timeout=60))
-        except Exception as e:
-            print("wb api fail", iso3, e, file=sys.stderr)
+        d = None
+        for k in range(3):
+            try:
+                d = json.loads(get(url, timeout=60)); break
+            except Exception as e:
+                print("wb api fail", iso3, k, e, file=sys.stderr); time.sleep(3)
+        if d is None:
+            if iso3 in prev:
+                out[iso3] = prev[iso3]          # keep the last good list
             continue
         rows = []
         for pid, p in (d.get("projects") or {}).items():
             themes = ", ".join(t.get("name", "") for t in (p.get("theme_list") or []) if isinstance(t, dict))
-            txt = f"{p.get('project_name', '')} {themes} {p.get('major_sector_name', '')}"
-            if not WB_RELEVANT.search(txt):
-                continue
+            ms = p.get("major_sector_name") or ""
+            ms = ms if isinstance(ms, str) else ",".join(ms)
+            sectors = sorted(set(re.sub(r"^FY\d+\s*-\s*", "", x).strip() for x in ms.split(",") if x.strip()))
+            txt = f"{p.get('project_name', '')} {themes} {ms}"
+            relevant = bool(WB_RELEVANT.search(txt))   # all active projects are kept; this flags the obviously relevant ones
             amt = p.get("curr_total_commitment") or p.get("totalamt") or "0"
             try:
                 amt = float(str(amt).replace(",", ""))
@@ -349,13 +360,64 @@ def wb_projects():
                          "closing": (p.get("closingdate") or "")[:10], "usd": amt,
                          "drm": bool(re.search(r"disaster|cat[- ]?ddo|resilien|emergenc|risk", name, re.I)),
                          "catddo": bool(re.search(r"cat[- ]?ddo|catastrophe deferred", name, re.I)),
+                         "sp": any("Social Protection" in x for x in sectors) or bool(re.search(r"social (protection|safety)|cash transfer", name, re.I)),
+                         "sectors": sectors, "relevant": relevant,
                          "url": f"https://projects.worldbank.org/en/projects-operations/project-detail/{pid}"})
         rows.sort(key=lambda r: (not r["catddo"], not r["drm"], r["approved"]), reverse=False)
         rows.sort(key=lambda r: (r["catddo"], r["drm"], r["approved"]), reverse=True)
         out[iso3] = rows
         time.sleep(0.3)
-    save(D("data", "wb_projects.json"), {"updated": iso(NOW), "source": "World Bank Projects API (search.worldbank.org/api/v3/projects), active projects", "projects": out})
+    save(D("data", "wb_projects.json"), {"updated": iso(NOW), "source": "World Bank Projects API (search.worldbank.org/api/v3/projects), all active projects with sectors", "projects": out})
     print("wb projects", sum(len(v) for v in out.values()))
+
+
+# ---------------------------------------------------------------- impact assessments by other organizations (candidates for review)
+ASSESS_Q = [
+    ("es", 'El Niño (CEPAL OR BID OR CAF OR FAO OR PMA OR OCHA OR OPS OR "FEWS NET" OR FICR OR "Banco Mundial") (pérdidas OR daños OR evaluación OR impacto OR "inseguridad alimentaria")'),
+    ("en", 'El Niño "Latin America" OR "Central America" OR Caribbean (WFP OR FAO OR ECLAC OR OCHA OR PAHO OR "FEWS NET" OR IFRC OR IDB OR UNICEF) (assessment OR losses OR damage OR "food insecurity" OR appeal)'),
+    ("es", 'El Niño (pérdidas OR daños) "millones de dólares" (Perú OR Ecuador OR Paraguay OR Bolivia OR Colombia OR Guatemala OR Honduras)'),
+    ("en", 'El Niño (BBVA Research OR Moody\'s OR Fitch OR "S&P Global" OR Oxford Economics) Latin America losses'),
+]
+ORG_RX = re.compile(r"\b(CEPAL|ECLAC|BID|IDB|CAF|FAO|PMA|WFP|OCHA|OPS|PAHO|OMS|WHO|FEWS ?NET|FICR|IFRC|UNICEF|Banco Mundial|World Bank|BBVA|Moody|Fitch|S&P|Oxford Economics|Conveagro|ministerio|ministry|Midagri|MAG|SNGR|INDECI|CONRED|COPECO)\b", re.I)
+MONEY_RX = re.compile(r"(US\$|USD|\$|millones|billion|million|% del PIB|% of GDP|hect[aá]reas|hectares|toneladas|tonnes|IPC|inseguridad alimentaria|food insecur)", re.I)
+
+
+def assessments():
+    store = load(D("data", "assessment_candidates.json"), {"items": []})
+    items = {i["id"]: i for i in store.get("items", [])}
+    for lang, q in ASSESS_Q:
+        hl, gl, ceid = LOCALE[lang]
+        params = {"q": q + " when:7d", "hl": hl, "gl": gl.format(cc="US"), "ceid": ceid.format(cc="US")}
+        try:
+            root = ET.fromstring(get("https://news.google.com/rss/search?" + urllib.parse.urlencode(params), timeout=25))
+        except Exception as e:
+            print("assess fail", e, file=sys.stderr); continue
+        for it in root.iter("item"):
+            title = H.unescape(it.findtext("title") or ""); src = it.findtext("source") or ""
+            if src and title.endswith(" - " + src):
+                title = title[: -len(src) - 3]
+            if not (ELNINO.search(title) and ORG_RX.search(title) and MONEY_RX.search(title + " " + (it.findtext("description") or ""))):
+                continue
+            try:
+                dt = email.utils.parsedate_to_datetime(it.findtext("pubDate"))
+            except Exception:
+                continue
+            iid = hashlib.md5(fold(title).encode()).hexdigest()[:12]
+            if iid in items:
+                continue
+            ctry = [k for k, rx in COUNTRY_RX.items() if rx.search(fold(title))]
+            items[iid] = {"id": iid, "title": title, "source": src, "date": iso(dt), "org": ORG_RX.search(title).group(0),
+                          "countries": ctry[:3], "gnews": it.findtext("link"), "status": "new"}
+        time.sleep(0.5)
+    keep = sorted(items.values(), key=lambda i: i["date"], reverse=True)[:150]
+    for i in keep[:25]:
+        if "url" not in i:
+            try:
+                i["url"] = decode_gnews(i["gnews"])
+            except Exception:
+                pass
+    save(D("data", "assessment_candidates.json"), {"updated": iso(NOW), "items": keep})
+    print("assessment candidates", len(keep), "new this run", sum(1 for i in keep if i.get("status") == "new"))
 
 
 if __name__ == "__main__":
@@ -368,4 +430,6 @@ if __name__ == "__main__":
         gdacs()
     if "news" in parts:
         news()
+    if "assess" in parts:
+        assessments()
     subprocess.run([sys.executable, D("scripts", "build_data.py")], check=False)

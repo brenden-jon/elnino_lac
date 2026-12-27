@@ -215,17 +215,76 @@
  },
  "PRY": {
   "status": "emergency",
-  "headline": "Record-threatening Paraguay River flood: 26 dead and about 42,000 families affected. The river is at 8.68 m in Asunción against a 1983 record of 9.01 m, and a further rise is forecast to early January.",
+  "headline": "The Paraguay River has passed its 1983 record in Asunción (9.09 m on 26 Dec, still rising). 28 dead, 45,610 families affected and more than 50,000 people evacuated, with 16 of 17 departments hit. A 120-day climate-catastrophe decree is in force.",
   "pattern": "Wetter than normal; Paraguay and Paraná rivers in high flow; Itaipú/Yacyretá hydropower gain.",
   "declarations": [
    {
+    "date": "2026-12-23",
+    "title": "Decree 7387: climate catastrophe declared for the whole country for 120 days; allows the armed forces to support the response",
+    "source": "El Heraldo (PY), 23 Dec 2026",
+    "url": "https://www.elheraldopy.com/politica/catastrofe-climatica-en-paraguay-que-cambia-con-el-decreto/"
+   },
+   {
+    "date": "2026-12-15",
+    "title": "Law 7757/2026: national emergency for 30 days (extendable); lets governorates and municipalities draw 2026 royalties early, up to half for the storm response",
+    "source": "ABC Color, 16 Dec 2026",
+    "url": "https://www.abc.com.py/politica/2026/12/16/alliana-promulga-ley-que-libera-recursos-para-intendentes-ante-el-temporal-y-el-nino/"
+   },
+   {
     "date": "2026-12-14",
-    "title": "National emergency declared after the 8–9 December storms, freeing resources for municipalities; later extended (Decree 7320)",
-    "source": "Diario HOY, 14 Dec 2026; La Tribuna, 23 Dec 2026",
+    "title": "Congress approves the national emergency after the 8–9 December storms, freeing resources for municipalities",
+    "source": "Diario HOY, 14 Dec 2026",
     "url": "https://www.hoy.com.py/nacionales/2026/12/14/tras-los-temporales-declaran-emergencia-nacional-y-habilitan-recursos-para-municipios"
    }
   ],
   "impacts": [
+   {
+    "date": "2026-12-27",
+    "hazard": "flood",
+    "place": "National",
+    "lat": -25.3,
+    "lon": -57.3,
+    "text": "45,610 families affected (39% more than nine days earlier), more than 50,000 people evacuated and 230 shelters open; 16 of the 17 departments affected.",
+    "figures": {
+     "families_affected": 45610,
+     "displaced": 50000
+    },
+    "source": "Última Hora, 27 Dec 2026",
+    "url": "https://www.ultimahora.com/hay-45-610-familias-afectadas-y-mas-de-50-000-evacuados-por-las-inundaciones-en-paraguay"
+   },
+   {
+    "date": "2026-12-26",
+    "hazard": "flood",
+    "place": "National",
+    "lat": -25.6,
+    "lon": -57.1,
+    "text": "Death toll rises to 28. The river reached 9.11 m in Asunción, above the 1983 record.",
+    "figures": {
+     "deaths": 28
+    },
+    "source": "EFE via UnoTV, 26 Dec 2026",
+    "url": "https://www.unotv.com/internacional/inundaciones-paraguay-muertos-evacuados/"
+   },
+   {
+    "date": "2026-12-26",
+    "hazard": "flood",
+    "place": "Alberdi (Ñeembucú)",
+    "lat": -26.19,
+    "lon": -58.13,
+    "text": "Preventive evacuation of about 2,000 families begins as the river reaches 10.14 m at Alberdi; the navy gunboat Paraguay supports the operation.",
+    "source": "Cooperativa.cl (EFE), 26 Dec 2026",
+    "url": "https://cooperativa.cl/noticias/mundo/paraguay/paraguay-evacua-2-000-familias-por-la-crecida-de-rio-ante-el-fenomeno-el/2026-12-26/173941.html"
+   },
+   {
+    "date": "2026-12-26",
+    "hazard": "flood",
+    "place": "Villa del Rosario (San Pedro)",
+    "lat": -24.42,
+    "lon": -57.1,
+    "text": "More than 1,800 families affected by the rising river; concern over conditions for evacuated families.",
+    "source": "ABC Color, 26 Dec 2026",
+    "url": "https://www.abc.com.py/clima/2026/12/26/preocupante-situacion-por-las-familias-evacuadas-en-villa-del-rosario/"
+   },
    {
     "date": "2026-12-22",
     "hazard": "flood",
@@ -277,6 +336,13 @@
   ],
   "money_reported": [
    {
+    "item": "Royalties released early to 77 municipalities for the emergency",
+    "local": "PYG 142,000 million",
+    "kind": "response",
+    "source": "La Nación (PY), 23 Dec 2026",
+    "url": "https://www.lanacion.com.py/politica_edicion_impresa/2026/12/23/gobierno-libera-g-142-mil-millones-para-asistir-a-municipios-afectados/"
+   },
+   {
     "item": "CAF humanitarian grant",
     "usd": 250000,
     "kind": "response",
@@ -290,7 +356,52 @@
     "source": "ABC Color, 23 Dec 2026",
     "url": "https://www.abc.com.py/economia/2026/12/23/caf-anuncia-ayuda-humanitaria-de-hasta-us-250000-para-damnificados/"
    }
-  ]
+  ],
+  "response_options": [
+   {
+    "kind": "contingent",
+    "title": "No World Bank contingent financing in place",
+    "text": "Paraguay has no Cat DDO and no signed Rapid Response Option, so there is no pre-arranged World Bank money to draw. The pre-arranged lines that exist are with the IDB (contingent credit, US$250m) and CAF (US$300m contingent line)."
+   },
+   {
+    "kind": "cerc",
+    "title": "Check the active portfolio for emergency components",
+    "text": "Eight World Bank projects are active. Where an investment project includes a Contingent Emergency Response Component (CERC), it can be activated now: the emergency law and the catastrophe decree provide the declaration it needs. Project documents need checking; the projects database does not flag CERCs."
+   },
+   {
+    "kind": "project",
+    "title": "Asunción Riverfront Urban Resilience Project (P175320, US$105m, closes 2028)",
+    "text": "Works on Asunción's flood-prone riverfront, the area now under water. A candidate for restructuring towards relocation, temporary housing and recovery of the riverfront neighbourhoods.",
+    "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P175320"
+   },
+   {
+    "kind": "sp",
+    "title": "Reach affected families through social protection",
+    "text": "Social protection delivery was rated adequate in the September 2026 assessment (Tekoporã cash transfers and the social registry). Top-ups for registered families in affected districts, and temporary enrolment of newly affected families, would be the fastest cash channel. The government is creating the Ñañopytyvõ food-assistance programme."
+   },
+   {
+    "kind": "budget",
+    "title": "Budget support already in the pipeline",
+    "text": "The US$150m Private Sector-Led Growth and Jobs DPL (P508227), approved by the government on 17 December, is not an emergency operation but adds fiscal space while royalties and unspent 2026 funds are redirected to the response.",
+    "url": "https://projects.worldbank.org/en/projects-operations/project-detail/P508227"
+   }
+  ],
+  "key_figures": {
+   "displaced": {
+    "v": 50000,
+    "date": "2026-12-27",
+    "source": "Última Hora, 27 Dec 2026",
+    "url": "https://www.ultimahora.com/hay-45-610-familias-afectadas-y-mas-de-50-000-evacuados-por-las-inundaciones-en-paraguay",
+    "hazard": "flood",
+    "label": "people evacuated"
+   }
+  },
+  "flood_outlook": {
+   "text": "Forecast peaks of about 9.50 m at Asunción, 9.80 m at Concepción and 9.70 m at Pilar between 26 December and 5 January; the river is expected to stay high into January.",
+   "date": "2026-12-22",
+   "source": "La Nación (AR), 22 Dec 2026",
+   "url": "https://www.lanacion.com.ar/el-mundo/emergencia-en-paraguay-las-inundaciones-dejan-25-muertos-y-el-rio-amenaza-con-superar-su-record-nid22122026/"
+  }
  },
  "BOL": {
   "status": "emergency",

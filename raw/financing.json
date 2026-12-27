@@ -3,7 +3,7 @@
  "_as_of": "2026-12-25",
  "instruments": {
   "MEX": {
-   "wb_catddo": "In preparation (Q1 FY27)",
+   "wb_catddo": "500 (P512359, listed as active in the World Bank projects database; status to confirm)",
    "wb_rro": "No",
    "idb_ccf": "—",
    "caf": "—",
@@ -473,6 +473,27 @@
    "kind": "context",
    "text": "CAF approved US$450m for security and disaster-response capacity.",
    "url": "https://www.caf.com/es/actualidad/noticias/caf-aprueba-usd-450-millones-para-fortalecer-la-seguridad-y-la-capacidad-de-respuesta-ante-desastres-naturales-en-ecuador/"
+  },
+  {
+   "date": "2026-12-23",
+   "iso3": "PRY",
+   "kind": "government",
+   "text": "Government releases more than PYG 142,000 million in early royalties to 77 municipalities under Law 7757.",
+   "url": "https://www.lanacion.com.py/politica_edicion_impresa/2026/12/23/gobierno-libera-g-142-mil-millones-para-asistir-a-municipios-afectados/"
+  },
+  {
+   "date": "2026-12-21",
+   "iso3": "PRY",
+   "kind": "government",
+   "text": "Chamber of Deputies approves moving unspent 2026 budget balances to volunteer fire brigades, governorates and municipalities, and creating the Ñañopytyvõ food-assistance programme (Senate approval and promulgation pending).",
+   "url": "https://www.hoy.com.py/nacionales/2026/12/21/aprueban-destinar-fondos-no-ejecutados-a-bomberos-y-damnificados-por-inundaciones"
+  },
+  {
+   "date": "2026-12-27",
+   "iso3": "ECU",
+   "kind": "response",
+   "text": "CAF announces a US$185m package for Ecuador to address El Niño damage.",
+   "url": "https://www.infobae.com/america/america-latina/2026/12/27/el-caf-anuncio-un-desembolso-de-usd-185-millones-para-contrarrestar-los-danos-provocados-por-el-nino-en-ecuador/"
   }
  ]
 }

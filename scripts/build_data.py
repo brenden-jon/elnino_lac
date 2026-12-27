@@ -122,6 +122,11 @@ def key_figures(c):
     return out
 
 
+# ---------------- hazard focus (default map view) and flood products
+focus = load(R("hazard_focus.json")).get("countries", {}) if os.path.exists(R("hazard_focus.json")) else {}
+policy = load(R("policy.json")) if os.path.exists(R("policy.json")) else {}
+flood_idx = load(D("floods", "index.json")) if os.path.exists(D("floods", "index.json")) else {}
+
 # ---------------- per-country records
 countries = {}
 for f in geo["features"]:
@@ -135,7 +140,9 @@ for f in geo["features"]:
         "wdi": wdi.get(iso3, {}), "grid": stats.get(iso3, {}), "financing": fin.get("instruments", {}).get(iso3),
         "readiness": fin.get("readiness", {}).get(iso3), "fin_events": [e for e in fin.get("events", []) if e["iso3"] == iso3],
         "expected": exp.get("countries", {}).get(iso3), "wb_projects": wbp.get(iso3, []),
+        "policy": policy.get(iso3),
         "kf": key_figures(c),
+        "focus": (focus.get(iso3) or {}).get("focus", []), "floods": flood_idx.get(iso3),
         "n_news": len(items), "n_news_elnino": sum(1 for i in items if i["elnino"]),
         "n_events_active": sum(1 for e in ev if e.get("ongoing")),
     }
@@ -164,6 +171,9 @@ site = {
     "grids": grids, "countries": countries, "events": events,
     "expected": {k: v for k, v in exp.items() if k != "countries"},
     "financing_note": fin.get("_note"), "rapid": rapid(),
+    "assessments": load(R("assessments.json")).get("items", []) if os.path.exists(R("assessments.json")) else [],
+    "assess_candidates": [i for i in (load(D("assessment_candidates.json")) or {}).get("items", []) if i.get("status") != "hide"][:20] if os.path.exists(D("assessment_candidates.json")) else [],
+    "policy_region": policy.get("_region"),
     "counts": {"news": len(out_news), "news_geo": sum(1 for i in out_news if "lat" in i), "events_active": sum(1 for e in events if e.get("ongoing")),
                "emergency": sorted(k for k, v in countries.items() if v.get("status") == "emergency")},
 }
