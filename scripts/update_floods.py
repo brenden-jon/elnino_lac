@@ -57,7 +57,11 @@ def cached(url, name, max_age_days=30):
 
 
 # ------------------------------------------------------------------ 1. observed flood (GFM)
+FAILED = [0, 0]   # failed, ok tile requests
+
+
 def gfm_composite(bbox):
+    FAILED[0] = FAILED[1] = 0
     x0, y0 = merc(bbox[0], bbox[1]); x1, y1 = merc(bbox[2], bbox[3])
     W, H = int((x1 - x0) / RES), int((y1 - y0) / RES)
     tw, th = 2048, 2048
@@ -80,7 +84,8 @@ def gfm_composite(bbox):
                 try:
                     a = np.asarray(Image.open(io.BytesIO(get(url))).convert("RGBA"))
                 except Exception as e:
-                    print("  gfm tile failed", day, e); continue
+                    print("  gfm tile failed", day, e); FAILED[0] += 1; continue
+                FAILED[1] += 1
                 m = (np.abs(a[..., :3].astype(int) - FLOOD_RGB).max(axis=2) <= 8) & (a[..., 3] > 200)
                 if m.any():
                     sub = age[j * th:(j + 1) * th, i * tw:(i + 1) * tw]
@@ -89,6 +94,8 @@ def gfm_composite(bbox):
         if hit:
             seen.append({"date": str(day), "pixels": hit})
         print(f"  GFM {day}: {hit} flood pixels")
+    if FAILED[0] > 0.2 * (FAILED[0] + FAILED[1]):
+        raise RuntimeError(f"too many failed GFM tiles ({FAILED[0]} of {sum(FAILED)}); keeping the previous map")
     lat0, lat1 = inv_y(y0), inv_y(y1)
     return age, {"bounds": [[lat0, bbox[0]], [lat1, merc_inv_x(x1)]], "x0": x0, "y1": y1, "W": W, "H": H, "passes": seen}
 

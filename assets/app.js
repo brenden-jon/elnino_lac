@@ -417,7 +417,7 @@ function renderRegion() {
       <div class="kpi em"><b>${T.nEm}</b><span>${t("countries with an emergency declared")}</span><i>+ ${T.nIm} ${t("with impacts")}</i></div>
       <div class="kpi"><b>${fmtN(T.deaths)}</b><span>${t("deaths reported")}</span><i>${t("official counts, partial")}</i></div>
       <div class="kpi"><b>${money(T.rlo)}–${money(T.rhi).replace("US$", "")}</b><span>${t("rapid loss estimates")}</span><i>${T.nR} ${t("active floods")} · <a href="#" data-go="losses" data-go-iso="">${t("method")}</a></i></div>
-      <div class="kpi"><b>${money(ex.strong * 1e9)}</b><span>${t("expected net impact, strong El Niño")}</span><i>${t("pre-season model")} (${ex.gdp_share_strong}% GDP)</i></div>
+      <div class="kpi"><b>${money(ex.usd)}</b><span>${t("expected damage and loss (pre-impact model)")}</span><i>${pctS(ex.pct_gdp)} ${t("of GDP")} · 1-in-10: ${money(ex.ep.p90)} · <a href="#" data-go="losses" data-go-iso="">${t("model")}</a></i></div>
     </div>
     <div class="sec">${t("Country situation")} <span class="hint">${t("click a row or the map")}</span></div>
     <table class="t sit"><tr><th>${t("Country")}</th><th class="n">${t("Deaths")}</th><th class="n">${t("Affected")}</th><th class="n">${t("Est. loss, US$")}</th><th>${t("Pre-arranged")}</th></tr>${situationRows(list)}</table>
@@ -463,7 +463,7 @@ function renderCountry(iso) {
     <div class="lossgrid">
       <div class="lbox"><span>${t("Rapid estimate, active floods")}</span>${rapid.length ? rapid.map(e => `<b>${rapidRange(e)}</b><i>${esc(e.name)} · ${date(e.as_of)}</i>`).join("") : `<b class="faint">–</b><i>${t("no active-flood estimate")}</i>`}</div>
       <div class="lbox"><span>${t("Largest loss reported so far")}</span>${top ? `<b>${top.approx ? "~" : ""}${money(top.usd)}</b><i>${esc(top.item)} · ${nRep} ${t("money items in all")}</i>` : `<b class="faint">–</b><i>${t("none with a figure")}</i>`}</div>
-      <div class="lbox"><span>${t("Expected net, strong El Niño")}</span>${ex && typeof ex === "object" ? `<b class="${ex.strong_net_usd_bn < 0 ? "neg" : "pos"}">${ex.strong_net_usd_bn > 0 ? "+" : ""}${money(ex.strong_net_usd_bn * 1e9)}</b><i>${t("pre-season model")} · ${REV[ex.revision]?.[0] || ""} ${esc(t(REV[ex.revision]?.[1] || ""))}</i>` : `<b class="faint">–</b><i>${t("not modelled")}</i>`}</div>
+      <div class="lbox"><span>${t("Expected damage and loss (model)")}</span>${ex && ex.usd != null ? `<b class="neg">${money(ex.usd)}</b><i>${pctS(ex.pct_gdp)} ${t("of GDP")} · 1-in-10: ${money(ex.ep.p90)}</i>` : `<b class="faint">–</b><i>${t("not modelled")}</i>`}</div>
     </div>
     ${ex && ex.note ? `<div class="small muted">${esc(ex.note)}</div>` : ""}
 
@@ -509,19 +509,40 @@ function rapidBox(e, maxv) {
       <div>${e.displaced_note ? "Displaced: " + esc(e.displaced_note) + ". " : ""}${(e.reported_usd || []).map(r => `Also reported: ${esc(r.item)} ${money(r.usd)}. `).join("")}</div>
       <div><b>${t("Not included")}:</b> ${esc(e.missing)}</div><div>${t("Sources")}: ${(e.sources || []).map(s => src(s.title, s.url)).join("; ")}</div></details></div>`;
 }
+const pctS = v => (S.lang === "es" ? String(v).replace(".", ",") : String(v)) + "%";
+const SEC = { agriculture: ["Agriculture", "#7aa95c"], infrastructure: ["Infrastructure", "#5b7fa6"], productive: ["Productive sectors", "#c79a4a"], property: ["Property", "#a6766b"], other: ["Other", "#a3a3a3"] };
+function riskBlock(e, meta, rows, iso) {
+  const M = S.site.expected;
+  if (!e || e.usd == null) return `<p class="small muted">${t("Not modelled for this country.")}</p>`;
+  const tot = Object.values(e.sectors).reduce((a, b) => a + b, 0) || 1;
+  const EP = [["p50", "1-in-2"], ["p75", "1-in-4"], ["p80", "1-in-5"], ["p90", "1-in-10"], ["p95", "1-in-20"], ["p98", "1-in-50"], ["p99", "1-in-100"]], epmax = e.ep.p99 || 1;
+  const rmax = Math.max(...rows.map(([, c]) => c.expected.ep.p90));
+  return `<p class="small muted">${esc(M._note)}</p>
+  <div class="kpis"><div class="kpi"><b class="neg">${money(e.usd)}</b><span>${t("expected (mean) damage and loss")}</span><i>${pctS(e.pct_gdp)} ${t("of GDP")} (${t("not a GDP contraction")})</i></div>
+   <div class="kpi"><b>${money(e.ep.p50)}</b><span>${t("median (1-in-2)")}</span></div>
+   <div class="kpi"><b>${money(e.ep.p90)}</b><span>${t("1-in-10 (10% chance of more)")}</span><i>${(e.ep.p90 / e.usd).toFixed(1)}× ${t("the mean")}</i></div>
+   <div class="kpi"><b>${money(e.damage_usd)} / ${money(e.loss_usd).replace("US$", "")}</b><span>${t("damage to assets / lost flows")}</span><i>${Math.round(100 * e.loss_usd / (e.usd || 1))}% ${t("is lost production and disruption")}</i></div></div>
+  ${e.note ? `<p class="small"><b>${esc(e.note)}</b></p>` : ""}
+  <div class="grid2"><div><div class="small"><b>${t("By sector")}</b></div><div class="secbar">${Object.entries(e.sectors).map(([k, v]) => `<span title="${esc(t(SEC[k][0]))}: ${money(v)}" style="width:${100 * v / tot}%;background:${SEC[k][1]}"></span>`).join("")}</div>
+   <div class="exleg small">${Object.entries(e.sectors).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<span><i style="background:${SEC[k][1]}"></i>${esc(t(SEC[k][0]))} ${money(v)}</span>`).join("")}</div></div>
+   <div><div class="small"><b>${t("Range of outcomes")}</b></div><table class="t ep">${EP.map(([k, l]) => `<tr><td>${l}</td><td class="n">${money(e.ep[k])}</td><td style="width:45%"><span class="pbar" style="width:100%"><i style="width:${100 * e.ep[k] / epmax}%;background:${k === "p90" ? "#c0392b" : "#e8a27b"}"></i></span></td></tr>`).join("")}</table></div></div>
+  ${meta ? `<div class="small" style="margin-top:8px"><b>${t("Key messages")}</b><ul>${(meta.messages || []).map(m => `<li>${esc(m)}</li>`).join("")}</ul>
+   ${t("Benefits, kept separate and not netted off")}: ${money(meta.benefits_usd[0])}–${money(meta.benefits_usd[1]).replace("US$", "")} (${t("fewer Caribbean hurricanes, stronger harvests in parts of Brazil")}).</div>` : ""}
+  <div style="margin-top:12px"><div class="small"><b>${t("Expected and 1-in-10 by country")}</b> <span class="faint">(${t("bar = 1-in-10, dark = expected")})</span></div>${rows.filter(([, c]) => c.expected.usd >= 5e7).map(([i, c]) => { const x = c.expected; return `<div class="exprow ${i === iso ? "sel" : ""}">${linkIso(i)}<div class="exbar" style="position:relative"><div style="left:0;width:${100 * x.ep.p90 / rmax}%;background:#f1c3a8"></div><div style="left:0;width:${100 * x.usd / rmax}%;background:#c9483e"></div></div><span>${money(x.usd)} <span class="faint">${pctS(x.pct_gdp)}</span></span></div>`; }).join("")}</div>
+  <p class="small faint">${esc(M.source)}. ${t("Damage and loss as % of GDP is not a forecast of GDP contraction: the macro effect depends on the type of loss, substitution, reconstruction, imports and fiscal response.")}</p>`;
+}
 function renderLosses() {
   const R = S.site.rapid, ex = S.site.expected, iso = S.iso, cs = S.site.countries;
   const events = R.events.filter(e => !iso || e.iso3 === iso);
   const maxv = Math.max(1, ...events.map(e => rHi(e)));
   const uc = R.method.unit_costs_usd, an = R.method.analogue;
   const reported = []; Object.values(cs).filter(c => !iso || c.iso3 === iso).forEach(c => (c.money_reported || []).forEach(m => reported.push({ ...m, iso3: c.iso3 })));
-  const expRows = Object.entries(cs).filter(([, c]) => c.expected && typeof c.expected === "object").sort((a, b) => a[1].expected.strong_net_usd_bn - b[1].expected.strong_net_usd_bn);
-  const emax = Math.max(...expRows.map(([, c]) => Math.abs(c.expected.strong_net_usd_bn)));
-  const sumRows = mainList().filter(c => c.status !== "watch" || (c.expected && typeof c.expected === "object")).sort((a, b) => (ST_RANK[a.status] - ST_RANK[b.status]) || ((a.expected?.strong_net_usd_bn ?? 0) - (b.expected?.strong_net_usd_bn ?? 0)));
+  const expRows = Object.entries(cs).filter(([, c]) => c.expected && c.expected.usd != null).sort((a, b) => b[1].expected.usd - a[1].expected.usd);
+  const sumRows = mainList().filter(c => c.status !== "watch" || (c.expected && c.expected.usd != null)).sort((a, b) => (ST_RANK[a.status] - ST_RANK[b.status]) || ((b.expected?.usd ?? 0) - (a.expected?.usd ?? 0)));
   const ce = iso && C(iso).expected;
-  $("#losses").innerHTML = scopeHead(t("Losses"), t("Three things that should not be added together: (1) money already reported by governments, industry or media; (2) rapid, indicative estimates for active floods; (3) pre-season model estimates of the net economic effect of the whole event. No government has yet published a damage and loss assessment.")) +
-  (iso ? "" : `<h3 style="margin-top:14px">${t("By country")}</h3><div style="overflow:auto"><table class="t sit"><tr><th>${t("Country")}</th><th class="n">${t("Rapid estimate (active floods)")}</th><th class="n">${t("Largest loss reported")}</th><th class="n">${t("Expected net, strong El Niño")}</th><th>${t("Revision (Nov)")}</th></tr>
-    ${sumRows.map(c => { const r = rapidOf(c.iso3), rp = lossReported(c), e = c.expected && typeof c.expected === "object" ? c.expected : null; return `<tr class="rowlink" data-iso="${c.iso3}"><td><span class="dot" style="background:${ST[c.status]}"></span>${esc(cname(c.iso3))}</td><td class="n">${r.length ? rapidRange(r[0]) : "–"}</td><td class="n">${rp ? money(rp) : "–"}</td><td class="n ${e && e.strong_net_usd_bn < 0 ? "neg" : "pos"}">${e ? (e.strong_net_usd_bn > 0 ? "+" : "") + money(e.strong_net_usd_bn * 1e9) : "–"}</td><td class="small">${e ? `${REV[e.revision]?.[0] || ""} ${esc(t(REV[e.revision]?.[1] || ""))}` : ""}</td></tr>`; }).join("")}</table></div>
+  $("#losses").innerHTML = scopeHead(t("Losses"), t("Three things that should not be added together: (1) money already reported by governments, industry or media; (2) rapid, indicative estimates for active floods; (3) the pre-impact risk model of damage and loss for the whole event. No government has yet published a damage and loss assessment.")) +
+  (iso ? "" : `<h3 style="margin-top:14px">${t("By country")}</h3><div style="overflow:auto"><table class="t sit"><tr><th>${t("Country")}</th><th class="n">${t("Rapid estimate (active floods)")}</th><th class="n">${t("Largest loss reported")}</th><th class="n">${t("Expected damage and loss (model)")}</th><th class="n">${t("% of GDP")}</th><th class="n">1-in-10</th></tr>
+    ${sumRows.map(c => { const r = rapidOf(c.iso3), rp = lossReported(c), e = c.expected || null; return `<tr class="rowlink" data-iso="${c.iso3}"><td><span class="dot" style="background:${ST[c.status]}"></span>${esc(cname(c.iso3))}</td><td class="n">${r.length ? rapidRange(r[0]) : "–"}</td><td class="n">${rp ? money(rp) : "–"}</td><td class="n">${e && e.usd != null ? money(e.usd) : "–"}</td><td class="n">${e && e.usd != null ? pctS(e.pct_gdp) : "–"}</td><td class="n faint">${e && e.usd != null ? money(e.ep.p90) : "–"}</td></tr>`; }).join("")}</table></div>
     <p class="small faint">${t("Click a country to see its losses in detail.")}</p>`) +
   `<h3 style="margin-top:20px">1 · ${t("Rapid loss estimates for active floods")}</h3>
   ${events.length ? `<p class="small muted">${t("Two independent methods.")} <b>A</b>: ${t("reported physical damage multiplied by unit costs (planning ranges, scaled by GDP per capita).")} <b>B</b>: ${t("loss per affected person in the")} ${esc(an.name)} (US$${fmtN(Math.round(an.loss_usd[0] / an.people))}–${fmtN(Math.round(an.loss_usd[1] / an.people))} ${t("per person at 2017 prices), scaled by GDP per capita. Method A captures only what has been counted; method B carries in everything a full event damaged. Read the gap as uncertainty, not error.")}</p>
@@ -538,15 +559,8 @@ function renderLosses() {
   ${reported.map(m => `<tr>${iso ? "" : `<td>${linkIso(m.iso3)}</td>`}<td>${esc(m.item)}</td><td>${esc(m.kind)}</td><td class="n">${m.usd != null ? (m.approx ? "~" : "") + money(m.usd) : m.ars ? "ARS " + fmtN(m.ars) : "–"}</td><td>${src(m.source, m.url)}</td></tr>`).join("")}</table>
   <p class="small faint">${t("Types: loss = reported damage or lost output; projection = official or industry projection; response = money committed to the response; indicator = trade or output data.")}</p>` : `<p class="small muted">${t("Nothing with a figure reported yet.")}</p>`}
 
-  <h3 style="margin-top:26px">3 · ${t("Expected net economic impact (pre-season model)")}</h3>
-  <p class="small muted">${esc(ex._note)}</p>
-  ${iso ? (ce && typeof ce === "object" ? `<div class="kpis" style="max-width:640px"><div class="kpi"><b class="${ce.strong_net_usd_bn < 0 ? "neg" : "pos"}">${ce.strong_net_usd_bn > 0 ? "+" : ""}${money(ce.strong_net_usd_bn * 1e9)}</b><span>${t("net, strong El Niño")}</span></div><div class="kpi"><b>${REV[ce.revision]?.[0] || ""}</b><span>${esc(t(REV[ce.revision]?.[1] || ""))}</span><i>${esc(ce.note || "")}</i></div></div>` : `<p class="small muted">${t("Not modelled for this country.")}</p>`) :
-  `<table class="t" style="max-width:560px"><tr><th>${t("Scenario")}</th><th class="n">${t("Regional net, US$bn")}</th></tr>
-  ${[["Weak", "weak"], ["Moderate", "moderate"], ["Strong", "strong"], ["Very strong", "very_strong"]].map(([l, k]) => `<tr><td>${t(l)}</td><td class="n">${ex.regional[k]}</td></tr>`).join("")}</table>`}
-  <div style="margin-top:12px">${expRows.map(([i, c]) => { const v = c.expected.strong_net_usd_bn, w = 45 * Math.abs(v) / emax; return `<div class="exprow ${i === iso ? "sel" : ""}">
-     ${linkIso(i)}<div class="exbar"><div style="${v < 0 ? `right:50%;width:${w}%;background:#c9483e` : `left:50%;width:${w}%;background:#3f8f5a`}"></div><div class="axis"></div></div>
-     <span>${v > 0 ? "+" : ""}${v} <span class="faint">${REV[c.expected.revision]?.[0] || ""}</span></span></div>`; }).join("")}</div>
-  <p class="small faint">US$bn. ▲ ${t("losses likely higher than modelled")} · ▼ ${t("lower (or gain smaller)")} · ● ${t("holds")} · → ${t("shifts into 2027")} (${t("November 2026 review")}). ${t("Red = net loss, green = net gain.")}</p>
+  <h3 style="margin-top:26px">3 · ${t("Expected damage and loss (pre-impact risk model)")}</h3>
+  ${riskBlock(iso ? ce : ex.regional, iso ? null : ex, expRows, iso)}
   ${assessBlock(iso, true)}`;
   bindIsoLinks($("#losses"));
 }
@@ -632,7 +646,7 @@ function renderAbout() {
    <tr><td>Flood water (VIIRS 3-day), rain rate (IMERG), soil moisture (SMAP)</td><td>live in your browser</td><td><a href="https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api" target="_blank">NASA GIBS</a></td></tr>
    <tr><td>Coral bleaching alert area</td><td>live in your browser</td><td><a href="https://coralreefwatch.noaa.gov" target="_blank">NOAA Coral Reef Watch</a></td></tr></table></div>
   <div class="box"><h3>What is curated by hand</h3><p class="small">Country status, declarations, verified impacts and money reported (each with its source), regional highlights, the inputs to the rapid loss estimates, and the financing tables. Country status: <b>emergency</b> = a formal emergency or disaster declaration linked to El Niño is in force (national, or state-level in Brazil); <b>impacts</b> = impacts reported without a national declaration; <b>watch</b> = outlook only. Headline figures on country pages (deaths, people affected, displaced, homes) are the largest official figure among the verified impacts, with its source.</p>
-   <h3>Expected losses</h3><p class="small">${esc(S.site.expected._note)}</p>
+   <h3>Pre-impact risk model</h3><p class="small">${esc(S.site.expected._note)} Source: ${esc(S.site.expected.source)}.</p>
    <h3>Rapid loss estimates</h3><p class="small">${esc(S.site.rapid.method._note)}</p></div></div>
   <div class="box" style="margin-top:16px"><h3>Boundaries</h3><p class="small">World Bank Official Boundaries (admin 0, 10 m). The boundaries, colours, denominations and any other information shown on these maps do not imply any judgement on the legal status of any territory, or any endorsement or acceptance of such boundaries. Falkland Islands (UK)/Islas Malvinas shown in grey.</p>
    <h3>Images</h3><p class="small">Photos are the lead images of news articles, shown with a link to the publisher; rights remain with the publishers. Generic or mismatched images are removed when reviewed.</p>

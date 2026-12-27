@@ -1,0 +1,784 @@
+{
+ "_note": "Pre-impact probabilistic risk model of El Niño 2026–27 damage and losses (US$), from a regional risk assessment completed in October 2026 (not published). It applies how each exposure zone responded in past El Niño events, scaled to their magnitude, to today's exposed assets and economic sectors. Expected = mean; the exceedance values give the range (for example, 1-in-10 = a 10% chance of being exceeded). Benefits (about US$6–12bn, e.g. fewer Caribbean hurricanes, stronger soybean harvests in parts of Brazil) are kept separate and not netted off. Damage and loss as % of GDP is not a GDP contraction.",
+ "source": "Regional El Niño risk assessment (pre-impact model), October 2026, unpublished",
+ "date": "2026-10",
+ "benefits_usd": [
+  6000000000.0,
+  12000000000.0
+ ],
+ "messages": [
+  "Large but very uneven across the region: about US$60bn expected damage and loss (0.77% of combined GDP), with a 1-in-10 value of about US$127bn, more than twice the mean. The expected value does not describe the plausible severe outcome.",
+  "The event looks strongly east-based and coastal, which pushes the largest impacts to the Pacific coast of Ecuador and Peru: Ecuador about 6.1% of GDP and Peru about 4.6%, mostly from coastal flooding.",
+  "El Niño is not simply wet or dry: Peru can have coastal floods and Altiplano drought at once; Brazil has drought in the north and floods in the south.",
+  "Central America is a drought and agriculture story (Dry Corridor, maize, beans, livestock, food prices, hydropower): small in dollars, large for rural livelihoods and food security.",
+  "System effects matter beyond physical damage: hydropower in Colombia and Venezuela, the Canal in Panama, river floods in Paraguay and Argentina.",
+  "About US$22bn is damage to assets and US$38bn is lost flows (production, transport, power costs): most of the burden is not destroyed assets. Infrastructure (US$18bn) and agriculture (US$17.5bn) are the largest sectors.",
+  "Long tails: Brazil US$15.8bn expected but about US$43bn at 1-in-10; Peru US$14.7bn and about US$30bn; Mexico has a long hurricane-driven tail."
+ ],
+ "countries": {
+  "BRA": {
+   "name": "Brazil",
+   "gdp_usd": 2423725087135,
+   "usd": 15770349460,
+   "pct_gdp": 0.65,
+   "damage_usd": 4066591288,
+   "loss_usd": 11703758172,
+   "sectors": {
+    "agriculture": 5059237002,
+    "productive": 2072324551,
+    "infrastructure": 5637542148,
+    "property": 1832801436,
+    "other": 1168444323
+   },
+   "ep": {
+    "p50": 8272729746,
+    "p75": 22718863815,
+    "p80": 26744390624,
+    "p90": 43180132084,
+    "p95": 56414631516,
+    "p98": 68913727825,
+    "p99": 76940137490
+   },
+   "zones": 4,
+   "note": "Largest absolute impact but small relative to GDP; opposite signals inside the country (drought in the Northeast and Amazon, floods in the South, gains in the centre) are hidden by the national total."
+  },
+  "PER": {
+   "name": "Peru",
+   "gdp_usd": 323223745315,
+   "usd": 14691049962,
+   "pct_gdp": 4.55,
+   "damage_usd": 6947453122,
+   "loss_usd": 7743596841,
+   "sectors": {
+    "agriculture": 4033129275,
+    "productive": 4451467737,
+    "infrastructure": 3210776109,
+    "property": 1719312428,
+    "other": 1276364412
+   },
+   "ep": {
+    "p50": 13472156450,
+    "p75": 23563005804,
+    "p80": 25385443993,
+    "p90": 30135352096,
+    "p95": 34289339219,
+    "p98": 39269231385,
+    "p99": 42794578484
+   },
+   "zones": 3,
+   "note": "North and central coast drive most of it (floods, huaicos, roads, bridges, irrigation, agriculture), while the southern Altiplano can be in drought at the same time."
+  },
+  "ECU": {
+   "name": "Ecuador",
+   "gdp_usd": 138480564694,
+   "usd": 8491061551,
+   "pct_gdp": 6.13,
+   "damage_usd": 4143831723,
+   "loss_usd": 4347229828,
+   "sectors": {
+    "agriculture": 2763368199,
+    "productive": 1900493348,
+    "infrastructure": 1950496629,
+    "property": 1224130005,
+    "other": 652573370
+   },
+   "ep": {
+    "p50": 9558270201,
+    "p75": 13393809438,
+    "p80": 14294834431,
+    "p90": 16741085360,
+    "p95": 17333737689,
+    "p98": 17612555213,
+    "p99": 17838973398
+   },
+   "zones": 2,
+   "note": "Highest relative impact in the region, driven by coastal flooding on the Pacific side."
+  },
+  "MEX": {
+   "name": "Mexico",
+   "gdp_usd": 2065369226305,
+   "usd": 5149564361,
+   "pct_gdp": 0.25,
+   "damage_usd": 1810945861,
+   "loss_usd": 3338618500,
+   "sectors": {
+    "agriculture": 1083181948,
+    "productive": 1432053633,
+    "infrastructure": 1519113911,
+    "property": 633882853,
+    "other": 481332015
+   },
+   "ep": {
+    "p50": 2193682843,
+    "p75": 4972219100,
+    "p80": 6117363183,
+    "p90": 10706173681,
+    "p95": 21899149241,
+    "p98": 43992854858,
+    "p99": 56717679603
+   },
+   "zones": 2,
+   "note": "Mixed: mid-summer drought and fire risk alongside a more active eastern Pacific hurricane season; long hurricane-driven tail."
+  },
+  "CHL": {
+   "name": "Chile",
+   "gdp_usd": 367913064413,
+   "usd": 3212702294,
+   "pct_gdp": 0.87,
+   "damage_usd": 1606351147,
+   "loss_usd": 1606351147,
+   "sectors": {
+    "agriculture": 672513547,
+    "productive": 850063832,
+    "infrastructure": 992189617,
+    "property": 418903189,
+    "other": 279032109
+   },
+   "ep": {
+    "p50": 1547976198,
+    "p75": 3122150874,
+    "p80": 3663179119,
+    "p90": 6794190430,
+    "p95": 15179891354,
+    "p98": 22190591357,
+    "p99": 25806898193
+   },
+   "zones": 2,
+   "note": "Mixed signals; central Chile tends to be wetter in winter."
+  },
+  "COL": {
+   "name": "Colombia",
+   "gdp_usd": 470227184723,
+   "usd": 2745785261,
+   "pct_gdp": 0.58,
+   "damage_usd": 192204968,
+   "loss_usd": 2553580292,
+   "sectors": {
+    "agriculture": 288605408,
+    "productive": 328864671,
+    "infrastructure": 1548656375,
+    "property": 255800972,
+    "other": 323857835
+   },
+   "ep": {
+    "p50": 1255685752,
+    "p75": 2561435017,
+    "p80": 3012432016,
+    "p90": 4904466727,
+    "p95": 8294651846,
+    "p98": 27871544693,
+    "p99": 34366586079
+   },
+   "zones": 1,
+   "note": "Mostly hydropower and cattle; electricity system stress can cause large flow losses with little physical damage."
+  },
+  "ARG": {
+   "name": "Argentina",
+   "gdp_usd": 714217065920,
+   "usd": 2221081853,
+   "pct_gdp": 0.31,
+   "damage_usd": 961891133,
+   "loss_usd": 1259190720,
+   "sectors": {
+    "agriculture": 252111537,
+    "productive": 562213952,
+    "infrastructure": 840427645,
+    "property": 335355408,
+    "other": 230973311
+   },
+   "ep": {
+    "p50": 826518602,
+    "p75": 2439781651,
+    "p80": 3063519566,
+    "p90": 5602040751,
+    "p95": 10190163675,
+    "p98": 16066814215,
+    "p99": 19985366354
+   },
+   "zones": 4,
+   "note": "Important river-flood component in the north-east, with mixed agricultural effects."
+  },
+  "BOL": {
+   "name": "Bolivia",
+   "gdp_usd": 61284562312,
+   "usd": 2105020809,
+   "pct_gdp": 3.43,
+   "damage_usd": 332935194,
+   "loss_usd": 1772085615,
+   "sectors": {
+    "agriculture": 1493111920,
+    "productive": 191845078,
+    "infrastructure": 254966234,
+    "property": 66870385,
+    "other": 98227191
+   },
+   "ep": {
+    "p50": 1359058751,
+    "p75": 3530213335,
+    "p80": 3854632380,
+    "p90": 4671583775,
+    "p95": 5347110450,
+    "p98": 6137807816,
+    "p99": 6692954318
+   },
+   "zones": 2,
+   "note": "Both hazards: lowland floods and Altiplano drought; large relative to GDP."
+  },
+  "VEN": {
+   "name": "Venezuela",
+   "gdp_usd": 133679722972,
+   "usd": 917252122,
+   "pct_gdp": 0.69,
+   "damage_usd": 64207649,
+   "loss_usd": 853044474,
+   "sectors": {
+    "agriculture": 59068880,
+    "productive": 119100759,
+    "infrastructure": 629428063,
+    "property": 63190683,
+    "other": 46463737
+   },
+   "ep": {
+    "p50": 115146649,
+    "p75": 244169519,
+    "p80": 318306214,
+    "p90": 1556271277,
+    "p95": 3622855998,
+    "p98": 14433058467,
+    "p99": 20179855946
+   },
+   "zones": 1,
+   "note": "Sensitive to Guri reservoir inflows and power-system drought."
+  },
+  "PRY": {
+   "name": "Paraguay",
+   "gdp_usd": 49624032431,
+   "usd": 678780737,
+   "pct_gdp": 1.37,
+   "damage_usd": 339390369,
+   "loss_usd": 339390369,
+   "sectors": {
+    "agriculture": 103793442,
+    "productive": 247535777,
+    "infrastructure": 169099089,
+    "property": 85701848,
+    "other": 72650582
+   },
+   "ep": {
+    "p50": 409014132,
+    "p75": 824716106,
+    "p80": 958817831,
+    "p90": 1392735058,
+    "p95": 2206568758,
+    "p98": 4101178885,
+    "p99": 4980794940
+   },
+   "zones": 1,
+   "note": "Important river-flood component."
+  },
+  "PAN": {
+   "name": "Panama",
+   "gdp_usd": 95873457409,
+   "usd": 647819765,
+   "pct_gdp": 0.68,
+   "damage_usd": 45347384,
+   "loss_usd": 602472382,
+   "sectors": {
+    "agriculture": 22453608,
+    "productive": 82811164,
+    "infrastructure": 422273309,
+    "property": 47068114,
+    "other": 73213570
+   },
+   "ep": {
+    "p50": 45021739,
+    "p75": 754192281,
+    "p80": 1025944012,
+    "p90": 1743329560,
+    "p95": 3377796817,
+    "p98": 6053138931,
+    "p99": 7137265521
+   },
+   "zones": 1,
+   "note": "Exposure mainly through Gatún Lake levels and Canal draft restrictions (trade flows)."
+  },
+  "GTM": {
+   "name": "Guatemala",
+   "gdp_usd": 127426133817,
+   "usd": 454536583,
+   "pct_gdp": 0.36,
+   "damage_usd": 45453658,
+   "loss_usd": 409082925,
+   "sectors": {
+    "agriculture": 292699857,
+    "productive": 40251208,
+    "infrastructure": 56570095,
+    "property": 26219063,
+    "other": 38796360
+   },
+   "ep": {
+    "p50": 76110143,
+    "p75": 368715692,
+    "p80": 451606934,
+    "p90": 810987386,
+    "p95": 1917086304,
+    "p98": 5182853718,
+    "p99": 6252591594
+   },
+   "zones": 1,
+   "note": "Drought and Dry Corridor story: rainy-season failure, staple crops and food prices."
+  },
+  "PRI": {
+   "name": "Puerto Rico",
+   "gdp_usd": 140674515425,
+   "usd": 446687399,
+   "pct_gdp": 0.32,
+   "damage_usd": 31268118,
+   "loss_usd": 415419281,
+   "sectors": {
+    "agriculture": 10594523,
+    "productive": 112418481,
+    "infrastructure": 217052133,
+    "property": 47028071,
+    "other": 59594191
+   },
+   "ep": {
+    "p50": 44903724,
+    "p75": 113489392,
+    "p80": 321268404,
+    "p90": 866173581,
+    "p95": 1864899678,
+    "p98": 6430202759,
+    "p99": 8013172351
+   },
+   "zones": 1
+  },
+  "URY": {
+   "name": "Uruguay",
+   "gdp_usd": 90919957902,
+   "usd": 412916592,
+   "pct_gdp": 0.45,
+   "damage_usd": 206458296,
+   "loss_usd": 206458296,
+   "sectors": {
+    "agriculture": 141839374,
+    "productive": 82756448,
+    "infrastructure": 103851866,
+    "property": 46605708,
+    "other": 37863196
+   },
+   "ep": {
+    "p50": 34100871,
+    "p75": 80070998,
+    "p80": 114076943,
+    "p90": 672544741,
+    "p95": 1835805850,
+    "p98": 6575849553,
+    "p99": 8154965232
+   },
+   "zones": 1
+  },
+  "HTI": {
+   "name": "Haiti",
+   "gdp_usd": 28225057247,
+   "usd": 364051935,
+   "pct_gdp": 1.29,
+   "damage_usd": 36405193,
+   "loss_usd": 327646741,
+   "sectors": {
+    "agriculture": 301818044,
+    "productive": 16415891,
+    "infrastructure": 29185477,
+    "property": 5778973,
+    "other": 10853550
+   },
+   "ep": {
+    "p50": 37969976,
+    "p75": 355477661,
+    "p80": 481674223,
+    "p90": 888093388,
+    "p95": 2228780899,
+    "p98": 3298130431,
+    "p99": 3866771326
+   },
+   "zones": 1
+  },
+  "HND": {
+   "name": "Honduras",
+   "gdp_usd": 41798490904,
+   "usd": 339395157,
+   "pct_gdp": 0.81,
+   "damage_usd": 33939516,
+   "loss_usd": 305455641,
+   "sectors": {
+    "agriculture": 264894268,
+    "productive": 15896001,
+    "infrastructure": 33101979,
+    "property": 12471401,
+    "other": 13031508
+   },
+   "ep": {
+    "p50": 116765067,
+    "p75": 274152650,
+    "p80": 329294750,
+    "p90": 602111570,
+    "p95": 2142577658,
+    "p98": 3432201164,
+    "p99": 4070659009
+   },
+   "zones": 1,
+   "note": "Drought and Dry Corridor story: maize, beans, livestock, food prices; small in dollars but large for rural livelihoods and food security."
+  },
+  "CUB": {
+   "name": "Cuba",
+   "gdp_usd": 120929770146,
+   "usd": 298023794,
+   "pct_gdp": 0.25,
+   "damage_usd": 29802379,
+   "loss_usd": 268221414,
+   "sectors": {
+    "agriculture": 184117657,
+    "productive": 30883017,
+    "infrastructure": 38425810,
+    "property": 16838061,
+    "other": 27759249
+   },
+   "ep": {
+    "p50": 124211436,
+    "p75": 298906125,
+    "p80": 367124115,
+    "p90": 602903912,
+    "p95": 1051752072,
+    "p98": 2721381014,
+    "p99": 3461032039
+   },
+   "zones": 1
+  },
+  "DOM": {
+   "name": "Dominican Republic",
+   "gdp_usd": 138689540553,
+   "usd": 293337799,
+   "pct_gdp": 0.21,
+   "damage_usd": 29333780,
+   "loss_usd": 264004019,
+   "sectors": {
+    "agriculture": 99412494,
+    "productive": 49195563,
+    "infrastructure": 79189397,
+    "property": 28650509,
+    "other": 36889837
+   },
+   "ep": {
+    "p50": 22953882,
+    "p75": 151404222,
+    "p80": 225306895,
+    "p90": 602434895,
+    "p95": 2250807002,
+    "p98": 3546916483,
+    "p99": 4189397418
+   },
+   "zones": 1
+  },
+  "CRI": {
+   "name": "Costa Rica",
+   "gdp_usd": 107500947044,
+   "usd": 235537122,
+   "pct_gdp": 0.22,
+   "damage_usd": 16487599,
+   "loss_usd": 219049524,
+   "sectors": {
+    "agriculture": 16936405,
+    "productive": 31706762,
+    "infrastructure": 134272930,
+    "property": 17325807,
+    "other": 35295218
+   },
+   "ep": {
+    "p50": 39498985,
+    "p75": 226818086,
+    "p80": 278765726,
+    "p90": 467334293,
+    "p95": 705751872,
+    "p98": 2671057172,
+    "p99": 3798450474
+   },
+   "zones": 1
+  },
+  "SLV": {
+   "name": "El Salvador",
+   "gdp_usd": 39557697898,
+   "usd": 154189268,
+   "pct_gdp": 0.39,
+   "damage_usd": 15418927,
+   "loss_usd": 138770342,
+   "sectors": {
+    "agriculture": 93547281,
+    "productive": 11778382,
+    "infrastructure": 28649000,
+    "property": 9168330,
+    "other": 11046276
+   },
+   "ep": {
+    "p50": 11118989,
+    "p75": 34402750,
+    "p80": 93474276,
+    "p90": 320259542,
+    "p95": 1280020434,
+    "p98": 1899702254,
+    "p99": 2223032654
+   },
+   "zones": 1,
+   "note": "Drought and Dry Corridor story; impacts on rural livelihoods and food security matter more than the dollar total suggests."
+  },
+  "GUY": {
+   "name": "Guyana",
+   "gdp_usd": 27666354540,
+   "usd": 137027709,
+   "pct_gdp": 0.5,
+   "damage_usd": 13702771,
+   "loss_usd": 123324938,
+   "sectors": {
+    "agriculture": 84705488,
+    "productive": 23975932,
+    "infrastructure": 12390427,
+    "property": 6720919,
+    "other": 9234943
+   },
+   "ep": {
+    "p50": 4253838,
+    "p75": 216382576,
+    "p80": 258609120,
+    "p90": 378704781,
+    "p95": 524178413,
+    "p98": 1046190198,
+    "p99": 1376545747
+   },
+   "zones": 1
+  },
+  "JAM": {
+   "name": "Jamaica",
+   "gdp_usd": 24333052632,
+   "usd": 130211119,
+   "pct_gdp": 0.54,
+   "damage_usd": 13021112,
+   "loss_usd": 117190007,
+   "sectors": {
+    "agriculture": 97411358,
+    "productive": 5596516,
+    "infrastructure": 10775565,
+    "property": 9508923,
+    "other": 6918756
+   },
+   "ep": {
+    "p50": 10154615,
+    "p75": 67590863,
+    "p80": 100530368,
+    "p90": 266404854,
+    "p95": 986792599,
+    "p98": 1552439340,
+    "p99": 1828481327
+   },
+   "zones": 1
+  },
+  "NIC": {
+   "name": "Nicaragua",
+   "gdp_usd": 21845081570,
+   "usd": 126659723,
+   "pct_gdp": 0.58,
+   "damage_usd": 12665972,
+   "loss_usd": 113993751,
+   "sectors": {
+    "agriculture": 83955240,
+    "productive": 9524784,
+    "infrastructure": 17391272,
+    "property": 8236763,
+    "other": 7551664
+   },
+   "ep": {
+    "p50": 72025708,
+    "p75": 122567252,
+    "p80": 140288798,
+    "p90": 209930859,
+    "p95": 268760387,
+    "p98": 1144458621,
+    "p99": 1448477984
+   },
+   "zones": 1,
+   "note": "Drought and Dry Corridor story: staple crops and food prices."
+  },
+  "TTO": {
+   "name": "Trinidad and Tobago",
+   "gdp_usd": 28695840330,
+   "usd": 75524849,
+   "pct_gdp": 0.26,
+   "damage_usd": 5286739,
+   "loss_usd": 70238110,
+   "sectors": {
+    "agriculture": 2161473,
+    "productive": 14696339,
+    "infrastructure": 41710964,
+    "property": 7029059,
+    "other": 9927014
+   },
+   "ep": {
+    "p50": 4664392,
+    "p75": 10513472,
+    "p80": 15508401,
+    "p90": 136474949,
+    "p95": 374235455,
+    "p98": 1210902690,
+    "p99": 1499018688
+   },
+   "zones": 1
+  },
+  "BHS": {
+   "name": "Bahamas",
+   "gdp_usd": 17601869550,
+   "usd": 60851196,
+   "pct_gdp": 0.35,
+   "damage_usd": 30425598,
+   "loss_usd": 30425598,
+   "sectors": {
+    "agriculture": 1391052,
+    "productive": 12263600,
+    "infrastructure": 23543777,
+    "property": 16348330,
+    "other": 7304437
+   },
+   "ep": {
+    "p50": 0,
+    "p75": 10651096,
+    "p80": 38620506,
+    "p90": 143957078,
+    "p95": 511656942,
+    "p98": 740711695,
+    "p99": 860201814
+   },
+   "zones": 1
+  },
+  "BRB": {
+   "name": "Barbados",
+   "gdp_usd": 8295945777,
+   "usd": 32145120,
+   "pct_gdp": 0.39,
+   "damage_usd": 2250158,
+   "loss_usd": 29894961,
+   "sectors": {
+    "agriculture": 2136631,
+    "productive": 3352732,
+    "infrastructure": 17529746,
+    "property": 3675684,
+    "other": 5450326
+   },
+   "ep": {
+    "p50": 1636114,
+    "p75": 12879559,
+    "p80": 24700940,
+    "p90": 77659320,
+    "p95": 252852918,
+    "p98": 370894256,
+    "p99": 433871040
+   },
+   "zones": 1
+  },
+  "SUR": {
+   "name": "Suriname",
+   "gdp_usd": 4938543959,
+   "usd": 16072112,
+   "pct_gdp": 0.33,
+   "damage_usd": 1607211,
+   "loss_usd": 14464901,
+   "sectors": {
+    "agriculture": 11168397,
+    "productive": 1207186,
+    "infrastructure": 1815617,
+    "property": 1121374,
+    "other": 759538
+   },
+   "ep": {
+    "p50": 0,
+    "p75": 1068084,
+    "p80": 1563021,
+    "p90": 23786018,
+    "p95": 84689299,
+    "p98": 277689625,
+    "p99": 340544754
+   },
+   "zones": 1
+  },
+  "GUF": {
+   "name": "French Guiana",
+   "gdp_usd": 6195001152,
+   "usd": 15796973,
+   "pct_gdp": 0.25,
+   "damage_usd": 1579697,
+   "loss_usd": 14217276,
+   "sectors": {
+    "agriculture": 8481286,
+    "productive": 1302726,
+    "infrastructure": 2205807,
+    "property": 2487844,
+    "other": 1319311
+   },
+   "ep": {
+    "p50": 0,
+    "p75": 1804360,
+    "p80": 3308941,
+    "p90": 33880474,
+    "p95": 136279411,
+    "p98": 220277882,
+    "p99": 259300513
+   },
+   "zones": 1
+  },
+  "BLZ": {
+   "name": "Belize",
+   "gdp_usd": 3576073451,
+   "usd": 9236482,
+   "pct_gdp": 0.26,
+   "damage_usd": 923648,
+   "loss_usd": 8312834,
+   "sectors": {
+    "agriculture": 7582054,
+    "productive": 270403,
+    "infrastructure": 731304,
+    "property": 283081,
+    "other": 369640
+   },
+   "ep": {
+    "p50": 0,
+    "p75": 212848,
+    "p80": 739364,
+    "p90": 15455104,
+    "p95": 52614734,
+    "p98": 153344970,
+    "p99": 185491066
+   },
+   "zones": 1
+  }
+ },
+ "regional": {
+  "name": "LATIN AMERICA AND THE CARIBBEAN",
+  "gdp_usd": 7822487587525,
+  "usd": 60232669107,
+  "pct_gdp": 0.77,
+  "damage_usd": 21037180210,
+  "loss_usd": 39195488897,
+  "sectors": {
+   "agriculture": 17535427647,
+   "productive": 12702266475,
+   "infrastructure": 18023362296,
+   "property": 6948515223,
+   "other": 5023097467
+  },
+  "ep": {
+   "p50": 46584627357,
+   "p75": 81256757360,
+   "p80": 92210262608,
+   "p90": 127338548205,
+   "p95": 163713559957,
+   "p98": 211822222258,
+   "p99": 245683584634
+  }
+ }
+}

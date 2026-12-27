@@ -241,3 +241,7 @@ table.gauges td{vertical-align:middle}
 .pbar { display: inline-block; position: relative; width: 70px; height: 8px; background: #eee; border-radius: 4px; vertical-align: middle; overflow: hidden; }
 .pbar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; }
 .pbar s { position: absolute; left: 50%; top: -2px; bottom: -2px; border-left: 1px solid #555; }
+
+.secbar { display: flex; height: 16px; border-radius: 4px; overflow: hidden; margin: 4px 0 6px; }
+.secbar span { display: block; height: 100%; }
+.t.ep td { padding: 3px 6px; }

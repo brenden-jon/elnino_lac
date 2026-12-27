@@ -1,6 +1,7 @@
 /* Situation report: region or one country, built in the browser from the same data as the tracker, printed to PDF. */
 const LANG = (new URLSearchParams(location.search).get("lang") || (() => { try { return localStorage.getItem("lang"); } catch (e) { return null; } })() || "en") === "es" ? "es" : "en";
 const ES = {
+ "Pre-impact risk model (October 2026)": "Modelo de riesgo previo al impacto (octubre de 2026)", "expected damage and loss": "daños y pérdidas esperados", "of GDP": "del PIB", "median": "mediana", "Damage to assets": "Daños a activos", "lost flows": "flujos perdidos", "largest sectors": "sectores principales", "agriculture": "agricultura", "infrastructure": "infraestructura", "productive": "sectores productivos", "property": "vivienda y propiedad", "other": "otros", "expected damage and loss (pre-impact model)": "daños y pérdidas esperados (modelo previo al impacto)", "Expected damage and loss (pre-impact risk model)": "Daños y pérdidas esperados (modelo de riesgo previo al impacto)", "Expected": "Esperado", "% of GDP": "% del PIB", "Region": "Región", "Countries under US$300m expected are not listed.": "No se listan los países con menos de US$300 millones esperados.",
  "Whole region": "Toda la región", "Emergency declared": "Emergencia declarada", "Impacts reported": "Impactos reportados", "Watch": "Vigilancia",
  "deaths": "muertes", "people affected": "personas afectadas", "families affected": "familias afectadas", "displaced or evacuated": "desplazados o evacuados", "homes damaged": "viviendas dañadas", "ha of crops hit": "ha de cultivos afectadas", "in food crisis (IPC 3+)": "en crisis alimentaria (CIF 3+)",
  "Latin America and the Caribbean": "América Latina y el Caribe", "Situation report": "Informe de situación", "Information as of": "Información al", "data built": "datos generados", "flood products": "productos de inundación",
@@ -152,8 +153,8 @@ function countryReport(c, F) {
     <ul>
       ${rapid.map(e => `<li>Rapid loss estimate for <b>${esc(e.name)}</b>: <b>${money(rLo(e))} – ${money(rHi(e))}</b> (as of ${date(e.as_of)}; tracker estimate from flood extent and past-event analogues, indicative only).</li>`).join("")}
       ${losses.slice(0, 6).map(m => `<li>${esc(m.item)}: <b>${m.usd != null ? (m.approx ? "~" : "") + money(m.usd) : esc(m.local)}</b> (${esc(m.kind || "")})${cite(m.source, m.url)}</li>`).join("")}
-      ${ex && typeof ex === "object" ? `<li>Expected net impact in a strong El Niño (pre-season model, July 2026): <b>${ex.strong_net_usd_bn > 0 ? "+" : ""}${money(ex.strong_net_usd_bn * 1e9)}</b>${ex.note ? `. ${esc(ex.note)}` : ""}</li>` : ""}
-      ${!rapid.length && !losses.length && !(ex && typeof ex === "object") ? `<li>${T("No loss figures available.")}</li>` : ""}
+      ${ex && ex.usd != null ? `<li>${T("Pre-impact risk model (October 2026)")}: ${T("expected damage and loss")} <b>${money(ex.usd)}</b> (${ex.pct_gdp}% ${T("of GDP")}); ${T("median")} ${money(ex.ep.p50)}; 1-in-10 <b>${money(ex.ep.p90)}</b>. ${T("Damage to assets")} ${money(ex.damage_usd)}, ${T("lost flows")} ${money(ex.loss_usd)}; ${T("largest sectors")}: ${Object.entries(ex.sectors).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k, v]) => T(k) + " " + money(v)).join(", ")}.${ex.note ? " " + esc(ex.note) : ""}</li>` : ""}
+      ${!rapid.length && !losses.length && !(ex && ex.usd != null) ? `<li>${T("No loss figures available.")}</li>` : ""}
     </ul>
     ${assessments(iso)}
     <h2>${T("Government response")}</h2>
@@ -190,10 +191,16 @@ function regionReport() {
     <div class="kpis"><div><b>${cs.filter(c => c.status === "emergency").length}</b><span>${T("countries with an emergency declared")}</span></div>
       <div><b>${fmtN(deaths)}</b><span>${T("deaths reported (official counts, partial)")}</span></div>
       <div><b>${money(R.reduce((a, e) => a + rLo(e), 0))}–${money(R.reduce((a, e) => a + rHi(e), 0)).replace("US$", "")}</b><span>rapid loss estimates, ${R.length} active floods</span></div>
-      <div><b>${money(ex.strong * 1e9)}</b><span>${T("expected net impact, strong El Niño (pre-season model)")}</span></div></div>
+      <div><b>${money(ex.usd)}</b><span>${T("expected damage and loss (pre-impact model)")}; 1-in-10 ${money(ex.ep.p90)}</span></div></div>
     <figure class="rfig"><div id="rmap" class="rmap"></div><figcaption>${T("Map: country status (red = emergency declared, orange = impacts reported, grey = watch) and verified impacts (!).")}</figcaption></figure>
     ${photos(null)}
     <h2>${T("Highlights")}</h2><ul>${r.key_points.map(k => `<li>${esc(k.text)}${cite(k.iso3, k.url)}</li>`).join("")}</ul>
+    <h2>${T("Expected damage and loss (pre-impact risk model)")}</h2>
+    <p>${esc(SITE.expected._note)}</p>
+    <table><tr><th>${T("Country")}</th><th class="n">${T("Expected")}</th><th class="n">${T("% of GDP")}</th><th class="n">1-in-10</th></tr>${Object.values(SITE.countries).filter(c => c.expected?.usd >= 3e8).sort((a, b) => b.expected.usd - a.expected.usd).map(c => `<tr><td>${esc(LANG === "es" ? c.name_es : c.name_en)}</td><td class="n">${money(c.expected.usd)}</td><td class="n">${c.expected.pct_gdp}%</td><td class="n">${money(c.expected.ep.p90)}</td></tr>`).join("")}
+    <tr><td><b>${T("Region")}</b></td><td class="n"><b>${money(ex.usd)}</b></td><td class="n">${ex.pct_gdp}%</td><td class="n">${money(ex.ep.p90)}</td></tr></table>
+    <ul>${(SITE.expected.messages || []).slice(1, 6).map(m => `<li>${esc(m)}</li>`).join("")}</ul>
+    <p class="meta">${esc(SITE.expected.source)}. ${T("Countries under US$300m expected are not listed.")}</p>
     <h2>${T("Country situation")}</h2>
     <table><tr><th>${T("Country")}</th><th>${T("Status")}</th><th class="n">${T("Deaths")}</th><th class="n">${T("People affected")}</th><th>${T("Situation")}</th></tr>
     ${list.map(c => { const kf = c.kf || {}; const ppl = kf.affected ? compact(kf.affected.v) : kf.families ? compact(kf.families.v) + " families" : kf.displaced ? compact(kf.displaced.v) + " displaced" : kf.ipc3 ? compact(kf.ipc3.v) + " IPC 3+" : "–"; return `<tr><td><b>${esc(LANG === "es" ? c.name_es : c.name_en)}</b></td><td>${ST_LABEL[c.status]}</td><td class="n">${kf.deaths ? fmtN(kf.deaths.v) : "–"}</td><td class="n">${ppl}</td><td>${esc(c.headline || "")}</td></tr>`; }).join("")}</table>
