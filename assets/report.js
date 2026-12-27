@@ -1,5 +1,14 @@
 /* Situation report: region or one country, built in the browser from the same data as the tracker, printed to PDF. */
-const LANG = (new URLSearchParams(location.search).get("lang") || (() => { try { return localStorage.getItem("lang"); } catch (e) { return null; } })() || "en") === "es" ? "es" : "en";
+const LANG = (() => { const q = new URLSearchParams(location.search).get("lang"); let v = ["en", "es"].includes(q) ? q : null; try { v ||= localStorage.getItem("lang"); if (v) localStorage.setItem("lang", v); } catch (e) { } return v === "es" ? "es" : "en"; })();
+const LOC_SKIP = new Set(["url", "link", "id", "iso3", "status", "kind", "hazard", "name_en", "name_es", "i18n_es", "wb_projects", "grids", "enso", "floods", "drought", "focus", "readiness"]);
+function localize(o, M, top = true) {
+  if (typeof o === "string") return M[o.trim()] ?? o;
+  if (Array.isArray(o)) return o.map(x => localize(x, M, false));
+  if (o && typeof o === "object") { const r = {}; for (const k in o) { if (k.endsWith("_es") && k !== "name_es") continue; const v = o[k]; r[k] = o[k + "_es"] != null ? o[k + "_es"] : LOC_SKIP.has(k) || (top && k === "events") ? v : localize(v, M, false); } return r; }
+  return o;
+}
+/* readiness keeps its English values (they are CSS classes); show them translated */
+const trd = v => LANG === "es" ? (SITE_EN?.i18n_es?.[String(v ?? "").trim()] ?? T(v)) : v;
 const ES = {
  "already drawn": "ya desembolsado",
  "Pre-impact risk model (October 2026)": "Modelo de riesgo previo al impacto (octubre de 2026)", "expected damage and loss": "daños y pérdidas esperados", "of GDP": "del PIB", "median": "mediana", "Damage to assets": "Daños a activos", "lost flows": "flujos perdidos", "largest sectors": "sectores principales", "agriculture": "agricultura", "infrastructure": "infraestructura", "productive": "sectores productivos", "property": "vivienda y propiedad", "other": "otros", "expected damage and loss (pre-impact model)": "daños y pérdidas esperados (modelo previo al impacto)", "Expected damage and loss (pre-impact risk model)": "Daños y pérdidas esperados (modelo de riesgo previo al impacto)", "Expected": "Esperado", "% of GDP": "% del PIB", "Region": "Región", "Countries under US$300m expected are not listed.": "No se listan los países con menos de US$300 millones esperados.",
@@ -7,7 +16,7 @@ const ES = {
  "deaths": "muertes", "people affected": "personas afectadas", "families affected": "familias afectadas", "displaced or evacuated": "desplazados o evacuados", "homes damaged": "viviendas dañadas", "ha of crops hit": "ha de cultivos afectadas", "in food crisis (IPC 3+)": "en crisis alimentaria (CIF 3+)",
  "Latin America and the Caribbean": "América Latina y el Caribe", "Situation report": "Informe de situación", "Information as of": "Información al", "data built": "datos generados", "flood products": "productos de inundación",
  "DISC": "<b>Producto en elaboración, no finalizado. No oficial y sin confirmar: la información puede ser incorrecta o incompleta.</b> Este informe se compiló automáticamente a partir de fuentes públicas y notas curadas, y se investigó y redactó con ayuda de herramientas de inteligencia artificial. Las cifras no han sido verificadas por los gobiernos ni por las organizaciones citadas, pueden cambiar rápidamente y pueden contener errores. <b>Puede faltar información interna del Banco Mundial (por ejemplo, operaciones en preparación, estado de desembolsos o evaluaciones de los equipos).</b> No es un documento oficial del Banco Mundial ni representa sus opiniones. Verifique las fuentes numeradas antes de usar cualquier cifra.",
- "NOTE_EN": "El texto curado (titulares, notas de impacto y evaluaciones) está por ahora en inglés.",
+ "NOTE_SRC": "Los títulos de noticias y documentos citados se muestran en su idioma original.",
  "Sources": "Fuentes", "Generated": "Generado", "from the El Niño 2026–27 LAC impact tracker": "con el monitor de impactos de El Niño 2026–27 en ALC", "Preliminary and unofficial.": "Preliminar y no oficial.",
  "Flood situation": "Situación de inundación", "Forecast": "Pronóstico", "River gauge": "Estación fluvial", "River": "Río", "Level (m)": "Nivel (m)", "Change, 24 h": "Cambio, 24 h", "Record (m)": "Récord (m)", "Date": "Fecha",
  "Impacts": "Impactos", "No verified impacts recorded.": "No hay impactos verificados registrados.", "Economic losses": "Pérdidas económicas", "No loss figures available.": "No hay cifras de pérdidas.",
@@ -40,20 +49,35 @@ const fmtN = v => v == null ? "–" : Number(v).toLocaleString(LANG === "es" ? "
 const compact = v => v == null ? "–" : v >= 1e6 ? (v / 1e6).toLocaleString(LANG === "es" ? "es" : "en-US", { maximumFractionDigits: v >= 1e7 ? 0 : 1 }) + (LANG === "es" ? " millones" : " million") : v >= 1e4 ? fmtN(Math.round(v / 1e3) * 1e3) : fmtN(v);
 const money = v => { if (v == null || isNaN(v)) return "–"; const a = Math.abs(v), s = v < 0 ? "−" : ""; return a >= 1e9 ? `${s}US$${(a / 1e9).toFixed(a >= 1e10 ? 0 : 1)}bn` : a >= 1e6 ? `${s}US$${Math.round(a / 1e6)}m` : `${s}US$${fmtN(Math.round(a))}`; };
 const date = s => { if (!s) return ""; const d = new Date(s.length <= 10 ? s + "T12:00:00Z" : s); return d.toLocaleDateString(LANG === "es" ? "es" : "en-GB", { day: "numeric", month: "short", year: "numeric" }); };
-const has = v => v && !/^(none|no|n\/a)\b|^[—–-]*$/i.test(String(v).trim());
+/* NOAA CPC text arrives in English with every update: give Spanish readers a Spanish rendering of the key sentence, with the English original as fallback */
+const CPC_ST = { "El Niño Advisory": "Aviso de El Niño", "El Niño Watch": "Vigilancia de El Niño", "La Niña Advisory": "Aviso de La Niña", "La Niña Watch": "Vigilancia de La Niña", "Final El Niño Advisory": "Aviso final de El Niño", "Final La Niña Advisory": "Aviso final de La Niña", "Not Active": "No activo" };
+const MES = { January: "enero", February: "febrero", March: "marzo", April: "abril", May: "mayo", June: "junio", July: "julio", August: "agosto", September: "septiembre", October: "octubre", November: "noviembre", December: "diciembre" };
+const STR_ES = { "weak": "débil", "moderate": "moderado", "strong": "fuerte", "very strong": "muy fuerte", "strong-to-very strong": "fuerte a muy fuerte", "moderate-to-strong": "moderado a fuerte", "weak-to-moderate": "débil a moderado" };
+function cpcStatusEs(s) { return CPC_ST[s] || s || ""; }
+function cpcSummaryEs(s) {
+  s = s || ""; const m = s.match(/^An? ([a-z -]*?) ?El Niño is (?:likely|expected|favored) (?:to continue )?through ([A-Za-z]+)-([A-Za-z]+) (\d{4})/i), p = s.match(/(\d+)% chance/);
+  if (!m || !MES[m[2]] || !MES[m[3]]) return "Resumen del CPC de la NOAA (original en inglés): " + s;
+  const str = m[1].trim().toLowerCase();
+  return `Es probable que continúe un El Niño${str ? " " + (STR_ES[str] || str) : ""} hasta ${MES[m[2]]}–${MES[m[3]]} de ${m[4]}` + (p ? ` (probabilidad superior al ${p[1]}%)` : "") + (/weaken/i.test(s) ? ", antes de debilitarse durante la primavera del hemisferio norte" : "") + ".";
+}
+const HZE = { flood: "inundación", drought: "sequía", fisheries: "pesca", marine: "mar", energy: "energía", canal: "canal", food: "alimentos", health: "salud", fire: "incendio", heat: "calor", cyclone: "ciclón", landslide: "deslizamiento", storm: "tormenta", coral: "corales", agriculture: "agricultura", water: "agua" };
+const hzN = h => LANG === "es" ? (HZE[h] || h) : h;
+const KINDE = { loss: "pérdida", projection: "proyección", response: "respuesta", indicator: "indicador", context: "contexto", government: "gobierno", trigger: "detonante" };
+const kindN = k => LANG === "es" ? (KINDE[k] || k) : k;
+const has = v => v && !/^(none|no|n\/a|ninguno|ninguna)\b|^[—–-]*$/i.test(String(v).trim());
 const ST0 = { emergency: "Emergency declared", impacts: "Impacts reported", watch: "Watch" };
 const ST_LABEL = new Proxy(ST0, { get: (o, k) => T(o[k]) });
 const TERR = ["ABW", "CUW", "SXM", "MAF", "AIA", "MSR", "VGB", "VIR", "CYM", "TCA", "BLM", "BES", "GLP", "MTQ", "GUF"];
 const KF0 = { deaths: "deaths", affected: "people affected", families: "families affected", displaced: "displaced or evacuated", homes: "homes damaged", crop_ha: "ha of crops hit", ipc3: "in food crisis (IPC 3+)" };
 const KF = new Proxy(KF0, { get: (o, k) => typeof k === "string" && o[k] ? T(o[k]) : o[k] });
 
-let SITE, SRC, NEWS, GEO, MAP;
+let SITE, SITE_EN, SRC, NEWS, GEO, MAP;
 const cite = (label, url) => { if (!url) return label ? ` <span class="meta">(${esc(label)})</span>` : ""; let i = SRC.findIndex(s => s.url === url); if (i < 0) { SRC.push({ label: label || url, url }); i = SRC.length - 1; } return `<sup>[${i + 1}]</sup>`; };
 const rLo = e => Math.min(e.component.lo ?? Infinity, e.analogue.lo ?? Infinity), rHi = e => Math.max(e.component.hi || 0, e.analogue.hi || 0);
 
 (async function () {
   [SITE, NEWS, GEO] = await Promise.all(["data/site.json", "data/news.json", "data/geo/countries.geojson"].map(u => fetch(u, { cache: "no-cache" }).then(r => r.json())));
-  NEWS = NEWS.items || [];
+  NEWS = NEWS.items || []; SITE_EN = SITE; if (LANG === "es") SITE = localize(SITE, SITE.i18n_es || {});
   const cs = Object.values(SITE.countries).filter(c => !TERR.includes(c.iso3)).sort((a, b) => a.name_en.localeCompare(b.name_en));
   const rank = { emergency: 0, impacts: 1, watch: 2 };
   $("#rscope").innerHTML = `<option value="">${T("Whole region")}</option>` + ["emergency", "impacts", "watch"].map(st => `<optgroup label="${ST_LABEL[st]}">${cs.filter(c => c.status === st).map(c => `<option value="${c.iso3}">${esc(LANG === "es" ? c.name_es : c.name_en)}</option>`).join("")}</optgroup>`).join("");
@@ -82,7 +106,7 @@ async function render() {
     <div class="meta">El Niño 2026–27 · ${T("Situation report")}</div>
     <h1>${esc(name)}</h1>
     <div class="meta">${T("Information as of")} <b>${date(SITE.built)}</b> (${T("data built")} ${esc(SITE.built.replace("T", " "))} UTC)${c && F ? ` · ${T("flood products")} ${esc(F.updated.replace("T", " "))}` : ""}</div>
-    <div class="disc">${LANG === "es" ? ES.DISC + " " + ES.NOTE_EN : `<b>Work in progress, not a finalized product. Unofficial and unconfirmed: information may be incorrect or incomplete.</b> This report was compiled automatically from public sources and curated notes, and was researched and written with the help of AI tools. Figures have not been verified by governments or the organizations named, can change quickly and may contain errors. <b>Internal World Bank information (for example pipeline operations, disbursement status or team assessments) may be missing.</b> It is not an official World Bank document and does not represent the views of the World Bank. Check the numbered sources before using any figure.`}</div>
+    <div class="disc">${LANG === "es" ? ES.DISC + " " + ES.NOTE_SRC : `<b>Work in progress, not a finalized product. Unofficial and unconfirmed: information may be incorrect or incomplete.</b> This report was compiled automatically from public sources and curated notes, and was researched and written with the help of AI tools. Figures have not been verified by governments or the organizations named, can change quickly and may contain errors. <b>Internal World Bank information (for example pipeline operations, disbursement status or team assessments) may be missing.</b> It is not an official World Bank document and does not represent the views of the World Bank. Check the numbered sources before using any figure.`}</div>
     ${body}
     <h2>${T("Sources")}</h2><ol class="src">${SRC.map(s => `<li>${esc(s.label)}: <a href="${esc(s.url)}">${esc(s.url)}</a></li>`).join("")}</ol>
     <div class="foot">${T("Map data")}: © Esri, OpenStreetMap contributors; World Bank Official Boundaries; Copernicus GFM; WorldPop. ${T("Generated")} ${date(new Date().toISOString())} ${T("from the El Niño 2026–27 LAC impact tracker")} (${esc(location.origin + location.pathname.replace(/report\.html$/, ""))}). ${T("Preliminary and unofficial.")}</div>`;
@@ -91,6 +115,7 @@ async function render() {
 
 function ensoPara() {
   const e = SITE.enso, w = (e.weekly || []).at(-1) || {}, r = (e.roni_last || []).at(-1) || {};
+  if (LANG === "es") return `<p><b>${esc(cpcStatusEs(e.cpc?.status))}.</b> Índice Oceánico de El Niño Relativo (RONI) ${esc(r.season || "")} ${r.year || ""}: +${r.anom ?? "–"}°C; Niño-3.4 ${w.nino34 > 0 ? "+" : ""}${w.nino34 ?? "–"}°C y Niño-1+2 (frente a Perú y Ecuador) ${w.nino12 > 0 ? "+" : ""}${w.nino12 ?? "–"}°C en la semana del ${date(w.week)}. Perspectiva de la NOAA: ${esc(cpcSummaryEs(e.cpc?.summary))}${cite("NOAA CPC ENSO discussion, " + (e.cpc?.issued || ""), e.cpc?.url)}</p>`;
   return `<p><b>${esc(e.cpc?.status || "")}.</b> Relative Oceanic Niño Index ${esc(r.season || "")} ${r.year || ""}: +${r.anom ?? "–"}°C; Niño-3.4 ${w.nino34 > 0 ? "+" : ""}${w.nino34 ?? "–"}°C and Niño-1+2 (off Peru and Ecuador) ${w.nino12 > 0 ? "+" : ""}${w.nino12 ?? "–"}°C in the week of ${date(w.week)}. NOAA outlook: ${esc(e.cpc?.summary || "")}${cite("NOAA CPC ENSO discussion, " + (e.cpc?.issued || ""), e.cpc?.url)}</p>`;
 }
 function kfLine(c) {
@@ -125,9 +150,9 @@ function countryReport(c, F) {
     const o = F.observed, x = F.exposure, G = (F.gauges?.stations || []).filter(s => s.level != null && s.lat != null);
     const top = G.sort((a, b) => (b.level / (b.max || 99)) - (a.level / (a.max || 99))).slice(0, 8);
     flood = `<h2>${T("Flood situation")}</h2>
-      <p>${o ? `Satellite radar (Copernicus Global Flood Monitoring, Sentinel-1) mapped about <b>${fmtN(o.area_km2)} km²</b> of flood water over the last ${o.days} days${cite("Copernicus GFM", o.url)}.` : ""}
-      ${x ? ` Between <b>${compact(x.lo)}</b> and <b>${compact(x.hi)}</b> people live in the mapped flood area (WorldPop 2020${cite("WorldPop", x.url)}; the low figure counts only the flooded share of each 1 km cell).` : ""}
-      ${F.localities ? ` ${fmtN(F.localities.n)} localities lie within ${fmtN(F.localities.radius_m)} m of flood water, including ${F.localities.items.filter(l => l.pop > 0).slice(0, 8).map(l => esc(l.name)).join(", ")}.` : ""}
+      <p>${o ? (LANG === "es" ? `El radar satelital (Copernicus Global Flood Monitoring, Sentinel-1) cartografió unos <b>${fmtN(o.area_km2)} km²</b> de agua de inundación en los últimos ${o.days} días${cite("Copernicus GFM", o.url)}.` : `Satellite radar (Copernicus Global Flood Monitoring, Sentinel-1) mapped about <b>${fmtN(o.area_km2)} km²</b> of flood water over the last ${o.days} days${cite("Copernicus GFM", o.url)}.`) : ""}
+      ${x ? (LANG === "es" ? ` Entre <b>${compact(x.lo)}</b> y <b>${compact(x.hi)}</b> personas viven en la zona inundada cartografiada (WorldPop 2020${cite("WorldPop", x.url)}; la cifra baja cuenta solo la parte inundada de cada celda de 1 km).` : ` Between <b>${compact(x.lo)}</b> and <b>${compact(x.hi)}</b> people live in the mapped flood area (WorldPop 2020${cite("WorldPop", x.url)}; the low figure counts only the flooded share of each 1 km cell).`) : ""}
+      ${F.localities ? (LANG === "es" ? ` ${fmtN(F.localities.n)} localidades están a menos de ${fmtN(F.localities.radius_m)} m del agua de inundación, entre ellas ${F.localities.items.filter(l => l.pop > 0).slice(0, 8).map(l => esc(l.name)).join(", ")}.` : ` ${fmtN(F.localities.n)} localities lie within ${fmtN(F.localities.radius_m)} m of flood water, including ${F.localities.items.filter(l => l.pop > 0).slice(0, 8).map(l => esc(l.name)).join(", ")}.`) : ""}
       Radar does not detect flooding in built-up areas or under dense forest, so these are a first indication, not a damage assessment.</p>
       ${c.flood_outlook ? `<p><b>${T("Forecast")}:</b> ${esc(c.flood_outlook.text)}${cite(c.flood_outlook.source, c.flood_outlook.url)}</p>` : ""}
       ${top.length ? `<table><tr><th>${T("River gauge")}</th><th>${T("River")}</th><th class="n">${T("Level (m)")}</th><th class="n">${T("Change, 24 h")}</th><th class="n">${T("Record (m)")}</th><th>${T("Date")}</th></tr>${top.map(s => `<tr><td>${esc(s.name)}</td><td>${esc(s.river)}</td><td class="n ${s.max != null && s.level >= s.max - .005 ? "em" : ""}">${s.level.toFixed(2)}</td><td class="n">${s.change_cm > 0 ? "+" : ""}${s.change_cm} cm</td><td class="n">${s.max ?? "–"} (${(s.max_date || "").slice(0, 4)})</td><td>${date(s.date)}</td></tr>`).join("")}</table><p class="meta">${T("Gauge readings in metres at the gauge, not depth")}${cite(F.gauges.source, F.gauges.url)}. ${T("Red: at or above the record.")}</p>` : ""}`;
@@ -143,29 +168,29 @@ function countryReport(c, F) {
   else if (c.policy?.summary) glance.push(esc(c.policy.summary));
   return `<p class="lead">${esc(c.headline || "")}</p>
     <div class="glance"><b>${T("At a glance")}</b><ul>${glance.map(g => `<li>${g}</li>`).join("")}</ul></div>
-    <p class="meta">${T("Status")}: <b>${ST_LABEL[c.status]}</b>${(c.focus || []).length ? ` · ${T("main hazards")}: ${esc(c.focus.join(", "))}` : ""}</p>
+    <p class="meta">${T("Status")}: <b>${ST_LABEL[c.status]}</b>${(c.focus || []).length ? ` · ${T("main hazards")}: ${esc(c.focus.map(hzN).join(", "))}` : ""}</p>
     ${kfLine(c)}
     <figure class="rfig"><div id="rmap" class="rmap"></div><figcaption>${F ? T("Map: flood water seen by satellite radar (red, darker = more recent), where people live (brown), river gauges (m; dark red = at record) and verified impacts (!).") : T("Map: verified impacts (!) and news reports located in the country.")}</figcaption></figure>
     ${photos(iso)}
     ${flood}
     <h2>${T("Impacts")}</h2>
-    ${imps.length ? `<ul>${imps.slice(0, 12).map(i => `<li><b>${date(i.date)}, ${esc(i.place || "")}</b> (${esc(i.hazard)}): ${esc(i.text)}${cite(i.source, i.url)}</li>`).join("")}</ul>` : `<p>${T("No verified impacts recorded.")}</p>`}
+    ${imps.length ? `<ul>${imps.slice(0, 12).map(i => `<li><b>${date(i.date)}, ${esc(i.place || "")}</b> (${esc(hzN(i.hazard))}): ${esc(i.text)}${cite(i.source, i.url)}</li>`).join("")}</ul>` : `<p>${T("No verified impacts recorded.")}</p>`}
     <h2>${T("Economic losses")}</h2>
     <ul>
-      ${rapid.map(e => `<li>Rapid loss estimate for <b>${esc(e.name)}</b>: <b>${money(rLo(e))} – ${money(rHi(e))}</b> (as of ${date(e.as_of)}; tracker estimate from flood extent and past-event analogues, indicative only).</li>`).join("")}
-      ${losses.slice(0, 6).map(m => `<li>${esc(m.item)}: <b>${m.usd != null ? (m.approx ? "~" : "") + money(m.usd) : esc(m.local)}</b> (${esc(m.kind || "")})${cite(m.source, m.url)}</li>`).join("")}
+      ${rapid.map(e => `<li>${LANG === "es" ? `Estimación rápida de pérdidas para <b>${esc(e.name)}</b>: <b>${money(rLo(e))} – ${money(rHi(e))}</b> (al ${date(e.as_of)}; estimación del monitor a partir de los daños reportados y de eventos análogos, solo indicativa).` : `Rapid loss estimate for <b>${esc(e.name)}</b>: <b>${money(rLo(e))} – ${money(rHi(e))}</b> (as of ${date(e.as_of)}; tracker estimate from flood extent and past-event analogues, indicative only).`}</li>`).join("")}
+      ${losses.slice(0, 6).map(m => `<li>${esc(m.item)}: <b>${m.usd != null ? (m.approx ? "~" : "") + money(m.usd) : esc(m.local)}</b> (${esc(kindN(m.kind || ""))})${cite(m.source, m.url)}</li>`).join("")}
       ${ex && ex.usd != null ? `<li>${T("Pre-impact risk model (October 2026)")}: ${T("expected damage and loss")} <b>${money(ex.usd)}</b> (${ex.pct_gdp}% ${T("of GDP")}); ${T("median")} ${money(ex.ep.p50)}; 1-in-10 <b>${money(ex.ep.p90)}</b>. ${T("Damage to assets")} ${money(ex.damage_usd)}, ${T("lost flows")} ${money(ex.loss_usd)}; ${T("largest sectors")}: ${Object.entries(ex.sectors).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k, v]) => T(k) + " " + money(v)).join(", ")}.${ex.note ? " " + esc(ex.note) : ""}</li>` : ""}
       ${!rapid.length && !losses.length && !(ex && ex.usd != null) ? `<li>${T("No loss figures available.")}</li>` : ""}
     </ul>
     ${assessments(iso)}
     <h2>${T("Government response")}</h2>
     ${decl.length ? `<ul>${decl.map(d => `<li><b>${date(d.date)}</b>: ${esc(d.title)}${cite(d.source, d.url)}</li>`).join("")}</ul>` : `<p>${T("No emergency declaration recorded.")}</p>`}
-    ${fev.length ? `<h3>${T("Financing and response moves")}</h3><ul>${fev.map(e => `<li><b>${date(e.date)}</b> (${esc(e.kind)}): ${esc(e.text)}${cite("", e.url)}</li>`).join("")}</ul>` : ""}
+    ${fev.length ? `<h3>${T("Financing and response moves")}</h3><ul>${fev.map(e => `<li><b>${date(e.date)}</b> (${esc(kindN(e.kind))}): ${esc(e.text)}${cite("", e.url)}</li>`).join("")}</ul>` : ""}
     <h2>${T("World Bank and other pre-arranged financing")}</h2>
     ${instTable(c.financing)}
     <p class="meta">${T("Committed or approved amounts, not confirmed undrawn balances.")}</p>
     ${ro.length ? `<h3>${T("Response options")}</h3><ul>${ro.map(o => `<li><b>${esc(o.title)}.</b> ${esc(o.text)}${o.url ? cite(o.title, o.url) : ""}</li>`).join("")}</ul>` : ""}
-    ${c.readiness ? `<h3>${T("Readiness of national delivery systems (September 2026 assessment)")}</h3><table><tr><th>${T("System")}</th><th>${T("Readiness")}</th><th>${T("MDB-financed")}</th></tr>${[["Disaster risk management", "drm"], ["Social protection", "sp"], ["Agriculture", "agri"], ["Water", "water"], ["Energy", "energy"]].map(([l, k]) => `<tr><td>${T(l)}</td><td>${esc(c.readiness[k])}</td><td>${esc(c.readiness[k + "_mdb"])}</td></tr>`).join("")}</table>` : ""}
+    ${c.readiness ? `<h3>${T("Readiness of national delivery systems (September 2026 assessment)")}</h3><table><tr><th>${T("System")}</th><th>${T("Readiness")}</th><th>${T("MDB-financed")}</th></tr>${[["Disaster risk management", "drm"], ["Social protection", "sp"], ["Agriculture", "agri"], ["Water", "water"], ["Energy", "energy"]].map(([l, k]) => `<tr><td>${T(l)}</td><td>${esc(trd(c.readiness[k]))}</td><td>${esc(trd(c.readiness[k + "_mdb"]))}</td></tr>`).join("")}</table>` : ""}
     ${proj.length ? `<h3>${T("Active World Bank projects")} (${proj.length})</h3><table><tr><th>${T("Project")}</th><th>${T("Tags")}</th><th class="n">${T("Commitment")}</th><th>${T("Closes")}</th></tr>${proj.slice(0, 14).map(p => `<tr><td>${esc(p.name)} <span class="meta">${esc(p.id)}</span>${cite("World Bank projects: " + p.id, p.url)}</td><td>${[p.catddo && "Cat DDO", p.drm && !p.catddo && "DRM", p.sp && "Social protection"].filter(Boolean).join(", ")}</td><td class="n">${money(p.usd)}</td><td>${date(p.closing)}</td></tr>`).join("")}</table><p class="meta">${T("From the World Bank Projects API. Contingent Emergency Response Components (CERCs) are not flagged there; check project documents.")}</p>` : ""}
     ${policy(c.policy)}
     <h2>${T("El Niño state")}</h2>${ensoPara()}`;
@@ -181,8 +206,9 @@ function regionReport() {
   const cat = cs.filter(c => c.financing && (has(c.financing.wb_catddo) || has(c.financing.wb_rro))).sort((a, b) => a.name_en.localeCompare(b.name_en));
   const ex = SITE.expected.regional;
   const catOn = v => /^\s*[~\d]|Cat DDO/i.test(String(v || "")) && !/pending|preparation|\bdisbursed\b|\bdrawn\b/i.test(String(v));
-  const catDrawn = cs.filter(c => c.financing && /\bdisbursed\b|\bdrawn\b/i.test(String(c.financing.wb_catddo || ""))).map(c => LANG === "es" ? c.name_es : c.name_en);
-  const nCat = cs.filter(c => c.financing && catOn(c.financing.wb_catddo)).length, emNoCat = cs.filter(c => c.status === "emergency" && c.financing && !has(c.financing.wb_catddo) && !has(c.financing.wb_rro)).map(c => LANG === "es" ? c.name_es : c.name_en);
+  const fEN = c => SITE_EN.countries[c.iso3].financing; /* tests run on the English text */
+  const catDrawn = cs.filter(c => c.financing && /\bdisbursed\b|\bdrawn\b/i.test(String(fEN(c).wb_catddo || ""))).map(c => LANG === "es" ? c.name_es : c.name_en);
+  const nCat = cs.filter(c => c.financing && catOn(fEN(c).wb_catddo)).length, emNoCat = cs.filter(c => c.status === "emergency" && c.financing && !has(c.financing.wb_catddo) && !has(c.financing.wb_rro)).map(c => LANG === "es" ? c.name_es : c.name_en);
   const glance = [
     `${cs.filter(c => c.status === "emergency").length} ${T("countries with an emergency declared")}, ${fmtN(deaths)} ${T("deaths reported")}.`,
     T("Main hotspots") + ": " + list.filter(c => c.status === "emergency").slice(0, 6).map(c => esc(LANG === "es" ? c.name_es : c.name_en)).join(", ") + ".",
@@ -192,7 +218,7 @@ function regionReport() {
     <div class="glance"><b>${T("At a glance")}</b><ul>${glance.map(g => `<li>${g}</li>`).join("")}</ul></div>
     <div class="kpis"><div><b>${cs.filter(c => c.status === "emergency").length}</b><span>${T("countries with an emergency declared")}</span></div>
       <div><b>${fmtN(deaths)}</b><span>${T("deaths reported (official counts, partial)")}</span></div>
-      <div><b>${money(R.reduce((a, e) => a + rLo(e), 0))}–${money(R.reduce((a, e) => a + rHi(e), 0)).replace("US$", "")}</b><span>rapid loss estimates, ${R.length} active floods</span></div>
+      <div><b>${money(R.reduce((a, e) => a + rLo(e), 0))}–${money(R.reduce((a, e) => a + rHi(e), 0)).replace("US$", "")}</b><span>${LANG === "es" ? `estimaciones rápidas de pérdidas, ${R.length} inundaciones activas` : `rapid loss estimates, ${R.length} active floods`}</span></div>
       <div><b>${money(ex.usd)}</b><span>${T("expected damage and loss (pre-impact model)")}; 1-in-10 ${money(ex.ep.p90)}</span></div></div>
     <figure class="rfig"><div id="rmap" class="rmap"></div><figcaption>${T("Map: country status (red = emergency declared, orange = impacts reported, grey = watch) and verified impacts (!).")}</figcaption></figure>
     ${photos(null)}
@@ -205,14 +231,14 @@ function regionReport() {
     <p class="meta">${esc(SITE.expected.source)}. ${T("Countries under US$300m expected are not listed.")}</p>
     <h2>${T("Country situation")}</h2>
     <table><tr><th>${T("Country")}</th><th>${T("Status")}</th><th class="n">${T("Deaths")}</th><th class="n">${T("People affected")}</th><th>${T("Situation")}</th></tr>
-    ${list.map(c => { const kf = c.kf || {}; const ppl = kf.affected ? compact(kf.affected.v) : kf.families ? compact(kf.families.v) + " families" : kf.displaced ? compact(kf.displaced.v) + " displaced" : kf.ipc3 ? compact(kf.ipc3.v) + " IPC 3+" : "–"; return `<tr><td><b>${esc(LANG === "es" ? c.name_es : c.name_en)}</b></td><td>${ST_LABEL[c.status]}</td><td class="n">${kf.deaths ? fmtN(kf.deaths.v) : "–"}</td><td class="n">${ppl}</td><td>${esc(c.headline || "")}</td></tr>`; }).join("")}</table>
+    ${list.map(c => { const kf = c.kf || {}; const ppl = kf.affected ? compact(kf.affected.v) : kf.families ? compact(kf.families.v) + (LANG === "es" ? " familias" : " families") : kf.displaced ? compact(kf.displaced.v) + (LANG === "es" ? " desplazados" : " displaced") : kf.ipc3 ? compact(kf.ipc3.v) + " IPC 3+" : "–"; return `<tr><td><b>${esc(LANG === "es" ? c.name_es : c.name_en)}</b></td><td>${ST_LABEL[c.status]}</td><td class="n">${kf.deaths ? fmtN(kf.deaths.v) : "–"}</td><td class="n">${ppl}</td><td>${esc(c.headline || "")}</td></tr>`; }).join("")}</table>
     <p class="meta">${T("On watch")}: ${cs.filter(c => c.status === "watch").map(c => esc(LANG === "es" ? c.name_es : c.name_en)).sort().join(", ")}.</p>
     ${assessments(null)}
     <h2>${T("Government response: recent declarations")}</h2><ul>${decl.slice(0, 14).map(d => `<li><b>${esc(d.name)}, ${date(d.date)}</b>: ${esc(d.title)}${cite(d.source, d.url)}</li>`).join("")}</ul>
-    <h2>${T("Financing moves")}</h2><ul>${evs.slice(0, 14).map(e => `<li><b>${esc(e.name)}, ${date(e.date)}</b> (${esc(e.kind)}): ${esc(e.text)}${cite("", e.url)}</li>`).join("")}</ul>
+    <h2>${T("Financing moves")}</h2><ul>${evs.slice(0, 14).map(e => `<li><b>${esc(e.name)}, ${date(e.date)}</b> (${esc(kindN(e.kind))}): ${esc(e.text)}${cite("", e.url)}</li>`).join("")}</ul>
     <h2>${T("World Bank contingent instruments")}</h2>
     <table><tr><th>${T("Country")}</th><th>Cat DDO (US$m)</th><th>${T("Rapid Response Option")}</th><th>${T("Other pre-arranged")}</th></tr>${cat.map(c => `<tr><td>${esc(LANG === "es" ? c.name_es : c.name_en)}</td><td>${esc(c.financing.wb_catddo)}</td><td>${esc(c.financing.wb_rro)}</td><td>${[has(c.financing.idb_ccf) && "IDB " + c.financing.idb_ccf, has(c.financing.caf) && "CAF " + c.financing.caf, has(c.financing.ccrif) && "CCRIF " + c.financing.ccrif].filter(Boolean).map(esc).join("; ")}</td></tr>`).join("")}</table>
-    <p class="meta">Committed or approved amounts, not confirmed undrawn balances or disbursements. Countries without a Cat DDO or RRO are not listed.</p>
+    <p class="meta">${LANG === "es" ? "Montos comprometidos o aprobados, no saldos no desembolsados ni desembolsos confirmados. No se listan los países sin Cat DDO ni RRO." : "Committed or approved amounts, not confirmed undrawn balances or disbursements. Countries without a Cat DDO or RRO are not listed."}</p>
     ${policy(SITE.policy_region)}
     <h2>${T("What we don't know yet")}</h2><ul>${r.unknowns.map(u => `<li>${esc(u)}</li>`).join("")}</ul>
     <h2>${T("El Niño state")}</h2>${ensoPara()}`;

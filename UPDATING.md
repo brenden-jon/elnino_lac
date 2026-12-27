@@ -51,3 +51,12 @@ pip install -r requirements.txt && python3 scripts/update_grids.py
 - `raw/policy.json`: brief policy assessment per country (summary, opportunities, gaps; every point has a source), plus `_region`.
 - `raw/assessments.json`: reviewed impact assessments by other organizations. `update_feeds.py assess` (daily) adds candidates to `data/assessment_candidates.json`; review them, copy good ones into `raw/assessments.json`, and set `"status": "hide"` on the rest.
 - `report.html#ISO3?lang=es`: printable situation report (browser "Save as PDF"), built from the same data.
+
+## Spanish version
+
+The site and the situation report switch fully between English and Spanish. The choice is saved in the browser (`localStorage.lang`) and only changes when the reader clicks the switch; a `?lang=` in a link is applied once and then removed from the address.
+
+- Interface strings: `assets/i18n.js` (site) and the `ES` object at the top of `assets/report.js` (report).
+- Curated text in `raw/*.json` is written in English. `raw/i18n_es.json` maps each English string (exact text) to Spanish; `build_data.py` copies it into `data/site.json` as `i18n_es`, and the page swaps the strings when Spanish is on. Any field `x` can also be given a `x_es` sibling, which wins over the map.
+- **When you add or edit a curated English string, add its Spanish version to `raw/i18n_es.json`**, or it will show in English on the Spanish page. Auto-generated response options carry their own Spanish (`title_es`/`text_es`).
+- Not translated on purpose: news headlines, World Bank project names and the titles of cited sources stay in their original language. The NOAA CPC outlook sentence is rendered in Spanish from its standard wording, with the English original as fallback.

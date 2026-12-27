@@ -26,7 +26,7 @@ const money = (v, d = 0) => {
 const date = s => { if (!s) return ""; const d = new Date(s.length <= 10 ? s + "T12:00:00Z" : s); return d.toLocaleDateString(S.lang === "es" ? "es" : "en-GB", { day: "numeric", month: "short", year: d.getFullYear() !== 2026 ? "numeric" : undefined }); };
 const C = iso => S.site.countries[iso];
 const cname = iso => { const c = C(iso); return c ? (S.lang === "es" ? c.name_es : c.name_en) : iso; };
-const src = (s, u) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(s || "source")}</a>` : esc(s || "");
+const src = (s, u) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(s || t("source"))}</a>` : esc(s || "");
 const ext = (u, label = "source") => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(label)}</a>` : "";
 async function getJSON(u) { const r = await fetch(u, { cache: "no-cache" }); if (!r.ok) throw new Error(u + " " + r.status); return r.json(); }
 const rapidOf = iso => (S.site.rapid?.events || []).filter(e => e.iso3 === iso);
@@ -35,24 +35,56 @@ const rapidRange = e => `${money(rLo(e))} – ${money(rHi(e))}`;
 /* items can overlap (e.g. one crop inside all crops), so use the largest single reported loss, not a sum */
 const lossTop = c => (c.money_reported || []).filter(m => m.kind === "loss" && m.usd != null).sort((a, b) => b.usd - a.usd)[0];
 const lossReported = c => lossTop(c)?.usd || 0;
-const has = v => v && !/^(none|no|n\/a)\b|^[—–-]*$/i.test(String(v).trim());
+/* curated text (headlines, impacts, notes, policy, financing, options) is English in raw/*.json; raw/i18n_es.json maps each string to Spanish, and k_es fields override k */
+const LOC_SKIP = new Set(["url", "link", "id", "iso3", "status", "kind", "hazard", "name_en", "name_es", "i18n_es", "wb_projects", "grids", "enso", "floods", "drought", "focus", "readiness"]);
+function localize(o, M, top = true) {
+  if (typeof o === "string") return M[o.trim()] ?? o;
+  if (Array.isArray(o)) return o.map(x => localize(x, M, false));
+  if (o && typeof o === "object") { const r = {}; for (const k in o) { if (k.endsWith("_es") && k !== "name_es") continue; const v = o[k]; r[k] = o[k + "_es"] != null ? o[k + "_es"] : LOC_SKIP.has(k) || (top && k === "events") ? v : localize(v, M, false); } return r; }
+  return o;
+}
+/* readiness keeps its English values (they are CSS classes); show them translated */
+const trd = v => S.lang === "es" ? (S.siteEN?.i18n_es?.[String(v ?? "").trim()] ?? t(v)) : v;
+/* GDACS names ("Flood in Peru, Bolivia") and World Bank sector names come from the APIs in English */
+const GD_ES = { "Forest fires": "Incendios forestales", "Flood": "Inundación", "Drought": "Sequía", "Tropical Cyclone": "Ciclón tropical" };
+const gdName = n => { if (S.lang !== "es" || !n) return n || ""; const m = n.match(/^(Forest fires|Flood|Drought|Tropical Cyclone)( in (.*))?(.*)$/); if (!m) return n;
+  const iso = Object.values(S.site.countries); const cn = (m[3] || "").split(/,\s*/).filter(Boolean).map(x => { const c = iso.find(c => c.name_en === x.replace(/\s+and\s+/g, " and ").trim()); return c ? c.name_es : x; }).join(", ");
+  return GD_ES[m[1]] + (m[2] ? " en " + cn : "") + (m[4] || ""); };
+const SECT_ES = { "Agriculture": "Agricultura", "Digital Development": "Desarrollo digital", "Education": "Educación", "Energy and Extractives": "Energía e industrias extractivas", "Energy and Mineral Resources": "Energía y recursos minerales", "Financial Sector": "Sector financiero", "Fishing and Forestry": "Pesca y silvicultura", "Health": "Salud", "Industry": "Industria", "Information and Communications Technologies": "Tecnologías de la información y las comunicaciones", "Public Administration": "Administración pública", "Sanitation and Waste Management": "Saneamiento y gestión de residuos", "Social Protection": "Protección social", "Social Sustainability and Inclusion": "Sostenibilidad social e inclusión", "Trade and Services": "Comercio y servicios", "Transportation": "Transporte", "Water": "Agua" };
+const ALERT_ES = { Red: "roja", Orange: "naranja", Green: "verde" };
+/* NOAA CPC text arrives in English with every update: give Spanish readers a Spanish rendering of the key sentence, with the English original as fallback */
+const CPC_ST = { "El Niño Advisory": "Aviso de El Niño", "El Niño Watch": "Vigilancia de El Niño", "La Niña Advisory": "Aviso de La Niña", "La Niña Watch": "Vigilancia de La Niña", "Final El Niño Advisory": "Aviso final de El Niño", "Final La Niña Advisory": "Aviso final de La Niña", "Not Active": "No activo" };
+const MES = { January: "enero", February: "febrero", March: "marzo", April: "abril", May: "mayo", June: "junio", July: "julio", August: "agosto", September: "septiembre", October: "octubre", November: "noviembre", December: "diciembre" };
+const STR_ES = { "weak": "débil", "moderate": "moderado", "strong": "fuerte", "very strong": "muy fuerte", "strong-to-very strong": "fuerte a muy fuerte", "moderate-to-strong": "moderado a fuerte", "weak-to-moderate": "débil a moderado" };
+function cpcStatusEs(s) { return CPC_ST[s] || s || ""; }
+function cpcSummaryEs(s) {
+  s = s || ""; const m = s.match(/^An? ([a-z -]*?) ?El Niño is (?:likely|expected|favored) (?:to continue )?through ([A-Za-z]+)-([A-Za-z]+) (\d{4})/i), p = s.match(/(\d+)% chance/);
+  if (!m || !MES[m[2]] || !MES[m[3]]) return "Resumen del CPC de la NOAA (original en inglés): " + s;
+  const str = m[1].trim().toLowerCase();
+  return `Es probable que continúe un El Niño${str ? " " + (STR_ES[str] || str) : ""} hasta ${MES[m[2]]}–${MES[m[3]]} de ${m[4]}` + (p ? ` (probabilidad superior al ${p[1]}%)` : "") + (/weaken/i.test(s) ? ", antes de debilitarse durante la primavera del hemisferio norte" : "") + ".";
+}
+const has = v => v && !/^(none|no|n\/a|ninguno|ninguna)\b|^[—–-]*$/i.test(String(v).trim());
 const mainList = () => Object.values(S.site.countries).filter(c => !TERRITORIES.includes(c.iso3));
 
 // ------------------------------------------------------------------ boot and navigation
 (async function boot() {
   const [site, news, geo, ctx] = await Promise.all([getJSON("data/site.json"), getJSON("data/news.json"), getJSON("data/geo/countries.geojson"), getJSON("data/geo/context.geojson")]);
-  S.site = site; S.news = news.items || []; S.geo = geo; S.ctx = ctx;
+  S.siteEN = site; S.site = site; S.news = news.items || []; S.geo = geo; S.ctx = ctx;
   setUpdated();
   document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => go(S.iso, b.dataset.tab));
   $("#home").onclick = e => { e.preventDefault(); if (S.mode !== "impacts") setMode("impacts"); go(null, "map"); };
   $("#lang-en").onclick = () => setLang("en"); $("#lang-es").onclick = () => setLang("es");
   buildScope(); buildMap();
-  const urlLang = new URLSearchParams(location.search).get("lang"); let saved = null; try { saved = localStorage.getItem("lang"); } catch (e) { }
-  const startLang = urlLang || saved || ((navigator.language || "").toLowerCase().startsWith("es") ? "es" : "en");
+  /* language: an explicit ?lang (e.g. from the report's back link) wins once and is saved; afterwards the saved choice rules, so a refresh never flips it */
+  const qs = new URLSearchParams(location.search), urlLang = ["en", "es"].includes(qs.get("lang")) ? qs.get("lang") : null; let saved = null; try { saved = localStorage.getItem("lang"); } catch (e) { }
+  const startLang = urlLang || (["en", "es"].includes(saved) ? saved : null) || ((navigator.language || "").toLowerCase().startsWith("es") ? "es" : "en");
+  try { localStorage.setItem("lang", startLang); } catch (e) { }
+  if (qs.has("lang")) { qs.delete("lang"); history.replaceState(null, "", location.pathname + (qs.toString() ? "?" + qs : "") + location.hash); }
+  S.lang = startLang; if (startLang === "es") S.site = S.siteES = localize(S.siteEN, S.siteEN.i18n_es || {});
   const [a, b] = location.hash.slice(1).split("/");
   const iso = a && C(a.toUpperCase()) ? a.toUpperCase() : null, tab = ["losses", "finance", "news", "about", "explain"].includes(iso ? b : a) ? (iso ? b : a) : "map";
   go(iso, tab, true);
-  if (startLang === "es") setLang("es");
+  setLang(startLang, true);
   const fromHash = () => { const [x, y] = location.hash.slice(1).split("/"); const i = x && C(x.toUpperCase()) ? x.toUpperCase() : null; const tb = ["losses", "finance", "news", "about", "explain"].includes(i ? y : x) ? (i ? y : x) : "map"; if (i !== S.iso || tb !== S.tab) go(i, tb, false, true); };
   window.addEventListener("popstate", fromHash); window.addEventListener("hashchange", fromHash);
 })().catch(e => { document.body.insertAdjacentHTML("beforeend", `<div class="note" style="position:fixed;top:70px;left:20px;z-index:9999">Data failed to load: ${esc(e.message)}</div>`); console.error(e); });
@@ -91,8 +123,10 @@ function buildScope() {
   $("#scope").onchange = e => go(e.target.value || null, S.tab);
 }
 
-function setLang(l) {
+function setLang(l, boot) {
   S.lang = l; try { localStorage.setItem("lang", l); } catch (e) { }
+  S.site = l === "es" ? (S.siteES ||= localize(S.siteEN, S.siteEN.i18n_es || {})) : S.siteEN;
+  if (S.map && S.L.labels) { const on = S.map.hasLayer(S.L.labels); S.map.removeLayer(S.L.labels); buildLabels(); if (on) S.L.labels.addTo(S.map); }
   $("#lang-en").classList.toggle("on", l === "en"); $("#lang-es").classList.toggle("on", l === "es");
   document.documentElement.lang = l;
   document.querySelectorAll("[data-i18n]").forEach(el => { el.dataset.en ??= el.textContent; el.textContent = t(el.dataset.en); });
@@ -264,7 +298,7 @@ function buildPoints() {
   (site.events || []).filter(e => e.ongoing || (e.alert !== "Green" && e.to >= cut)).forEach(e => {
     const col = e.alert === "Red" ? "#c0222f" : e.alert === "Orange" ? "#e8892c" : "#3f9c5a", z = e.alert === "Green" ? 9 : 14;
     L.marker([e.lat, e.lon], { icon: L.divIcon({ className: "", html: `<div style="width:${z}px;height:${z}px;transform:rotate(45deg);background:${col};border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.3)"></div>`, iconSize: [z, z], iconAnchor: [z / 2, z / 2] }) })
-      .bindPopup(`<div class="pk">GDACS</div><b>${esc(e.name || e.type)}</b><br>${hzTag(e.type)} ${esc(e.alert)} alert · ${date(e.from)} – ${date(e.to)}${e.ongoing ? " (ongoing)" : ""}<br>${esc(e.severity || "")}<br><a href="${esc(e.url)}" target="_blank" rel="noopener">GDACS report</a>`).addTo(S.L.gdacs);
+      .bindPopup(`<div class="pk">GDACS</div><b>${esc(gdName(e.name || e.type))}</b><br>${hzTag(e.type)} ${S.lang === "es" ? "Alerta " + esc(ALERT_ES[e.alert] || e.alert) : esc(e.alert) + " alert"} · ${date(e.from)} – ${date(e.to)}${e.ongoing ? (S.lang === "es" ? " (en curso)" : " (ongoing)") : ""}<br>${esc(e.severity || "")}<br><a href="${esc(e.url)}" target="_blank" rel="noopener">GDACS report</a>`).addTo(S.L.gdacs);
   });
   buildLabels();
   buildNewsLayer();
@@ -300,7 +334,7 @@ function buildLabels() {
       L.circleMarker(at, { radius: 3, color: "#fff", weight: 1, fillColor: ST[c.status], fillOpacity: 1, interactive: false }).addTo(S.L.labels);
     }
     const hz = [...new Set((c.impacts || []).map(i => i.hazard))].slice(0, 4), fig = countryFigure(c);
-    const html = `<div class="clab ${c.status}"><span class="l1"><b>${esc(cname(c.iso3))}</b><span class="hzd">${hz.map(h => `<i style="background:${HZ[h] || "#777"}" title="${esc(h)}"></i>`).join("")}</span></span>${fig ? `<span class="fig">${fig}</span>` : ""}</div>`;
+    const html = `<div class="clab ${c.status}"><span class="l1"><b>${esc(cname(c.iso3))}</b><span class="hzd">${hz.map(h => `<i style="background:${HZ[h] || "#777"}" title="${esc(S.lang === "es" ? (HZ_ES[h] || h) : h)}"></i>`).join("")}</span></span>${fig ? `<span class="fig">${fig}</span>` : ""}</div>`;
     L.marker(p, { icon: L.divIcon({ className: "clab-wrap", html, iconSize: null, iconAnchor: [0, 0] }), zIndexOffset: c.status === "emergency" ? 900 : 700, riseOnHover: true })
       .bindTooltip(() => tipCountry(c.iso3), { direction: "top", className: "ctip", offset: [40, -4] })
       .on("click", () => go(c.iso3, "map")).addTo(S.L.labels);
@@ -379,14 +413,14 @@ function ensoCard(compactView) {
   const line = k => pts.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p[k]).toFixed(1)}`).join("");
   const ticks = [0, 2, 4, 6].map(v => `<line x1="22" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#2d4a66" stroke-width="1"/><text x="2" y="${y(v) + 3}">${v > 0 ? "+" : ""}${v}</text>`).join("");
   const mlab = pts.map((p, i) => p.week.slice(8, 10) <= "07" ? `<text x="${x(i) - 4}" y="${H + 4}">${"JFMAMJJASOND"[+p.week.slice(5, 7) - 1]}</text>` : "").join("");
-  return `<div class="enso"><div class="st">${esc(e.cpc?.status || "")} · NOAA CPC ${esc(e.cpc?.issued || "")}</div>
+  return `<div class="enso"><div class="st">${esc(S.lang === "es" ? cpcStatusEs(e.cpc?.status) : e.cpc?.status || "")} · NOAA CPC ${esc(e.cpc?.issued || "")}</div>
     <div class="big"><div><b>+${rl.anom ?? "–"}°C</b><span>RONI ${esc(rl.season || "")} ${rl.year || ""}: ${t("official strength")}</span></div>
       <div><b>${last.nino34 > 0 ? "+" : ""}${last.nino34 ?? "–"}°C</b><span>Niño-3.4, ${date(last.week)}</span></div>
       <div><b>${last.nino12 > 0 ? "+" : ""}${last.nino12 ?? "–"}°C</b><span>Niño-1+2, ${t("off Peru/Ecuador")}</span></div></div>
     ${compactView ? "" : `<svg viewBox="0 0 ${W} ${H + 8}" width="100%">${ticks}<path d="${line("nino12")}" fill="none" stroke="#ff9f6b" stroke-width="2"/><path d="${line("nino34")}" fill="none" stroke="#fff" stroke-width="2"/>${mlab}</svg>
-    <div class="small" style="color:#b9c7d4"><span style="color:#fff">━</span> Niño-3.4 &nbsp; <span style="color:#ff9f6b">━</span> Niño-1+2 · weekly, °C vs 1991–2020</div>`}
-    <p>${t("Strongest RONI peaks since 1950")}: ${top.map(([yy, v]) => yy === "2026" ? `<b style="color:#ffd1a8">2026 (so far) +${v}</b>` : `${yy} <b>+${v}</b>`).join(" · ")}${peaks["2026"] && !top.some(([yy]) => yy === "2026") ? ` · <b>2026 so far +${peaks["2026"]}</b>` : ""}</p>
-    <p>${esc(e.cpc?.summary || "")} <a style="color:#ffd1a8" href="${esc(e.cpc?.url)}" target="_blank" rel="noopener">CPC</a>; ${t("next update")} ${esc(e.cpc?.next || "")}.</p></div>`;
+    <div class="small" style="color:#b9c7d4"><span style="color:#fff">━</span> Niño-3.4 &nbsp; <span style="color:#ff9f6b">━</span> Niño-1+2 · ${S.lang === "es" ? "semanal, °C frente a 1991–2020" : "weekly, °C vs 1991–2020"}</div>`}
+    <p>${t("Strongest RONI peaks since 1950")}: ${top.map(([yy, v]) => yy === "2026" ? `<b style="color:#ffd1a8">2026 (${S.lang === "es" ? "hasta ahora" : "so far"}) +${v}</b>` : `${yy} <b>+${v}</b>`).join(" · ")}${peaks["2026"] && !top.some(([yy]) => yy === "2026") ? ` · <b>2026 ${S.lang === "es" ? "hasta ahora" : "so far"} +${peaks["2026"]}</b>` : ""}</p>
+    <p>${esc(S.lang === "es" ? cpcSummaryEs(e.cpc?.summary) : e.cpc?.summary || "")} <a style="color:#ffd1a8" href="${esc(e.cpc?.url)}" target="_blank" rel="noopener">CPC</a>; ${t("next update")} ${esc(e.cpc?.next || "")}.</p></div>`;
 }
 
 // ------------------------------------------------------------------ panel: region
@@ -400,11 +434,11 @@ function regionTotals() {
 function situationRows(list) {
   return list.map(c => {
     const kf = c.kf || {}, r = rapidOf(c.iso3), f = c.financing || {};
-    const ppl = kf.affected ? compact(kf.affected.v) : kf.families ? compact(kf.families.v) + ` <span class="faint">fam.</span>` : kf.displaced ? compact(kf.displaced.v) + ` <span class="faint">displ.</span>` : "–";
+    const ppl = kf.affected ? compact(kf.affected.v) : kf.families ? compact(kf.families.v) + ` <span class="faint">${t("fam.")}</span>` : kf.displaced ? compact(kf.displaced.v) + ` <span class="faint">${t("displ.")}</span>` : "–";
     const pre = [has(f.wb_catddo) && "Cat DDO", has(f.idb_ccf) && "IDB", has(f.caf) && "CAF", has(f.ccrif) && "CCRIF"].filter(Boolean);
     return `<tr data-iso="${c.iso3}" data-tab="map" class="rowlink"><td><span class="dot" style="background:${ST[c.status]}"></span>${esc(cname(c.iso3))}</td>
       <td class="n">${kf.deaths ? fmtN(kf.deaths.v) : "–"}</td><td class="n">${ppl}</td><td class="n">${r.length ? rapidRange(r[0]).replace(/US\$/g, "") : "–"}</td>
-      <td class="small">${pre.length ? pre.join(", ") : '<span class="faint">none</span>'}</td></tr>`;
+      <td class="small">${pre.length ? pre.join(", ") : '<span class="faint">${t("none")}</span>'}</td></tr>`;
   }).join("");
 }
 function renderRegion() {
@@ -457,7 +491,7 @@ function renderCountry(iso) {
     <div id="p-ops"></div><div id="p-dry">${droughtBlock(c)}</div>
     ${photos.length ? `<div class="photos">${photos.map(n => `<a href="${esc(n.link)}" target="_blank" rel="noopener" title="${esc(n.title)}"><img src="${esc(n.image)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="cap">${esc(n.title.slice(0, 70))}${n.title.length > 70 ? "…" : ""}<br><i>${esc(n.source)} · ${date(n.date)}</i></span></a>`).join("")}</div>` : ""}
     ${imps.length ? `<div class="sec">${t("Verified impacts")} <span class="hint">${imps.length}</span></div>${imps.map((i, k) => `<div class="item ${k > 3 ? "more" : ""}">${hzTag(i.hazard)} <b>${esc(i.place || "")}</b> · <span class="faint">${date(i.date)}</span>${i.lat != null ? ` <a href="#" class="zoom" data-lat="${i.lat}" data-lon="${i.lon}" title="${t("show on map")}">⌖</a>` : ""}<br>${esc(i.text)}<div class="meta">${src(i.source, i.url)}</div></div>`).join("")}${imps.length > 4 ? `<a href="#" class="small showmore">${t("Show all")} ${imps.length} →</a>` : ""}` : ""}
-    ${gdacs.length ? `<div class="small" style="margin-top:6px"><b>${t("Active GDACS alerts")}:</b> ${gdacs.slice(0, 5).map(e => `${hzTag(e.type)}<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.name)}</a> (${esc(e.alert)})`).join(" · ")}</div>` : ""}
+    ${gdacs.length ? `<div class="small" style="margin-top:6px"><b>${t("Active GDACS alerts")}:</b> ${gdacs.slice(0, 5).map(e => `${hzTag(e.type)}<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(gdName(e.name))}</a> (${esc(S.lang === "es" ? ALERT_ES[e.alert] || e.alert : e.alert)})`).join(" · ")}</div>` : ""}
 
     <div class="sec" id="p-loss">${t("Losses")} <a href="#" class="hint" data-go="losses">${t("full detail")} →</a></div>
     <div class="lossgrid">
@@ -470,7 +504,7 @@ function renderCountry(iso) {
     <div class="sec" id="p-resp">${t("Response")} <a href="#" class="hint" data-go="finance">${t("full detail")} →</a></div>
     ${decl.length ? decl.slice(0, 3).map(d => `<div class="item small"><span class="badge emergency">${t("declared")}</span> <b>${date(d.date)}</b> · ${esc(d.title)} ${ext(d.url)}</div>`).join("") : `<div class="small faint">${t("No emergency declaration recorded.")}</div>`}
     <table class="t inst">${inst.map(([l, v]) => `<tr><td>${t(l)}</td><td class="${has(v) ? "" : "faint"}">${esc(v || "—")}</td></tr>`).join("")}</table>
-    ${fev.slice(0, 3).map(e => `<div class="item small"><b>${date(e.date)}</b> · <span class="faint">${esc(e.kind)}</span> · ${esc(e.text)} ${ext(e.url)}</div>`).join("")}
+    ${fev.slice(0, 3).map(e => `<div class="item small"><b>${date(e.date)}</b> · <span class="faint">${esc(t(e.kind))}</span> · ${esc(e.text)} ${ext(e.url)}</div>`).join("")}
 
     ${assessBlock(iso)}
     ${respOptions(c)}
@@ -506,7 +540,7 @@ function rapidBox(e, maxv) {
     ${e.analogue.lo ? `<div class="est"><div class="lbl">B · ${t("Peru 2017 analogue, per affected person")}: <b>${money(e.analogue.lo)} – ${money(e.analogue.hi)}</b></div>${bar(e.analogue.lo, e.analogue.hi, "#b0782b")}</div>` : ""}
     ${e.gdp_share ? `<div class="small">${t("Method A equals")} ${e.gdp_share[0]}–${e.gdp_share[1]}% ${t("of GDP")}.</div>` : ""}
     <details class="small" ${S.iso ? "open" : ""}><summary>${t("Inputs and components")}</summary><table class="t">${e.component.items.map(it => `<tr><td>${esc(it.item)}</td><td class="n">${Array.isArray(it.qty) ? fmtN(Math.round(it.qty[0])) + "–" + fmtN(Math.round(it.qty[1])) : fmtN(Math.round(it.qty))}</td><td class="n">${money(it.lo)}–${money(it.hi)}</td></tr>`).join("")}</table>
-      <div>${e.displaced_note ? "Displaced: " + esc(e.displaced_note) + ". " : ""}${(e.reported_usd || []).map(r => `Also reported: ${esc(r.item)} ${money(r.usd)}. `).join("")}</div>
+      <div>${e.displaced_note ? t("Displaced") + ": " + esc(e.displaced_note) + ". " : ""}${(e.reported_usd || []).map(r => `${t("Also reported")}: ${esc(r.item)} ${money(r.usd)}. `).join("")}</div>
       <div><b>${t("Not included")}:</b> ${esc(e.missing)}</div><div>${t("Sources")}: ${(e.sources || []).map(s => src(s.title, s.url)).join("; ")}</div></details></div>`;
 }
 const pctS = v => (S.lang === "es" ? String(v).replace(".", ",") : String(v)) + "%";
@@ -548,15 +582,15 @@ function renderLosses() {
   ${events.length ? `<p class="small muted">${t("Two independent methods.")} <b>A</b>: ${t("reported physical damage multiplied by unit costs (planning ranges, scaled by GDP per capita).")} <b>B</b>: ${t("loss per affected person in the")} ${esc(an.name)} (US$${fmtN(Math.round(an.loss_usd[0] / an.people))}–${fmtN(Math.round(an.loss_usd[1] / an.people))} ${t("per person at 2017 prices), scaled by GDP per capita. Method A captures only what has been counted; method B carries in everything a full event damaged. Read the gap as uncertainty, not error.")}</p>
     <div class="${events.length > 1 ? "grid2" : ""}">${events.map(e => rapidBox(e, maxv)).join("")}</div>
     <details class="small" style="margin-top:10px"><summary>${t("Unit-cost assumptions (US$, before scaling)")}</summary><table class="t" style="max-width:640px">
-    <tr><td>Home destroyed (replacement)</td><td class="n">${fmtN(uc.home_destroyed[0])}–${fmtN(uc.home_destroyed[1])}</td></tr><tr><td>Home damaged (repair)</td><td class="n">${fmtN(uc.home_affected_repair[0])}–${fmtN(uc.home_affected_repair[1])}</td></tr>
-    <tr><td>Bridge</td><td class="n">${fmtN(uc.bridge[0])}–${fmtN(uc.bridge[1])}</td></tr><tr><td>Road, per km</td><td class="n">${fmtN(uc.road_km[0])}–${fmtN(uc.road_km[1])}</td></tr>
-    <tr><td>Crops lost, per ha</td><td class="n">${fmtN(uc.crop_ha_lost[0])}–${fmtN(uc.crop_ha_lost[1])}</td></tr><tr><td>Emergency response, per displaced person</td><td class="n">${fmtN(uc.displaced_person_response[0])}–${fmtN(uc.displaced_person_response[1])}</td></tr></table>
-    <p>Scaling: ${esc(uc._scaling)}. Analogue: ${src(an.loss_source, an.loss_url)}; affected population ${src(an.people_source, an.people_url)}. These are planning assumptions until national unit costs or a PDNA are available.</p></details>`
+    <tr><td>${t("Home destroyed (replacement)")}</td><td class="n">${fmtN(uc.home_destroyed[0])}–${fmtN(uc.home_destroyed[1])}</td></tr><tr><td>${t("Home damaged (repair)")}</td><td class="n">${fmtN(uc.home_affected_repair[0])}–${fmtN(uc.home_affected_repair[1])}</td></tr>
+    <tr><td>${t("Bridge")}</td><td class="n">${fmtN(uc.bridge[0])}–${fmtN(uc.bridge[1])}</td></tr><tr><td>${t("Road, per km")}</td><td class="n">${fmtN(uc.road_km[0])}–${fmtN(uc.road_km[1])}</td></tr>
+    <tr><td>${t("Crops lost, per ha")}</td><td class="n">${fmtN(uc.crop_ha_lost[0])}–${fmtN(uc.crop_ha_lost[1])}</td></tr><tr><td>${t("Emergency response, per displaced person")}</td><td class="n">${fmtN(uc.displaced_person_response[0])}–${fmtN(uc.displaced_person_response[1])}</td></tr></table>
+    <p>${t("Scaling")}: ${esc(uc._scaling)}. ${t("Analogue")}: ${src(an.loss_source, an.loss_url)}; ${t("affected population")} ${src(an.people_source, an.people_url)}. ${t("These are planning assumptions until national unit costs or a PDNA are available.")}</p></details>`
     : `<p class="small muted">${t("No active-flood estimate for this country. Estimates are made where an event has official counts of affected people and damage.")}</p>`}
 
   <h3 style="margin-top:26px">2 · ${t("Money reported so far")}</h3>
   ${reported.length ? `<table class="t"><tr>${iso ? "" : `<th>${t("Country")}</th>`}<th>${t("Item")}</th><th>${t("Type")}</th><th class="n">${t("Amount")}</th><th>${t("Source")}</th></tr>
-  ${reported.map(m => `<tr>${iso ? "" : `<td>${linkIso(m.iso3)}</td>`}<td>${esc(m.item)}</td><td>${esc(m.kind)}</td><td class="n">${m.usd != null ? (m.approx ? "~" : "") + money(m.usd) : m.ars ? "ARS " + fmtN(m.ars) : "–"}</td><td>${src(m.source, m.url)}</td></tr>`).join("")}</table>
+  ${reported.map(m => `<tr>${iso ? "" : `<td>${linkIso(m.iso3)}</td>`}<td>${esc(m.item)}</td><td>${esc(t(m.kind))}</td><td class="n">${m.usd != null ? (m.approx ? "~" : "") + money(m.usd) : m.ars ? "ARS " + fmtN(m.ars) : "–"}</td><td>${src(m.source, m.url)}</td></tr>`).join("")}</table>
   <p class="small faint">${t("Types: loss = reported damage or lost output; projection = official or industry projection; response = money committed to the response; indicator = trade or output data.")}</p>` : `<p class="small muted">${t("Nothing with a figure reported yet.")}</p>`}
 
   <h3 style="margin-top:26px">3 · ${t("Expected damage and loss (pre-impact risk model)")}</h3>
@@ -567,22 +601,22 @@ function renderLosses() {
 
 // ------------------------------------------------------------------ Finance tab
 function renderFinance() {
-  const cs = S.site.countries, iso = S.iso, rc = v => `<td><span class="rd ${esc(v)}">${esc(v)}</span></td>`;
+  const cs = S.site.countries, iso = S.iso, rc = v => `<td><span class="rd ${esc(v)}">${esc(trd(v))}</span></td>`;
   if (iso) {
     const c = C(iso), f = c.financing || {}, r = c.readiness, proj = (c.wb_projects || []).slice().sort((a, b) => (b.catddo - a.catddo) || (b.drm - a.drm) || ((b.sp || 0) - (a.sp || 0)) || b.approved.localeCompare(a.approved));
     const decl = (c.declarations || []).slice().sort((a, b) => b.date.localeCompare(a.date)), fev = (c.fin_events || []).slice().sort((a, b) => b.date.localeCompare(a.date));
     const inst = [["World Bank Cat DDO (US$m)", f.wb_catddo], ["World Bank RRO", f.wb_rro], ["IDB contingent credit (US$m)", f.idb_ccf], ["CAF contingent", f.caf], ["CCRIF SP", f.ccrif], ["Other", f.other]];
     $("#finance").innerHTML = scopeHead(t("Response and financing"), esc(S.site.financing_note)) + `
     <div class="grid2" style="margin-top:12px"><div class="box"><h3>${t("Emergency declarations")}</h3>${decl.length ? decl.map(d => `<div class="item"><b>${date(d.date)}</b> · ${esc(d.title)}<div class="meta">${src(d.source, d.url)}</div></div>`).join("") : `<p class="small faint">${t("None recorded.")}</p>`}
-      <h3 style="margin-top:14px">${t("Latest moves")}</h3>${fev.length ? fev.map(e => `<div class="item"><b>${date(e.date)}</b> · <span class="faint">${esc(e.kind)}</span><br>${esc(e.text)} ${ext(e.url)}</div>`).join("") : `<p class="small faint">${t("None recorded.")}</p>`}</div>
+      <h3 style="margin-top:14px">${t("Latest moves")}</h3>${fev.length ? fev.map(e => `<div class="item"><b>${date(e.date)}</b> · <span class="faint">${esc(t(e.kind))}</span><br>${esc(e.text)} ${ext(e.url)}</div>`).join("") : `<p class="small faint">${t("None recorded.")}</p>`}</div>
     <div class="box"><h3>${t("Pre-arranged instruments")}</h3><table class="t inst">${inst.map(([l, v]) => `<tr><td>${t(l)}</td><td class="${has(v) ? "" : "faint"}">${esc(v || "—")}</td></tr>`).join("")}</table>
       <p class="small faint">${t("Committed or approved amounts, not confirmed undrawn balances.")}</p>
-      ${r ? `<h3 style="margin-top:14px">${t("Readiness of national delivery systems")}</h3><table class="t"><tr><th>${t("System")}</th><th>${t("Readiness")}</th><th>${t("MDB-financed")}</th></tr>${[["Disaster risk management", "drm"], ["Social protection", "sp"], ["Agriculture", "agri"], ["Water", "water"], ["Energy", "energy"]].map(([l, k]) => `<tr><td>${t(l)}</td>${rc(r[k])}<td>${esc(r[k + "_mdb"])}</td></tr>`).join("")}</table>${has(r.other) ? `<div class="small">${esc(r.other)}</div>` : ""}<div class="small faint">${t("Assessment, Sept 2026. Confidence")}: ${esc(r.confidence)}.</div>` : ""}</div></div>
+      ${r ? `<h3 style="margin-top:14px">${t("Readiness of national delivery systems")}</h3><table class="t"><tr><th>${t("System")}</th><th>${t("Readiness")}</th><th>${t("MDB-financed")}</th></tr>${[["Disaster risk management", "drm"], ["Social protection", "sp"], ["Agriculture", "agri"], ["Water", "water"], ["Energy", "energy"]].map(([l, k]) => `<tr><td>${t(l)}</td>${rc(r[k])}<td>${esc(trd(r[k + "_mdb"]))}</td></tr>`).join("")}</table>${has(r.other) ? `<div class="small">${esc(trd(r.other))}</div>` : ""}<div class="small faint">${t("Assessment, Sept 2026. Confidence")}: ${esc(trd(r.confidence))}.</div>` : ""}</div></div>
     ${respOptions(c, true)}${policyBlock(c.policy, true)}
     <h3 style="margin-top:22px">${t("Active World Bank projects")} (${proj.length})</h3>
     <p class="small muted">${t("From the World Bank Projects API, refreshed daily. Many investment projects carry a Contingent Emergency Response Component (CERC), which the API does not flag; check project documents.")}</p>
     ${proj.length ? `<div style="overflow:auto"><table class="t"><tr><th>${t("Project")}</th><th class="n">${t("Commitment")}</th><th>${t("Approved")}</th><th>${t("Closes")}</th></tr>
-    ${proj.map(p => `<tr><td><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a> ${projTags(p)}<div class="faint">${esc(p.id)}${p.sectors?.length ? " · " + esc(p.sectors.join(", ")) : ""}</div></td><td class="n">${money(p.usd)}</td><td>${date(p.approved)}</td><td>${date(p.closing)}</td></tr>`).join("")}</table></div>` : `<p class="small faint">${t("None found.")}</p>`}`;
+    ${proj.map(p => `<tr><td><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a> ${projTags(p)}<div class="faint">${esc(p.id)}${p.sectors?.length ? " · " + esc(p.sectors.map(x => S.lang === "es" ? SECT_ES[x] || x : x).join(", ")) : ""}</div></td><td class="n">${money(p.usd)}</td><td>${date(p.approved)}</td><td>${date(p.closing)}</td></tr>`).join("")}</table></div>` : `<p class="small faint">${t("None found.")}</p>`}`;
     return bindIsoLinks($("#finance"));
   }
   const polR = policyBlock(S.site.policy_region, true);
@@ -593,14 +627,14 @@ function renderFinance() {
   const rdRows = mainList().filter(c => c.readiness).sort((a, b) => (ST_RANK[a.status] - ST_RANK[b.status]) || cname(a.iso3).localeCompare(cname(b.iso3)));
   const cell = v => `<td class="${has(v) ? "" : "faint"}">${esc(v || "—")}</td>`;
   $("#finance").innerHTML = scopeHead(t("Response and financing"), esc(S.site.financing_note)) + `${polR}
-  <h3 style="margin-top:18px">${t("Latest moves")}</h3>${evs.map(e => `<div class="item"><b>${date(e.date)}</b> · ${linkIso(e.iso3)} · <span class="faint">${esc(e.kind)}</span><br>${esc(e.text)} ${ext(e.url)}</div>`).join("")}
+  <h3 style="margin-top:18px">${t("Latest moves")}</h3>${evs.map(e => `<div class="item"><b>${date(e.date)}</b> · ${linkIso(e.iso3)} · <span class="faint">${esc(t(e.kind))}</span><br>${esc(e.text)} ${ext(e.url)}</div>`).join("")}
   <h3 style="margin-top:22px">${t("Pre-arranged instruments by country")}</h3>
   <div style="overflow:auto"><table class="t"><tr><th>${t("Country")}</th><th>${t("World Bank Cat DDO (US$m)")}</th><th>${t("WB RRO")}</th><th>${t("IDB contingent credit (US$m)")}</th><th>${t("CAF contingent")}</th><th>CCRIF SP</th><th>${t("Other")}</th></tr>
   ${rows.map(c => { const f = c.financing; return `<tr><td><span class="dot" style="background:${ST[c.status]}"></span>${linkIso(c.iso3)}</td>${cell(f.wb_catddo)}${cell(f.wb_rro)}${cell(f.idb_ccf)}${cell(f.caf)}${cell(f.ccrif)}${cell(f.other)}</tr>`; }).join("")}</table></div>
   <p class="small faint">${t("Countries ordered by status: emergency first. CCRIF SP has no drought product (perils: tropical cyclone, excess rainfall, earthquake). Cat DDOs are capped at the lesser of 0.5% of GDP or US$1bn, and several are triggered by an emergency declaration, which in a slow-onset drought often comes late.")}</p>
   <h3 style="margin-top:22px">${t("Readiness of national delivery systems (Sept 2026)")}</h3>
   <div style="overflow:auto"><table class="t"><tr><th>${t("Country")}</th><th>${t("Disaster risk mgmt")}</th><th>${t("Social protection")}</th><th>${t("Agriculture")}</th><th>${t("Water")}</th><th>${t("Energy")}</th><th>${t("Other mechanism")}</th></tr>
-  ${rdRows.map(c => { const r = c.readiness; return `<tr><td><span class="dot" style="background:${ST[c.status]}"></span>${linkIso(c.iso3)}</td>${rc(r.drm)}${rc(r.sp)}${rc(r.agri)}${rc(r.water)}${rc(r.energy)}<td class="small">${esc(r.other)}</td></tr>`; }).join("")}</table></div>
+  ${rdRows.map(c => { const r = c.readiness; return `<tr><td><span class="dot" style="background:${ST[c.status]}"></span>${linkIso(c.iso3)}</td>${rc(r.drm)}${rc(r.sp)}${rc(r.agri)}${rc(r.water)}${rc(r.energy)}<td class="small">${esc(trd(r.other))}</td></tr>`; }).join("")}</table></div>
   <h3 style="margin-top:22px">${t("Active World Bank projects with disaster, resilience or emergency focus")} (${drm.length})</h3>
   <p class="small muted">${t("From the World Bank Projects API, refreshed daily. Many investment projects carry a Contingent Emergency Response Component (CERC), which the API does not flag; check project documents.")} ${t("All relevant active projects")}: ${fmtN(proj.length)}; ${t("pick a country to see them")}.</p>
   <div style="overflow:auto;max-height:520px"><table class="t"><tr><th>${t("Country")}</th><th>${t("Project")}</th><th class="n">${t("Commitment")}</th><th>${t("Approved")}</th><th>${t("Closes")}</th></tr>
@@ -632,25 +666,36 @@ function renderNews() {
 
 // ------------------------------------------------------------------ About tab
 function renderAbout() {
-  const g = S.site.grids.layers;
+  const g = S.site.grids.layers, es = S.lang === "es", b = (en, sp) => es ? sp : en;
+  const row = (en, sp, when, whenEs, srcHtml) => `<tr><td>${b(en, sp)}</td><td>${b(when, whenEs)}</td><td>${srcHtml}</td></tr>`;
   $("#about").innerHTML = `<h2>${t("Methods and sources")}</h2>
-  <div class="note"><b>${t("Preliminary and unofficial.")}</b> A living situational-awareness page compiled from public sources: NOAA, NASA, GDACS, the World Bank, national agencies and the media. It is not a formal damage or risk assessment and is not a product of any government, the World Bank, the IDB or any other institution. Figures change daily; always check the linked source before using a number.</div>
-  <div class="box" style="margin:14px 0"><h3>How to use this page</h3><p class="small">Start from the <b>regional overview</b>: the country situation table ranks countries by status and reported deaths. <b>Pick a country</b> on the map, in the table or in the selector at the top: the map zooms in and shows that country's verified impacts (!), news photos and loss estimates, and the side panel summarises impacts, losses, response and outlook. The country stays selected when you switch to <b>Losses</b>, <b>Response &amp; financing</b> or <b>News &amp; photos</b>; choose “Whole region” to go back. The buttons above the map switch between impacts, live flood water, sea temperature and the seasonal outlooks. Every view has its own link (for example <code>#ECU/losses</code>) that can be shared.</p></div>
-  <div class="grid2"><div class="box"><h3>What updates automatically</h3><table class="t">
-   <tr><td>Weekly Niño indices, ONI and RONI, CPC ENSO discussion</td><td>every 3 h</td><td><a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml" target="_blank">NOAA CPC</a></td></tr>
-   <tr><td>Disaster alerts (flood, drought, cyclone, wildfire)</td><td>every 3 h</td><td><a href="https://www.gdacs.org" target="_blank">GDACS</a></td></tr>
-   <tr><td>News, publisher links and lead images; geolocation with GeoNames</td><td>every 3 h</td><td>Google News RSS; <a href="https://www.geonames.org" target="_blank">GeoNames</a></td></tr>
-   <tr><td>Sea-surface temperature anomaly, 7-day mean</td><td>daily</td><td>${src(g.sst?.source, g.sst?.url)}</td></tr>
-   <tr><td>Seasonal rainfall and temperature outlooks (3 seasons)</td><td>daily (new run monthly)</td><td>${src(g.rain?.source, g.rain?.url)}</td></tr>
-   <tr><td>Active World Bank projects</td><td>daily</td><td><a href="https://search.worldbank.org/api/v3/projects" target="_blank">World Bank Projects API</a></td></tr>
-   <tr><td>Flood water (VIIRS 3-day), rain rate (IMERG), soil moisture (SMAP)</td><td>live in your browser</td><td><a href="https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api" target="_blank">NASA GIBS</a></td></tr>
-   <tr><td>Coral bleaching alert area</td><td>live in your browser</td><td><a href="https://coralreefwatch.noaa.gov" target="_blank">NOAA Coral Reef Watch</a></td></tr></table></div>
-  <div class="box"><h3>What is curated by hand</h3><p class="small">Country status, declarations, verified impacts and money reported (each with its source), regional highlights, the inputs to the rapid loss estimates, and the financing tables. Country status: <b>emergency</b> = a formal emergency or disaster declaration linked to El Niño is in force (national, or state-level in Brazil); <b>impacts</b> = impacts reported without a national declaration; <b>watch</b> = outlook only. Headline figures on country pages (deaths, people affected, displaced, homes) are the largest official figure among the verified impacts, with its source.</p>
-   <h3>Pre-impact risk model</h3><p class="small">${esc(S.site.expected._note)} Source: ${esc(S.site.expected.source)}.</p>
-   <h3>Rapid loss estimates</h3><p class="small">${esc(S.site.rapid.method._note)}</p></div></div>
-  <div class="box" style="margin-top:16px"><h3>Boundaries</h3><p class="small">World Bank Official Boundaries (admin 0, 10 m). The boundaries, colours, denominations and any other information shown on these maps do not imply any judgement on the legal status of any territory, or any endorsement or acceptance of such boundaries. Falkland Islands (UK)/Islas Malvinas shown in grey.</p>
-   <h3>Images</h3><p class="small">Photos are the lead images of news articles, shown with a link to the publisher; rights remain with the publishers. Generic or mismatched images are removed when reviewed.</p>
-   <h3>Data files</h3><p class="small">Everything on this page is in the public repository as JSON: <code>data/site.json</code>, <code>data/news.json</code>, <code>data/events.json</code>, <code>data/enso.json</code>, <code>data/grids/</code>.</p></div>`;
+  <div class="note"><b>${t("Preliminary and unofficial.")}</b> ${b("A living situational-awareness page compiled from public sources: NOAA, NASA, GDACS, the World Bank, national agencies and the media. It is not a formal damage or risk assessment and is not a product of any government, the World Bank, the IDB or any other institution. Figures change daily; always check the linked source before using a number.",
+    "Una página viva de conciencia situacional compilada a partir de fuentes públicas: NOAA, NASA, GDACS, el Banco Mundial, agencias nacionales y medios de comunicación. No es una evaluación formal de daños ni de riesgo y no es un producto de ningún gobierno, del Banco Mundial, del BID ni de ninguna otra institución. Las cifras cambian a diario; verifique siempre la fuente enlazada antes de usar un número.")}</div>
+  <div class="box" style="margin:14px 0"><h3>${b("How to use this page", "Cómo usar esta página")}</h3><p class="small">${b(
+    "Start from the <b>regional overview</b>: the country situation table ranks countries by status and reported deaths. <b>Pick a country</b> on the map, in the table or in the selector at the top: the map zooms in and shows that country's verified impacts (!), news photos and loss estimates, and the side panel summarises impacts, losses, response and outlook. The country stays selected when you switch to <b>Losses</b>, <b>Response &amp; financing</b> or <b>News &amp; photos</b>; choose “Whole region” to go back. The buttons above the map switch between impacts, live flood water, sea temperature and the seasonal outlooks. Every view has its own link (for example <code>#ECU/losses</code>) that can be shared.",
+    "Empiece por la <b>vista regional</b>: la tabla de situación ordena los países por estado y muertes reportadas. <b>Elija un país</b> en el mapa, en la tabla o en el selector de arriba: el mapa se acerca y muestra los impactos verificados de ese país (!), fotos de noticias y estimaciones de pérdidas, y el panel lateral resume impactos, pérdidas, respuesta y perspectiva. El país sigue seleccionado al pasar a <b>Pérdidas</b>, <b>Respuesta y financiamiento</b> o <b>Noticias y fotos</b>; elija “Toda la región” para volver. Los botones sobre el mapa alternan entre impactos, agua de inundación en vivo, temperatura del mar y las perspectivas estacionales. Cada vista tiene su propio enlace (por ejemplo <code>#ECU/losses</code>) que se puede compartir.")}</p></div>
+  <div class="grid2"><div class="box"><h3>${b("What updates automatically", "Qué se actualiza automáticamente")}</h3><table class="t">
+   ${row("Weekly Niño indices, ONI and RONI, CPC ENSO discussion", "Índices Niño semanales, ONI y RONI, discusión ENSO del CPC", "every 3 h", "cada 3 h", `<a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml" target="_blank">NOAA CPC</a>`)}
+   ${row("Disaster alerts (flood, drought, cyclone, wildfire)", "Alertas de desastre (inundación, sequía, ciclón, incendio)", "every 3 h", "cada 3 h", `<a href="https://www.gdacs.org" target="_blank">GDACS</a>`)}
+   ${row("News, publisher links and lead images; geolocation with GeoNames", "Noticias, enlaces a los medios e imágenes principales; geolocalización con GeoNames", "every 3 h", "cada 3 h", `Google News RSS; <a href="https://www.geonames.org" target="_blank">GeoNames</a>`)}
+   ${row("Sea-surface temperature anomaly, 7-day mean", "Anomalía de la temperatura superficial del mar, media de 7 días", "daily", "diario", src(g.sst?.source, g.sst?.url))}
+   ${row("Seasonal rainfall and temperature outlooks (3 seasons)", "Perspectivas estacionales de lluvia y temperatura (3 trimestres)", "daily (new run monthly)", "diario (nueva corrida mensual)", src(g.rain?.source, g.rain?.url))}
+   ${row("Rainfall over the last 30 and 90 days, % of the 1991–2020 normal", "Lluvia de los últimos 30 y 90 días, % de la normal 1991–2020", "daily", "diario", `<a href="https://psl.noaa.gov/data/gridded/data.cpc.globalprecip.html" target="_blank">NOAA CPC Unified</a>`)}
+   ${row("Observed flood extent (country flood maps)", "Extensión observada de la inundación (mapas de inundación por país)", "daily", "diario", `<a href="https://global-flood.emergency.copernicus.eu" target="_blank">Copernicus GloFAS / GFM</a>`)}
+   ${row("Active World Bank projects", "Proyectos activos del Banco Mundial", "daily", "diario", `<a href="https://search.worldbank.org/api/v3/projects" target="_blank">World Bank Projects API</a>`)}
+   ${row("Flood water (VIIRS 3-day), rain rate (IMERG), soil moisture (SMAP)", "Agua de inundación (VIIRS 3 días), intensidad de lluvia (IMERG), humedad del suelo (SMAP)", "live in your browser", "en vivo en su navegador", `<a href="https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api" target="_blank">NASA GIBS</a>`)}
+   ${row("Coral bleaching alert area", "Área de alerta de blanqueamiento de corales", "live in your browser", "en vivo en su navegador", `<a href="https://coralreefwatch.noaa.gov" target="_blank">NOAA Coral Reef Watch</a>`)}</table></div>
+  <div class="box"><h3>${b("What is curated by hand", "Qué se cura manualmente")}</h3><p class="small">${b(
+    "Country status, declarations, verified impacts and money reported (each with its source), regional highlights, the inputs to the rapid loss estimates, and the financing tables. Country status: <b>emergency</b> = a formal emergency or disaster declaration linked to El Niño is in force (national, or state-level in Brazil); <b>impacts</b> = impacts reported without a national declaration; <b>watch</b> = outlook only. Headline figures on country pages (deaths, people affected, displaced, homes) are the largest official figure among the verified impacts, with its source.",
+    "El estado de cada país, las declaratorias, los impactos verificados y los montos reportados (cada uno con su fuente), los puntos destacados regionales, los insumos de las estimaciones rápidas de pérdidas y las tablas de financiamiento. Estado del país: <b>emergencia</b> = rige una declaratoria formal de emergencia o desastre vinculada a El Niño (nacional, o estatal en Brasil); <b>impactos</b> = impactos reportados sin declaratoria nacional; <b>vigilancia</b> = solo perspectiva. Las cifras principales de las páginas de país (muertes, personas afectadas, desplazados, viviendas) son la mayor cifra oficial entre los impactos verificados, con su fuente.")}</p>
+   <p class="small">${b("Text is written in English and translated into Spanish for this page; news headlines and the titles of cited documents stay in their original language.", "Los textos se redactan en inglés y se traducen al español para esta página; los titulares de noticias y los títulos de los documentos citados se mantienen en su idioma original.")}</p>
+   <h3>${t("Pre-impact risk model")}</h3><p class="small">${esc(S.site.expected._note)} ${t("Source")}: ${esc(S.site.expected.source)}.</p>
+   <h3>${t("Rapid loss estimates")}</h3><p class="small">${esc(S.site.rapid.method._note)}</p></div></div>
+  <div class="box" style="margin-top:16px"><h3>${b("Boundaries", "Límites")}</h3><p class="small">${b(
+    "World Bank Official Boundaries (admin 0, 10 m). The boundaries, colours, denominations and any other information shown on these maps do not imply any judgement on the legal status of any territory, or any endorsement or acceptance of such boundaries. Falkland Islands (UK)/Islas Malvinas shown in grey.",
+    "Límites oficiales del Banco Mundial (nivel 0, 10 m). Los límites, colores, denominaciones y cualquier otra información que se muestran en estos mapas no implican juicio alguno sobre la situación jurídica de ningún territorio, ni el respaldo o la aceptación de dichos límites. Islas Malvinas/Falkland Islands (RU) en gris.")}</p>
+   <h3>${b("Images", "Imágenes")}</h3><p class="small">${b("Photos are the lead images of news articles, shown with a link to the publisher; rights remain with the publishers. Generic or mismatched images are removed when reviewed.", "Las fotos son las imágenes principales de artículos de prensa y se muestran con un enlace al medio; los derechos son de los medios. Las imágenes genéricas o que no corresponden se retiran al revisarlas.")}</p>
+   <h3>${b("Data files", "Archivos de datos")}</h3><p class="small">${b("Everything on this page is in the public repository as JSON:", "Todo lo que aparece en esta página está en el repositorio público en formato JSON:")} <code>data/site.json</code>, <code>data/news.json</code>, <code>data/events.json</code>, <code>data/enso.json</code>, <code>data/grids/</code>.</p></div>`;
 }
 
 // ------------------------------------------------------------------ country hazard focus: flood situation map + operational panel

@@ -137,7 +137,15 @@ GTM_PENDING = _re.compile(r"pending Congress", _re.I)
 PURL = "https://projects.worldbank.org/en/projects-operations/project-detail/"
 
 
+ES_MAP = load(R("i18n_es.json")) if os.path.exists(R("i18n_es.json")) else {}
+
+
+def _es(v):
+    return ES_MAP.get(str(v).strip(), str(v)) if v else v
+
+
 def auto_options(iso3, c, fin_i, ready, projects, focus):
+    """Response options from the financing table and the project list, in English (title/text) and Spanish (title_es/text_es)."""
     out = []
     f = fin_i or {}
     declared = bool(c.get("declarations"))
@@ -146,25 +154,40 @@ def auto_options(iso3, c, fin_i, ready, projects, focus):
     cat_np = _re.sub(r"\(.*?\)", "", cat)
     pend = bool(_re.search(r"pending|preparation", cat_np, _re.I)) or (cat.strip().lower().startswith("in preparation"))
     if GTM_PENDING.search(cat): pend = True
+    url = PURL + catp["id"] if catp else None
+    def add(kind, t, t_es, x, x_es, u=None):
+        out.append({"kind": kind, "title": t, "text": x, "title_es": t_es, "text_es": x_es, "url": u})
     if _num(cat) and not pend and _re.search(r"\bdisbursed\b|\bdrawn\b", cat, _re.I):
-        out.append({"kind": "contingent", "title": "Cat DDO already drawn", "text": f"{cat}. The contingent line is used; further World Bank support would come from restructuring or emergency components (CERC) of existing projects, or a new operation.", "url": PURL + catp["id"] if catp else None})
+        add("contingent", "Cat DDO already drawn", "Cat DDO ya desembolsado",
+            f"{cat}. The contingent line is used; further World Bank support would come from restructuring or emergency components (CERC) of existing projects, or a new operation.",
+            f"{_es(cat)}. La línea contingente ya se usó; más apoyo del Banco Mundial tendría que venir de reestructurar proyectos existentes o activar sus componentes de emergencia (CERC), o de una nueva operación.", url)
     elif _num(cat) and not pend:
-        out.append({"kind": "contingent", "title": f"Cat DDO available: US${_num(cat).group(1)}m",
-                    "text": f"{cat}. " + ("An emergency declaration is in place, which is the usual drawdown trigger: the priority is confirming the request and the eligible expenditure." if declared else "No national emergency declaration is recorded yet; a declaration (or the agreed trigger) is needed before drawdown.") + " Confirm the undrawn balance with the country team.",
-                    "url": PURL + catp["id"] if catp else None})
+        n = _num(cat).group(1)
+        add("contingent", f"Cat DDO available: US${n}m", f"Cat DDO disponible: US${n} millones",
+            f"{cat}. " + ("An emergency declaration is in place, which is the usual drawdown trigger: the priority is confirming the request and the eligible expenditure." if declared else "No national emergency declaration is recorded yet; a declaration (or the agreed trigger) is needed before drawdown.") + " Confirm the undrawn balance with the country team.",
+            f"{_es(cat)}. " + ("Hay una declaratoria de emergencia vigente, que es el detonante habitual del desembolso: la prioridad es confirmar la solicitud y el gasto elegible." if declared else "Aún no consta una declaratoria de emergencia nacional; se necesita una declaratoria (o el detonante acordado) antes del desembolso.") + " Confirmar el saldo no desembolsado con el equipo de país.", url)
     elif pend:
-        out.append({"kind": "contingent", "title": "Cat DDO not yet available", "text": f"{cat}. Until it is effective there is no World Bank contingent money to draw; accelerating approval or effectiveness is the main lever.", "url": PURL + catp["id"] if catp else None})
+        add("contingent", "Cat DDO not yet available", "Cat DDO aún no disponible",
+            f"{cat}. Until it is effective there is no World Bank contingent money to draw; accelerating approval or effectiveness is the main lever.",
+            f"{_es(cat)}. Hasta que entre en vigor no hay dinero contingente del Banco Mundial para desembolsar; acelerar la aprobación o la entrada en vigor es la principal palanca.", url)
     if _re.match(r"\s*yes", rro, _re.I):
-        out.append({"kind": "contingent", "title": "Rapid Response Option signed", "text": f"RRO: {rro}. It lets the government redirect undisbursed balances of the existing portfolio to the emergency quickly." + ("" if "not yet effective" not in rro else " It still needs to become effective.")})
+        ne = "not yet effective" in rro
+        add("contingent", "Rapid Response Option signed", "Opción de Respuesta Rápida firmada",
+            f"RRO: {rro}. It lets the government redirect undisbursed balances of the existing portfolio to the emergency quickly." + (" It still needs to become effective." if ne else ""),
+            f"RRO: {_es(rro)}. Permite al gobierno redirigir rápidamente a la emergencia los saldos no desembolsados de la cartera existente." + (" Aún tiene que entrar en vigor." if ne else ""))
     if not out:
-        other = [x for x in [_has(f.get("idb_ccf")) and "IDB " + f["idb_ccf"], _has(f.get("caf")) and not str(f["caf"]).startswith("Member") and "CAF " + f["caf"], _has(f.get("ccrif")) and "CCRIF " + f["ccrif"]] if x]
-        out.append({"kind": "contingent", "title": "No World Bank contingent financing in place",
-                    "text": "There is no Cat DDO or signed Rapid Response Option." + (" Pre-arranged lines with other partners: " + "; ".join(other) + "." if other else " No other pre-arranged line was identified.")})
+        other = [x for x in [_has(f.get("idb_ccf")) and ("IDB ", "BID ", f["idb_ccf"]), _has(f.get("caf")) and not str(f["caf"]).startswith("Member") and ("CAF ", "CAF ", f["caf"]), _has(f.get("ccrif")) and ("CCRIF ", "CCRIF ", f["ccrif"])] if x]
+        add("contingent", "No World Bank contingent financing in place", "Sin financiamiento contingente del Banco Mundial",
+            "There is no Cat DDO or signed Rapid Response Option." + (" Pre-arranged lines with other partners: " + "; ".join(a + v for a, _, v in other) + "." if other else " No other pre-arranged line was identified."),
+            "No hay Cat DDO ni Opción de Respuesta Rápida firmada." + (" Líneas preacordadas con otros socios: " + "; ".join(b + _es(v) for _, b, v in other) + "." if other else " No se identificó otra línea preacordada."))
     ipf = [p for p in projects if not p.get("catddo") and not _re.search(r"development policy|DPL|DPF|DPC|DDO|budget support", p["name"], _re.I)]
     if ipf:
         cand = sorted(ipf, key=lambda p: (not p.get("drm"), -(p.get("usd") or 0)))[:3]
-        out.append({"kind": "cerc", "title": "Check investment projects for emergency components (CERC)",
-                    "text": f"{len(ipf)} active investment projects. Those with a Contingent Emergency Response Component can be activated after a declaration" + (" (one is in place)" if declared else "") + ". Candidates to check first: " + "; ".join(f"{p['name']} ({p['id']}, US${round((p.get('usd') or 0)/1e6)}m)" for p in cand) + ". The projects database does not flag CERCs; check the project documents."})
+        lst = "; ".join(f"{p['name']} ({p['id']}, US${round((p.get('usd') or 0)/1e6)}m)" for p in cand)
+        lst_es = "; ".join(f"{p['name']} ({p['id']}, US${round((p.get('usd') or 0)/1e6)} millones)" for p in cand)
+        add("cerc", "Check investment projects for emergency components (CERC)", "Revisar los componentes de emergencia (CERC) de los proyectos de inversión",
+            f"{len(ipf)} active investment projects. Those with a Contingent Emergency Response Component can be activated after a declaration" + (" (one is in place)" if declared else "") + ". Candidates to check first: " + lst + ". The projects database does not flag CERCs; check the project documents.",
+            f"{len(ipf)} proyecto{'s' if len(ipf) != 1 else ''} de inversión activo{'s' if len(ipf) != 1 else ''}. Los que tienen un Componente Contingente de Respuesta a Emergencias pueden activarse tras una declaratoria" + (" (hay una vigente)" if declared else "") + ". Candidatos a revisar primero: " + lst_es + ". La base de proyectos no marca los CERC; revisar los documentos de los proyectos.")
     sp = (ready or {}).get("sp")
     spp = [p for p in projects if p.get("sp")]
     if sp:
@@ -172,14 +195,21 @@ def auto_options(iso3, c, fin_i, ready, projects, focus):
                "Adequate": "Social protection is rated adequate: top-ups for registered households in affected areas are feasible; newly affected households may need temporary enrolment.",
                "Weak": "Social protection is rated weak: cash support will be slow; consider partners' channels (WFP, NGOs) and readiness investment.",
                "Absent": "No usable social protection delivery system was identified."}.get(sp, f"Social protection readiness: {sp}.")
+        txt_es = {"Strong": "Los sistemas de protección social se califican como fuertes: los complementos preacordados a través de las transferencias existentes pueden llegar a los hogares afectados en semanas.",
+                  "Adequate": "La protección social se califica como adecuada: los complementos para hogares registrados en las zonas afectadas son factibles; los hogares recién afectados pueden necesitar inscripción temporal.",
+                  "Weak": "La protección social se califica como débil: el apoyo en efectivo será lento; considerar los canales de socios (PMA, ONG) e invertir en preparación.",
+                  "Absent": "No se identificó un sistema de entrega de protección social utilizable."}.get(sp, "Preparación de la protección social: " + {"Unknown": "desconocida"}.get(sp, sp) + ".")
         if spp:
-            txt += " Projects with social protection: " + "; ".join(f"{p['name']} ({p['id']})" for p in spp[:3]) + "."
-        out.append({"kind": "sp", "title": "Reach households through social protection", "text": txt, "url": PURL + spp[0]["id"] if spp else None})
+            pl = "; ".join(f"{p['name']} ({p['id']})" for p in spp[:3])
+            txt += " Projects with social protection: " + pl + "."
+            txt_es += " Proyectos con protección social: " + pl + "."
+        add("sp", "Reach households through social protection", "Llegar a los hogares a través de la protección social", txt, txt_es, PURL + spp[0]["id"] if spp else None)
     if "drought" in focus or "food" in focus:
         ag = [p for p in projects if not p.get("catddo") and not _re.search(r"development policy|DPL|DPF|DPC", p["name"], _re.I) and any(s in (p.get("sectors") or []) for s in ("Agriculture, Fishing and Forestry", "Agriculture", "Water"))]
         if ag:
-            out.append({"kind": "project", "title": "Agriculture and water projects that could support a drought response",
-                        "text": "; ".join(f"{p['name']} ({p['id']}, US${round((p.get('usd') or 0)/1e6)}m)" for p in ag[:4]) + ". Options include restructuring towards seeds and inputs before planting, water trucking or emergency water supply.", "url": PURL + ag[0]["id"]})
+            add("project", "Agriculture and water projects that could support a drought response", "Proyectos de agricultura y agua que podrían apoyar la respuesta a la sequía",
+                "; ".join(f"{p['name']} ({p['id']}, US${round((p.get('usd') or 0)/1e6)}m)" for p in ag[:4]) + ". Options include restructuring towards seeds and inputs before planting, water trucking or emergency water supply.",
+                "; ".join(f"{p['name']} ({p['id']}, US${round((p.get('usd') or 0)/1e6)} millones)" for p in ag[:4]) + ". Las opciones incluyen reestructurar hacia semillas e insumos antes de la siembra, distribución de agua en camiones o abastecimiento de agua de emergencia.", PURL + ag[0]["id"])
     return out
 
 
@@ -232,6 +262,7 @@ site = {
     "assessments": load(R("assessments.json")).get("items", []) if os.path.exists(R("assessments.json")) else [],
     "assess_candidates": [i for i in (load(D("assessment_candidates.json")) or {}).get("items", []) if i.get("status") != "hide"][:20] if os.path.exists(D("assessment_candidates.json")) else [],
     "policy_region": policy.get("_region"),
+    "i18n_es": ES_MAP,
     "counts": {"news": len(out_news), "news_geo": sum(1 for i in out_news if "lat" in i), "events_active": sum(1 for e in events if e.get("ongoing")),
                "emergency": sorted(k for k, v in countries.items() if v.get("status") == "emergency")},
 }
