@@ -50,8 +50,9 @@ def inv_y(y):
 
 def cached(url, name, max_age_days=30):
     p = os.path.join(CACHE, name)
-    if not os.path.exists(p) or time.time() - os.path.getmtime(p) > max_age_days * 86400:
-        open(p, "wb").write(get(url, timeout=180))
+    if not os.path.exists(p) or os.path.getsize(p) == 0 or time.time() - os.path.getmtime(p) > max_age_days * 86400:
+        data = get(url, timeout=180)
+        open(p, "wb").write(data)
     return p
 
 
@@ -163,6 +164,29 @@ def localities(iso2, age, meta, radius_px=4):
         if win.any():
             out.append({"name": f[1], "admin1": adm.get(f"{iso2}.{f[10]}", ""), "lat": round(lat, 4), "lon": round(lon, 4),
                         "pop": int(f[14] or 0), "fcode": f[7], "days_ago": int(win[win > 0].min()) - 1})
+    out.sort(key=lambda o: (-o["pop"], o["name"]))
+    return out
+
+
+def localities_ne(iso3, age, meta, radius_px=4):
+    """Fallback when GeoNames is unreachable: Natural Earth populated places (towns and cities only)."""
+    p = cached("https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places_simple.geojson", "ne_places.geojson", 365)
+    H, W = age.shape
+    out = []
+    for ft in json.load(open(p, encoding="utf-8"))["features"]:
+        q = ft["properties"]
+        if q.get("adm0_a3") != iso3:
+            continue
+        lat, lon = float(q["latitude"]), float(q["longitude"])
+        x, y = merc(lon, lat)
+        c, r = int((x - meta["x0"]) / RES), int((meta["y1"] - y) / RES)
+        rr = radius_px * 2
+        if not (rr <= r < H - rr and rr <= c < W - rr):
+            continue
+        win = age[r - rr:r + rr + 1, c - rr:c + rr + 1]
+        if win.any():
+            out.append({"name": q["name"], "admin1": q.get("adm1name") or "", "lat": round(lat, 4), "lon": round(lon, 4),
+                        "pop": int(q.get("pop_max") or 0), "fcode": "PPL", "days_ago": int(win[win > 0].min()) - 1})
     out.sort(key=lambda o: (-o["pop"], o["name"]))
     return out
 
@@ -283,8 +307,13 @@ def main():
                                    "url": "https://global-flood.emergency.copernicus.eu/"}
                 ex, _, _ = exposure(iso3, age, meta)
                 out["exposure"] = {**ex, "source": "WorldPop 2020, 1 km, UN-adjusted", "url": "https://hub.worldpop.org/"}
-                locs = localities(f["iso2"], age, meta)
-                out["localities"] = {"n": len(locs), "items": locs[:300], "source": "GeoNames populated places", "radius_m": int(4 * RES)}
+                try:
+                    locs = localities(f["iso2"], age, meta)
+                    out["localities"] = {"n": len(locs), "items": locs[:300], "source": "GeoNames populated places", "radius_m": int(4 * RES)}
+                except Exception as e:
+                    print("  GeoNames failed, using Natural Earth towns:", e)
+                    locs = localities_ne(iso3, age, meta)
+                    out["localities"] = {"n": len(locs), "items": locs[:300], "source": "Natural Earth populated places (towns and cities only)", "radius_m": int(8 * RES)}
                 print(f"  area {area:.0f} km2; people {ex['lo']:,}-{ex['hi']:,}; localities {len(locs)}")
             except Exception as e:
                 print("  GFM product failed:", e)

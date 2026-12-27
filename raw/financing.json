@@ -120,13 +120,13 @@
    "idb_ccf": "TBC",
    "caf": "—",
    "ccrif": "Yes (XSR)",
-   "other": "No"
+   "other": "World Bank announced US$80m contingent financing (Nov 2026; needs Board approval)"
   },
   "SLV": {
-   "wb_catddo": "100 (tranche within 350 DPF)",
+   "wb_catddo": "100 (Cat DDO tranche of the US$350m 2025 DPF): US$99.5m disbursed in October 2026 after the El Niño emergency declaration",
    "wb_rro": "Yes",
-   "idb_ccf": "TBC",
-   "caf": "—",
+   "idb_ccf": "393 (contingent loan for disasters and health emergencies, incl. El Niño 2026–27; approved by the IDB Board in December 2026, ratified by the Assembly on 8 Dec)",
+   "caf": "Up to 75 contingent (El Niño; approved by the Assembly on 23 Dec, pending final ratification)",
    "ccrif": "No",
    "other": "No"
   },
@@ -494,6 +494,69 @@
    "kind": "response",
    "text": "CAF announces a US$185m package for Ecuador to address El Niño damage.",
    "url": "https://www.infobae.com/america/america-latina/2026/12/27/el-caf-anuncio-un-desembolso-de-usd-185-millones-para-contrarrestar-los-danos-provocados-por-el-nino-en-ecuador/"
+  },
+  {
+   "date": "2026-10-08",
+   "iso3": "SLV",
+   "kind": "response",
+   "text": "World Bank: after the El Niño emergency declaration, the IBRD disbursed US$99.5m from El Salvador's US$100m Cat DDO. The government said it would use the funds for, among others, Hospital Rosales and other public entities.",
+   "url": "https://www.laprensagrafica.com/elsalvador/gobierno-usara-prestamo-para-emergencias-en-funcionamiento-de-hospital-rosales-doctorsv-chivo-pets-binaes-y-otras-entidades-20261028-0058.html"
+  },
+  {
+   "date": "2026-12-04",
+   "iso3": "SLV",
+   "kind": "response",
+   "text": "IDB approved a US$393m contingent loan so El Salvador can respond quickly to disasters or health emergencies, including the impact of El Niño 2026–27, and reach affected households. The Legislative Assembly ratified it on 8 Dec.",
+   "url": "https://www.developmentaid.org/news-stream/post/215811/idb-approves-393-million-loan-to-boost-el-salvadors-disaster-readiness"
+  },
+  {
+   "date": "2026-12-23",
+   "iso3": "SLV",
+   "kind": "response",
+   "text": "The Legislative Assembly approved a CAF contingent credit of up to US$75m for the El Niño emergency (pending final ratification; not an immediate disbursement).",
+   "url": "https://www.laprensagrafica.com/elsalvador/asamblea-aprueba-prestamo-de-75-millones-para-emergencia-por-el-nino-20261224-0018.html"
+  },
+  {
+   "date": "2026-11-23",
+   "iso3": "HND",
+   "kind": "response",
+   "text": "The World Bank's regional vice president announced US$80m in contingent financing for disasters, including El Niño preparedness; it still needs Board approval.",
+   "url": "https://www.infobae.com/honduras/2026/11/23/honduras-banco-mundial-anuncia-financiamiento-por-80-millones-de-dolares/"
+  },
+  {
+   "date": "2026-12-22",
+   "iso3": "GTM",
+   "kind": "response",
+   "text": "WFP climate insurance paid out about US$2.15m for 62,000 drought-affected people in Guatemala (US$4.24m in total with Honduras and Haiti). A separate agriculture ministry insurance programme, supported by WFP, paid US$9.16m to another 35,000 people.",
+   "url": "https://www.wfp.org/news/wfp-supported-insurance-provides-protection-el-nino-threatens-food-security-across-latin"
+  },
+  {
+   "date": "2026-12-22",
+   "iso3": "HND",
+   "kind": "response",
+   "text": "WFP climate insurance paid out about US$1.02m for 20,000 drought-affected people in Honduras.",
+   "url": "https://www.wfp.org/news/wfp-supported-insurance-provides-protection-el-nino-threatens-food-security-across-latin"
+  },
+  {
+   "date": "2026-12-22",
+   "iso3": "HTI",
+   "kind": "response",
+   "text": "WFP climate insurance paid out about US$1.07m for 34,000 drought-affected people in Haiti.",
+   "url": "https://www.wfp.org/news/wfp-supported-insurance-provides-protection-el-nino-threatens-food-security-across-latin"
+  },
+  {
+   "date": "2026-12-03",
+   "iso3": "BOL",
+   "kind": "context",
+   "text": "The Defence Ministry and the World Bank discussed financing and technical cooperation options for El Niño; no operation approved yet. Separately, Law 1809 approved a US$500m World Bank fiscal sustainability loan.",
+   "url": "https://abi.bo/defensa-y-banco-mundial-analizan-financiamiento-u-cooperacion-tecnica-ante-el-fenomeno-de-el-nino/"
+  },
+  {
+   "date": "2026-11-24",
+   "iso3": "PER",
+   "kind": "context",
+   "text": "IDB is preparing US$2.2bn in new El Niño operations for Bolivia, Colombia, Costa Rica, El Salvador and Peru, for approval between December 2026 and early 2027; US$4bn of IDB contingent credit is already available to 14 countries.",
+   "url": "https://www.infobae.com/america/agencias/2026/11/24/el-banco-interamericano-de-desarrollo-destinara-2200-millones-para-hacer-frente-a-el-nino/"
   }
  ]
 }
