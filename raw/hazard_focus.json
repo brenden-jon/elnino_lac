@@ -1,24 +1,178 @@
 {
-  "_note": "Main hazards per country decide the default map view when a country is opened (first entry = default). flood_products switches on the daily flood-situation products in scripts/update_floods.py: gfm = observed flood extent (Sentinel-1) + people and localities in the flood area; gauges_dmh = Paraguay river gauges. bbox = [west, south, east, north] for the products.",
-  "countries": {
-    "PRY": {"iso2": "PY", "focus": ["flood"], "bbox": [-62.7, -27.7, -54.2, -19.2], "flood_products": ["gfm", "gauges_dmh"]},
-    "ECU": {"iso2": "EC", "focus": ["flood"], "bbox": [-81.1, -5.1, -75.2, 1.5]},
-    "PER": {"iso2": "PE", "focus": ["flood", "fisheries"], "bbox": [-81.5, -9.5, -77.0, -3.3]},
-    "BOL": {"iso2": "BO", "focus": ["flood", "drought"], "bbox": [-69.7, -22.9, -57.4, -9.6]},
-    "ARG": {"iso2": "AR", "focus": ["flood"], "bbox": [-62.0, -34.0, -55.5, -26.0]},
-    "URY": {"iso2": "UY", "focus": ["flood"], "bbox": [-58.5, -35.0, -53.0, -30.0]},
-    "BRA": {"iso2": "BR", "focus": ["drought", "flood"]},
-    "COL": {"iso2": "CO", "focus": ["drought"]},
-    "VEN": {"iso2": "VE", "focus": ["drought"]},
-    "PAN": {"iso2": "PA", "focus": ["drought"]},
-    "GTM": {"iso2": "GT", "focus": ["drought"]},
-    "HND": {"iso2": "HN", "focus": ["drought"]},
-    "SLV": {"iso2": "SV", "focus": ["drought"]},
-    "NIC": {"iso2": "NI", "focus": ["drought"]},
-    "CRI": {"iso2": "CR", "focus": ["drought"]},
-    "MEX": {"iso2": "MX", "focus": ["drought"]},
-    "CHL": {"iso2": "CL", "focus": ["fisheries", "flood"]},
-    "DOM": {"iso2": "DO", "focus": ["drought"]},
-    "PRI": {"iso2": "PR", "focus": ["drought"]}
+ "_note": "Main hazards per country decide the default map view when a country is opened (first entry = default). flood_products switches on the daily flood-situation products in scripts/update_floods.py: gfm = observed flood extent (Sentinel-1) + people and localities in the flood area; gauges_dmh = Paraguay river gauges. bbox = [west, south, east, north] for the products.",
+ "countries": {
+  "PRY": {
+   "iso2": "PY",
+   "focus": [
+    "flood"
+   ],
+   "bbox": [
+    -62.7,
+    -27.7,
+    -54.2,
+    -19.2
+   ],
+   "flood_products": [
+    "gfm",
+    "gauges_dmh"
+   ]
+  },
+  "ECU": {
+   "iso2": "EC",
+   "focus": [
+    "flood"
+   ],
+   "bbox": [
+    -81.1,
+    -5.1,
+    -75.2,
+    1.5
+   ],
+   "flood_products": [
+    "gfm"
+   ]
+  },
+  "PER": {
+   "iso2": "PE",
+   "focus": [
+    "flood",
+    "fisheries"
+   ],
+   "bbox": [
+    -81.5,
+    -9.5,
+    -77.0,
+    -3.3
+   ],
+   "flood_products": [
+    "gfm"
+   ]
+  },
+  "BOL": {
+   "iso2": "BO",
+   "focus": [
+    "flood",
+    "drought"
+   ],
+   "bbox": [
+    -69.7,
+    -18.5,
+    -62.0,
+    -10.0
+   ],
+   "flood_products": [
+    "gfm"
+   ]
+  },
+  "ARG": {
+   "iso2": "AR",
+   "focus": [
+    "flood"
+   ],
+   "bbox": [
+    -62.0,
+    -34.0,
+    -55.5,
+    -26.0
+   ],
+   "flood_products": [
+    "gfm"
+   ]
+  },
+  "URY": {
+   "iso2": "UY",
+   "focus": [
+    "flood"
+   ],
+   "bbox": [
+    -58.5,
+    -35.0,
+    -53.0,
+    -30.0
+   ],
+   "flood_products": [
+    "gfm"
+   ]
+  },
+  "BRA": {
+   "iso2": "BR",
+   "focus": [
+    "drought",
+    "flood"
+   ]
+  },
+  "COL": {
+   "iso2": "CO",
+   "focus": [
+    "drought"
+   ]
+  },
+  "VEN": {
+   "iso2": "VE",
+   "focus": [
+    "drought"
+   ]
+  },
+  "PAN": {
+   "iso2": "PA",
+   "focus": [
+    "drought"
+   ]
+  },
+  "GTM": {
+   "iso2": "GT",
+   "focus": [
+    "drought"
+   ]
+  },
+  "HND": {
+   "iso2": "HN",
+   "focus": [
+    "drought"
+   ]
+  },
+  "SLV": {
+   "iso2": "SV",
+   "focus": [
+    "drought"
+   ]
+  },
+  "NIC": {
+   "iso2": "NI",
+   "focus": [
+    "drought"
+   ]
+  },
+  "CRI": {
+   "iso2": "CR",
+   "focus": [
+    "drought"
+   ]
+  },
+  "MEX": {
+   "iso2": "MX",
+   "focus": [
+    "drought"
+   ]
+  },
+  "CHL": {
+   "iso2": "CL",
+   "focus": [
+    "fisheries",
+    "flood"
+   ]
+  },
+  "DOM": {
+   "iso2": "DO",
+   "focus": [
+    "drought"
+   ]
+  },
+  "PRI": {
+   "iso2": "PR",
+   "focus": [
+    "drought"
+   ]
   }
+ }
 }

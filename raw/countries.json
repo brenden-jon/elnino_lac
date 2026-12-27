@@ -401,7 +401,18 @@
    "date": "2026-12-22",
    "source": "La Nación (AR), 22 Dec 2026",
    "url": "https://www.lanacion.com.ar/el-mundo/emergencia-en-paraguay-las-inundaciones-dejan-25-muertos-y-el-rio-amenaza-con-superar-su-record-nid22122026/"
-  }
+  },
+  "indicators": [
+   {
+    "label": "Paraguay River at Asunción",
+    "value": "9.09 m",
+    "note": "Above the 1983 record (9.01 m) and still rising; see the gauge table for all stations.",
+    "date": "2026-12-26",
+    "source": "DMH Paraguay",
+    "url": "https://www.meteorologia.gov.py/nivel-rio/indexconvencional.php",
+    "state": "bad"
+   }
+  ]
  },
  "BOL": {
   "status": "emergency",
@@ -416,6 +427,19 @@
    }
   ],
   "impacts": [
+   {
+    "date": "2026-12-03",
+    "hazard": "drought",
+    "place": "Altiplano, valleys, Chuquisaca and Tarija",
+    "lat": -19.5,
+    "lon": -65.5,
+    "text": "Drought damage in 98 municipalities: 182,261 families (126,000 affected and 56,164 with losses). Rains and floods: 15,468 families affected in 38 municipalities (partial count).",
+    "figures": {
+     "families_affected": 182261
+    },
+    "source": "Correo del Sur (Viceministerio de Defensa Civil), 3 Dec 2026",
+    "url": "https://correodelsur.com/sociedad/20261203/fenomenos-climaticos-afectan-a-215-municipios-y-se-preven-danos-mayores-por-el-super-nino.html"
+   },
    {
     "date": "2026-12-23",
     "hazard": "flood",
@@ -445,7 +469,18 @@
     "url": ""
    }
   ],
-  "money_reported": []
+  "money_reported": [],
+  "indicators": [
+   {
+    "label": "Municipalities affected by El Niño events",
+    "value": "215",
+    "note": "98 report drought damage (west, valleys, Chuquisaca, Tarija); 38 report rain and flood damage. The worst is expected in January–March 2027.",
+    "date": "2026-12-03",
+    "source": "Correo del Sur (Viceministerio de Defensa Civil)",
+    "url": "https://correodelsur.com/sociedad/20261203/fenomenos-climaticos-afectan-a-215-municipios-y-se-preven-danos-mayores-por-el-super-nino.html",
+    "state": "bad"
+   }
+  ]
  },
  "ARG": {
   "status": "impacts",
@@ -453,6 +488,19 @@
   "pattern": "Wetter Pampas and Litoral (normally a gain for soy and maize), with flood risk along the Paraná and Paraguay rivers.",
   "declarations": [],
   "impacts": [
+   {
+    "date": "2026-12-24",
+    "hazard": "flood",
+    "place": "Formosa",
+    "lat": -26.18,
+    "lon": -58.17,
+    "text": "The Paraguay River reached a record 9.64 m at Formosa port, 1.34 m above the evacuation level; more than 2,000 families evacuated in Formosa and more than 9,000 people nationally.",
+    "figures": {
+     "displaced": 9000
+    },
+    "source": "Ámbito, 24 Dec 2026",
+    "url": "https://www.ambito.com/informacion-general/formosa-enfrenta-una-inundacion-historica-el-rio-paraguay-bate-records-y-miles-familias-pasaran-la-navidad-evacuadas-el-nino-n6359467"
+   },
    {
     "date": "2026-12-24",
     "hazard": "flood",
@@ -485,6 +533,26 @@
     "kind": "response",
     "source": "Infobae, 25 Dec 2026",
     "url": "https://www.infobae.com/economia/2026/12/25/el-gobierno-giro-casi-20000-millones-a-cinco-provincias-para-enfrentar-las-inundaciones/"
+   }
+  ],
+  "indicators": [
+   {
+    "label": "Paraguay River at Formosa",
+    "value": "9.64 m",
+    "note": "1.34 m above the evacuation level; more than 2,000 families spent Christmas evacuated in Formosa.",
+    "date": "2026-12-24",
+    "source": "Ámbito",
+    "url": "https://www.ambito.com/informacion-general/formosa-enfrenta-una-inundacion-historica-el-rio-paraguay-bate-records-y-miles-familias-pasaran-la-navidad-evacuadas-el-nino-n6359467",
+    "state": "bad"
+   },
+   {
+    "label": "Paraná River at Corrientes (forecast)",
+    "value": "8.40 m",
+    "note": "INA forecast for 29 Dec (range 7.90–8.70 m); possibly the fifth-largest flood on record at Corrientes.",
+    "date": "2026-12-22",
+    "source": "Ámbito (INA)",
+    "url": "https://www.ambito.com/informacion-general/el-litoral-amenaza-el-parana-podria-superar-los-840-metros-y-agravar-las-inundaciones-n6358447",
+    "state": "warn"
    }
   ]
  },
@@ -573,7 +641,8 @@
     "url": ""
    }
   ],
-  "money_reported": []
+  "money_reported": [],
+  "indicators": []
  },
  "COL": {
   "status": "emergency",
@@ -602,7 +671,27 @@
     "url": "https://www.infobae.com/colombia/2026/12/24/alertan-sobre-riesgo-de-racionamiento-de-energia-en-colombia-durante-2027-por-el-fenomeno-de-el-nino/"
    }
   ],
-  "money_reported": []
+  "money_reported": [],
+  "indicators": [
+   {
+    "label": "National reservoirs (useful storage)",
+    "value": "72.2%",
+    "note": "Below the 80% target going into the dry season; November inflows were the lowest since 1982. XM warns of rationing risk in early 2027.",
+    "date": "2026-12-22",
+    "source": "Blu Radio / XM",
+    "url": "https://www.bluradio.com/nacion/embalses-bajaron-al-74-71-y-noviembre-registro-los-aportes-de-agua-mas-bajos-desde-1982-rg10",
+    "state": "bad"
+   },
+   {
+    "label": "Chingaza reservoir (Bogotá water)",
+    "value": "67.0%",
+    "note": "Falling; Bogotá's 2024–25 water rationing followed a similar decline.",
+    "date": "2026-12-24",
+    "source": "La República",
+    "url": "https://www.larepublica.co/economia/nivel-de-los-embalses-de-chingaza-cayo-mas-de-seis-puntos-porcentuales-en-15-dias-4554569",
+    "state": "warn"
+   }
+  ]
  },
  "VEN": {
   "status": "impacts",
@@ -657,7 +746,27 @@
     "url": ""
    }
   ],
-  "money_reported": []
+  "money_reported": [],
+  "indicators": [
+   {
+    "label": "Gatún Lake level",
+    "value": "86.29 ft",
+    "note": "2.5 ft lower than a year earlier (88.77 ft); November was the driest in the Canal's record.",
+    "date": "2026-12-02",
+    "source": "La Prensa (ACP)",
+    "url": "https://www.prensa.com/economia/canal-de-panama-reducira-a-49-pies-el-calado-de-los-buques-neopanamax-ante-la-falta-de-lluvias/",
+    "state": "warn"
+   },
+   {
+    "label": "Maximum Neopanamax draft",
+    "value": "49 ft",
+    "note": "Cut from 50 ft from 27 December; the ACP warned of a possible 44 ft by the end of the dry season.",
+    "date": "2026-12-27",
+    "source": "Panama Canal Authority",
+    "url": "https://pancanal.com/en/the-panama-canal-announces-draft-adjustment-as-part-of-its-operational-water-strategy/",
+    "state": "bad"
+   }
+  ]
  },
  "CRI": {
   "status": "impacts",

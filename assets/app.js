@@ -50,10 +50,10 @@ const mainList = () => Object.values(S.site.countries).filter(c => !TERRITORIES.
   const urlLang = new URLSearchParams(location.search).get("lang"); let saved = null; try { saved = localStorage.getItem("lang"); } catch (e) { }
   const startLang = urlLang || saved || ((navigator.language || "").toLowerCase().startsWith("es") ? "es" : "en");
   const [a, b] = location.hash.slice(1).split("/");
-  const iso = a && C(a.toUpperCase()) ? a.toUpperCase() : null, tab = ["losses", "finance", "news", "about"].includes(iso ? b : a) ? (iso ? b : a) : "map";
+  const iso = a && C(a.toUpperCase()) ? a.toUpperCase() : null, tab = ["losses", "finance", "news", "about", "explain"].includes(iso ? b : a) ? (iso ? b : a) : "map";
   go(iso, tab, true);
   if (startLang === "es") setLang("es");
-  const fromHash = () => { const [x, y] = location.hash.slice(1).split("/"); const i = x && C(x.toUpperCase()) ? x.toUpperCase() : null; const tb = ["losses", "finance", "news", "about"].includes(i ? y : x) ? (i ? y : x) : "map"; if (i !== S.iso || tb !== S.tab) go(i, tb, false, true); };
+  const fromHash = () => { const [x, y] = location.hash.slice(1).split("/"); const i = x && C(x.toUpperCase()) ? x.toUpperCase() : null; const tb = ["losses", "finance", "news", "about", "explain"].includes(i ? y : x) ? (i ? y : x) : "map"; if (i !== S.iso || tb !== S.tab) go(i, tb, false, true); };
   window.addEventListener("popstate", fromHash); window.addEventListener("hashchange", fromHash);
 })().catch(e => { document.body.insertAdjacentHTML("beforeend", `<div class="note" style="position:fixed;top:70px;left:20px;z-index:9999">Data failed to load: ${esc(e.message)}</div>`); console.error(e); });
 
@@ -74,6 +74,7 @@ function go(iso, tab = S.tab, first = false, fromHistory = false) {
   if (tab === "finance") renderFinance();
   if (tab === "news") renderNews();
   if (tab === "about") renderAbout();
+  if (tab === "explain") renderExplainer();
   const rb = $("#repbtn"); if (rb) { rb.href = "report.html?lang=" + S.lang + (iso ? "#" + iso : ""); rb.title = t("Printable situation report (PDF)") + ": " + (iso ? cname(iso) : t("whole region")); }
   document.title = (iso ? cname(iso) + " · " : "") + "El Niño 2026–27 · " + (S.lang === "es" ? "América Latina y el Caribe" : "Latin America and the Caribbean");
 }
@@ -164,7 +165,7 @@ function flyTo(iso) {
 const MODES = [
   ["impacts", "Impacts", { grid: "none", live: [] }],
   ["fsit", "Flood situation", { grid: "none", live: [], country: true }],
-  ["dsit", "Drought situation", { grid: "rain", live: ["smap"], country: true }],
+  ["dsit", "Drought situation", { grid: "obs", live: [], country: true }],
   ["flood", "Flood water now", { grid: "none", live: ["flood"] }],
   ["sst", "Sea temperature", { grid: "sst", live: [] }],
   ["rain", "Rain outlook", { grid: "rain", live: [] }],
@@ -173,7 +174,7 @@ const MODES = [
 function buildModeBar() {
   const g = S.site.grids.layers, seas = k => (g[k]?.seasons || []).map((s, i) => `<option value="${i}" ${i === S.season ? "selected" : ""}>${esc(S.lang === "es" ? s.label_es : s.label)}</option>`).join("");
   const fc = S.iso ? (C(S.iso).focus || []) : [];
-  const show = ([k]) => k === "fsit" ? !!(S.iso && C(S.iso).floods) : k === "dsit" ? fc.includes("drought") : true;
+  const show = ([k]) => k === "fsit" ? !!(S.iso && C(S.iso).floods) : k === "dsit" ? !!(S.iso && C(S.iso).drought) : true;
   $("#modes").innerHTML = MODES.filter(show).map(([k, l]) => `<button data-mode="${k}" class="${S.mode === k ? "on" : ""}">${esc(t(l))}</button>`).join("") +
     ((S.mode === "rain" || S.mode === "temp") ? `<select id="season" title="${t("Season")}">${seas(S.mode)}</select>` : "") +
     `<button class="more ${S.basemap === "topo" ? "on2" : ""}" id="basetoggle" title="${t("Detailed: towns, roads, terrain")}">${S.basemap === "topo" ? t("Light map") : t("Detailed map")}</button>` +
@@ -197,6 +198,8 @@ function setGrid(key) {
   let file = null;
   if (key === "sst" && g.layers.sst) file = g.layers.sst.file;
   if ((key === "rain" || key === "temp") && g.layers[key]) file = g.layers[key].seasons[S.season]?.file;
+  const dm = S.site.drought_meta || {};
+  if (key === "obs" && dm.windows) { file = dm.windows[S.dwin || "90"]?.file; S.L.grid = file && L.imageOverlay("data/grids/" + file + "?v=" + encodeURIComponent(dm.updated), b, { pane: "grid", opacity: .8, interactive: false }).addTo(S.map); restyle(); updateLegend(); return; }
   if (file) S.L.grid = L.imageOverlay("data/grids/" + file + "?v=" + encodeURIComponent(g.updated), b, { pane: "grid", opacity: .85, interactive: false }).addTo(S.map);
   restyle(); updateLegend();
 }
@@ -329,7 +332,7 @@ function newsPopup(n) {
 }
 function togglePts() {
   const d = detail();
-  const on = { impacts: S.pts.impacts && d, news: S.pts.news && d && S.mode !== "fsit", rapid: S.pts.rapid && d, gdacs: S.pts.gdacs, hydro: S.pts.hydro, labels: S.pts.impacts && !d };
+  const on = { impacts: S.pts.impacts && d, news: S.pts.news && d && S.mode !== "fsit" && S.mode !== "dsit", rapid: S.pts.rapid && d, gdacs: S.pts.gdacs, hydro: S.pts.hydro, labels: S.pts.impacts && !d };
   Object.keys(on).forEach(k => { const l = S.L[k]; if (!l) return; on[k] ? l.addTo(S.map) : S.map.removeLayer(l); });
   restyle(); updateLegend();
 }
@@ -349,6 +352,14 @@ function updateLegend() {
       <span class="bar" style="width:80px">${c.slice(4).map(x => `<span style="background:${x}"></span>`).join("")}</span> ${dry ? "Wetter" : "Warmer"}</div>
       <div class="src">Chance of the most likely tercile (≥ 40% shown; 33% = normal odds). NMME, ${esc(L_.init)} run.</div>`;
   }
+  if (S.grid === "obs" && S.site.drought_meta?.windows) {
+    const dm = S.site.drought_meta, w = dm.windows[S.dwin || "90"];
+    h += `<div class="t">${t("Rainfall, % of normal")}: ${date(w.from)} – ${date(w.to)}</div>
+      <div class="bar">${["#7f2704", "#c4501b", "#f09a4e", "#fbd9a9", "#ffffff", "#b7dfe4", "#4fa6c2", "#1d5f8f"].map(c => `<span style="background:${c}"></span>`).join("")}</div>
+      <div class="ticks"><span>25</span><span>50</span><span>75</span><span>90–110</span><span>150</span><span>200</span></div>
+      <div class="row" style="margin-top:4px">${["30", "90"].map(k => `<label style="margin-right:10px"><input type="radio" name="dwin" value="${k}" ${(S.dwin || "90") === k ? "checked" : ""}> ${k} ${t("days")}</label>`).join("")}</div>
+      <div class="src">${t("Observed rain gauges, 0.5°; blank = near normal or dry season.")} ${src("NOAA CPC", dm.url)}</div>`;
+  }
   if (S.mode === "fsit") h += sitLegend();
   Object.keys(LIVE).forEach(k => { if (S.live[k]) h += LIVE[k].legend(); });
   if (S.pts.status && !S.iso) h += `<div class="t">${t("Country status")}</div>${["emergency", "impacts", "watch"].map(k => `<div class="row"><span class="sw" style="background:${ST[k]}"></span>${esc(t(ST_LABEL[k]))}</div>`).join("")}`;
@@ -356,6 +367,7 @@ function updateLegend() {
   else h += `<div class="row" style="margin-top:5px"><span class="imp sm" style="background:#555">!</span>${t("verified impact")} <span class="ph sm"></span>${t("news photo")} <span class="pin" style="width:8px;height:8px;background:#555;display:inline-block"></span>${t("news report")} <span class="ring"></span>${t("loss estimate")}</div>`;
   $("#legend").innerHTML = `<div class="lgh">${t("Legend")} <span>▾</span></div><div class="lgb">${h}</div>`;
   $("#legend .lgh").onclick = () => $("#legend").classList.toggle("collapsed");
+  document.querySelectorAll('#legend input[name="dwin"]').forEach(r => r.onchange = () => { S.dwin = r.value; setGrid("obs"); });
 }
 
 // ------------------------------------------------------------------ ENSO card
@@ -439,10 +451,10 @@ function renderCountry(iso) {
   $("#panel").innerHTML = `<div class="crumb"><a href="#" id="back">${t("Region")}</a> › <b>${esc(cname(iso))}</b></div>
     <h2>${esc(cname(iso))} <span class="badge ${c.status}">${esc(t(ST_LABEL[c.status]))}</span></h2>
     ${c.headline ? `<p class="lead">${esc(c.headline)}</p>` : ""}
-    <nav class="pnav"><a data-sec="p-imp">${t("Impacts")}</a>${c.floods ? `<a data-sec="p-ops">${t("Flood situation")}</a>` : ""}<a data-sec="p-loss">${t("Losses")}</a><a data-sec="p-resp">${t("Response")}</a><a data-sec="p-out">${t("Outlook")}</a><a data-sec="p-news">${t("News & photos")}</a></nav>
+    <nav class="pnav"><a data-sec="p-imp">${t("Impacts")}</a>${c.floods ? `<a data-sec="p-ops">${t("Flood situation")}</a>` : ""}${c.drought || c.indicators ? `<a data-sec="p-dry">${t((c.focus || []).includes("drought") ? "Drought situation" : "Rainfall")}</a>` : ""}<a data-sec="p-loss">${t("Losses")}</a><a data-sec="p-resp">${t("Response")}</a><a data-sec="p-out">${t("Outlook")}</a><a data-sec="p-news">${t("News & photos")}</a></nav>
 
     <div id="p-imp"></div>${kfCards(c)}
-    <div id="p-ops"></div>
+    <div id="p-ops"></div><div id="p-dry">${droughtBlock(c)}</div>
     ${photos.length ? `<div class="photos">${photos.map(n => `<a href="${esc(n.link)}" target="_blank" rel="noopener" title="${esc(n.title)}"><img src="${esc(n.image)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="cap">${esc(n.title.slice(0, 70))}${n.title.length > 70 ? "…" : ""}<br><i>${esc(n.source)} · ${date(n.date)}</i></span></a>`).join("")}</div>` : ""}
     ${imps.length ? `<div class="sec">${t("Verified impacts")} <span class="hint">${imps.length}</span></div>${imps.map((i, k) => `<div class="item ${k > 3 ? "more" : ""}">${hzTag(i.hazard)} <b>${esc(i.place || "")}</b> · <span class="faint">${date(i.date)}</span>${i.lat != null ? ` <a href="#" class="zoom" data-lat="${i.lat}" data-lon="${i.lon}" title="${t("show on map")}">⌖</a>` : ""}<br>${esc(i.text)}<div class="meta">${src(i.source, i.url)}</div></div>`).join("")}${imps.length > 4 ? `<a href="#" class="small showmore">${t("Show all")} ${imps.length} →</a>` : ""}` : ""}
     ${gdacs.length ? `<div class="small" style="margin-top:6px"><b>${t("Active GDACS alerts")}:</b> ${gdacs.slice(0, 5).map(e => `${hzTag(e.type)}<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.name)}</a> (${esc(e.alert)})`).join(" · ")}</div>` : ""}
@@ -482,6 +494,7 @@ function renderCountry(iso) {
   P.querySelectorAll(".setmode").forEach(a => a.onclick = e => { e.preventDefault(); setMode(a.dataset.mode); });
   const sm = P.querySelector(".showmore"); if (sm) sm.onclick = e => { e.preventDefault(); P.querySelectorAll(".item.more").forEach(x => x.classList.remove("more")); sm.remove(); };
   bindIsoLinks(P); P.scrollTop = 0;
+  if ($("#p-dry")) bindOps($("#p-dry"));
   if (c.floods) loadFloods(iso).then(F => { if (S.iso === iso && $("#p-ops")) { $("#p-ops").innerHTML = opsBlock(F, c); bindOps($("#p-ops")); } }).catch(console.error);
 }
 
@@ -632,7 +645,7 @@ const defaultMode = iso => {
   const c = C(iso), f = (c.focus || [])[0];
   if (f === "flood" && c.floods) return "fsit";
   if (f === "flood") return "flood";
-  if (f === "drought") return "dsit";
+  if (f === "drought") return c.drought ? "dsit" : "rain";
   return "impacts";
 };
 S.F = {};
@@ -713,6 +726,25 @@ function opsBlock(F, c) {
   <div class="small faint" style="margin-top:6px">${t("Mapped from satellite radar by Copernicus GFM; people from WorldPop; places from GeoNames. A first indication for targeting, not a damage assessment.")} ${o ? src("Copernicus GFM", o.url) : ""}</div>
   ${S.mode !== "fsit" ? `<p class="small"><a href="#" class="setmode" data-mode="fsit">${t("Show the flood situation map")} →</a></p>` : ""}`;
 }
+function droughtBlock(c) {
+  const d = c.drought, dm = S.site.drought_meta || {}, w = d?.["90"], w3 = d?.["30"], g = c.grid || {};
+  const ind = c.indicators || [];
+  if (!d && !ind.length) return "";
+  const pc = v => v == null ? "–" : v > 300 ? ">300%" : v + "%", col = v => v == null ? "" : v < 50 ? "neg" : v < 75 ? "warnc" : v > 150 ? "wetc" : "";
+  const bar = v => v == null ? "" : `<span class="pbar"><i style="width:${Math.min(v, 200) / 2}%;background:${v < 50 ? "#c4501b" : v < 75 ? "#f09a4e" : v > 150 ? "#4fa6c2" : "#b9b9b9"}"></i><s></s></span>`;
+  const dry = (c.focus || []).includes("drought");
+  return `<div class="sec">${t(dry ? "Drought situation" : "Rainfall and key indicators")} ${dm.last_day ? `<span class="hint">${t("rain to")} ${date(dm.last_day)}</span>` : ""}</div>
+  ${d ? `<div class="lossgrid ops">
+    ${w ? `<div class="lbox"><span>${t("Rain in the last 90 days")}</span><b class="${col(w.mean_pct)}">${pc(w.mean_pct)}</b><i>${t("of normal, country average")}</i></div>` : ""}
+    ${w ? `<div class="lbox"><span>${t("Land with under 75% of normal rain")}</span><b class="${w.below75 > .3 ? "neg" : ""}">${Math.round(w.below75 * 100)}%</b><i>${t("90 days")}; ${Math.round(w.below50 * 100)}% ${t("under half")}</i></div>` : ""}
+    ${w3 ? `<div class="lbox"><span>${t("Last 30 days")}</span><b class="${col(w3.mean_pct)}">${pc(w3.mean_pct)}</b><i>${Math.round(w3.below50 * 100)}% ${t("of land under half of normal")}</i></div>` : ""}
+    ${g.rain_dry != null ? `<div class="lbox"><span>${t("Outlook: drier than normal")}</span><b>${Math.round(g.rain_dry * 100)}%</b><i>${t("of land, next 3 months (NMME)")}</i></div>` : ""}
+  </div>` : ""}
+  ${ind.map(i => `<div class="item opt small"><b class="${i.state === "bad" ? "neg" : ""}">${esc(i.label)}: ${esc(i.value)}</b> — ${esc(i.note)} <span class="faint">${date(i.date)} · ${src(i.source, i.url)}</span></div>`).join("")}
+  ${d?.cities?.length ? `<table class="t gauges"><tr><th>${t("City")}</th><th class="n">${t("90 days")}</th><th></th><th class="n">${t("30 days")}</th></tr>${d.cities.slice(0, 8).map(x => `<tr><td><a href="#" class="zoom" data-lat="${x.lat}" data-lon="${x.lon}">${esc(x.name)}</a> <span class="faint">${compact(x.pop)}</span></td><td class="n ${col(x.pct90)}">${pc(x.pct90)}</td><td>${bar(x.pct90)}</td><td class="n ${col(x.pct30)}">${pc(x.pct30)}</td></tr>`).join("")}</table>` : ""}
+  ${d ? `<div class="small faint">${t("Observed rainfall as % of the 1991–2020 normal for the same days, from NOAA CPC gauge analysis (0.5°, about 50 km). Dry-season cells, where normal rain is very low, are left out.")} ${src("NOAA CPC", dm.url)}</div>` : ""}
+  ${d && S.mode !== "dsit" ? `<p class="small"><a href="#" class="setmode" data-mode="dsit">${t("Show the rainfall map")} →</a></p>` : ""}`;
+}
 function bindOps(root) {
   root.querySelectorAll(".zoom").forEach(a => a.onclick = e => { e.preventDefault(); S.map.flyTo([+a.dataset.lat, +a.dataset.lon], 10, { duration: .6 }); });
   root.querySelectorAll(".setmode").forEach(a => a.onclick = e => { e.preventDefault(); setMode(a.dataset.mode); });
@@ -746,4 +778,141 @@ function assessBlock(iso, full) {
   return `<${H} class="${full ? "" : "sec"}" style="${full ? "margin-top:22px" : ""}">${t("Assessments by other organizations")}</${H}>
    ${A.map(a => `<div class="item small"><b>${esc(a.org)}</b> · ${date(a.date)} · <span class="faint">${esc(t(a.kind))}${a.basis === "secondary" ? " · " + t("press report") : ""}</span>${a.figure ? ` · <b>${esc(a.figure)}</b>` : ""}<br>${esc(a.text)} ${ext(a.url)}</div>`).join("")}
    ${cand.length ? `<div class="small" style="margin-top:6px"><b>${t("Found automatically, not yet reviewed")}:</b><ul>${cand.map(i => `<li>${i.url ? `<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a>` : esc(i.title)} <span class="faint">${esc(i.source)} · ${date(i.date)}</span></li>`).join("")}</ul></div>` : ""}`;
+}
+
+// ---------------- El Niño explained (bilingual explainer with maps)
+const EXZONES = [
+  { k: "wet", c: "#1f6fb2", pts: [[1.6, -80.6], [1.6, -78.6], [-3, -79.4], [-8.5, -78.4], [-8.5, -80.2], [-5, -81.6], [-1, -81.2]], en: "Coastal Ecuador and northern Peru: very heavy rain and river floods (peak Jan–Apr)", es: "Costa de Ecuador y norte de Perú: lluvias muy intensas y crecidas (pico ene–abr)" },
+  { k: "wet", c: "#1f6fb2", pts: [[-19, -62], [-19, -54.5], [-24, -50], [-29, -49], [-33.5, -52.5], [-35, -58], [-31.5, -61.5], [-26, -63]], en: "Paraguay, NE Argentina, Uruguay and southern Brazil: wetter, big river floods (Nov–Apr)", es: "Paraguay, NE de Argentina, Uruguay y sur de Brasil: más lluvia y grandes crecidas (nov–abr)" },
+  { k: "wet", c: "#1f6fb2", pts: [[-30, -72], [-30, -70], [-38, -70.8], [-38, -73.6]], en: "Central Chile: wetter winter (May–Aug)", es: "Chile central: invierno más lluvioso (may–ago)" },
+  { k: "dry", c: "#b5651d", pts: [[15.8, -92.2], [15.6, -86], [14, -83.4], [11, -85.6], [12.3, -87.6], [13.6, -91.6]], en: "Central America Dry Corridor: failed rains, crop losses, food insecurity (May–Oct)", es: "Corredor Seco centroamericano: lluvias que fallan, pérdida de cosechas, inseguridad alimentaria (may–oct)" },
+  { k: "dry", c: "#b5651d", pts: [[11.5, -75], [11, -61], [6.5, -55], [1.5, -50], [-5, -55], [-8, -65], [-2, -72], [2, -77.5], [7.5, -77.5]], en: "Colombia, Venezuela, the Guianas and northern Amazon: drought, low rivers and reservoirs, wildfires (Dec–Apr)", es: "Colombia, Venezuela, las Guayanas y norte amazónico: sequía, ríos y embalses bajos, incendios (dic–abr)" },
+  { k: "dry", c: "#b5651d", pts: [[-2, -45], [-3.5, -36.5], [-10, -35.8], [-13.5, -41.5], [-8, -46.5]], en: "Northeast Brazil: drier rainy season (Feb–May)", es: "Nordeste de Brasil: temporada de lluvias más seca (feb–may)" },
+  { k: "dry", c: "#b5651d", pts: [[-14, -71.5], [-14, -67], [-21.5, -65], [-22.5, -68.5], [-17.5, -71.5]], en: "Andean Altiplano (southern Peru, western Bolivia): drought and frost (Dec–Mar)", es: "Altiplano andino (sur de Perú, occidente de Bolivia): sequía y heladas (dic–mar)" },
+  { k: "dry", c: "#b5651d", pts: [[21.5, -85], [22.5, -74], [19.5, -64], [16.5, -61], [17.6, -72], [18.3, -78.5], [19.6, -86]], en: "Caribbean: drier, water shortages; fewer Atlantic hurricanes", es: "Caribe: más seco, escasez de agua; menos huracanes en el Atlántico" },
+  { k: "sea", c: "#c0392b", pts: [[-2, -84], [-2, -81], [-15, -76], [-15, -79]], en: "Peru–Ecuador sea: much warmer water, anchovy and fisheries collapse, coral bleaching", es: "Mar de Perú y Ecuador: agua mucho más cálida, colapso de la anchoveta y la pesca, blanqueamiento de corales" },
+];
+const EX = {
+  en: {
+    title: "El Niño explained", lead: "What El Niño is, how strong the 2026–27 event is, and why it brings floods to some countries and drought to others.",
+    q1: "What is El Niño?",
+    p1: "Normally, steady trade winds push warm surface water west across the tropical Pacific towards Asia. Along South America, cold, nutrient-rich water wells up from the deep: that is why Peru has one of the world's richest fisheries and a dry coastal desert. During El Niño the trade winds weaken or reverse, the warm water sloshes back east, and the sea off Peru and Ecuador can warm by several degrees. The rising warm, moist air shifts with it, and so do the main rain belts and jet streams. That reorganisation of the atmosphere is what changes rainfall and temperatures across Latin America and the Caribbean, often for many months.",
+    p1b: "El Niño is the warm phase of the El Niño–Southern Oscillation (ENSO); La Niña is the cold phase. Events recur every 2–7 years, usually peak around December (hence the name, “the Child”, after Christmas) and fade by mid-year. Their impacts on the ground often come later: harvests, food prices and water supply can be hit well into the following year.",
+    normal: "Normal conditions", nino: "El Niño conditions",
+    sNormal: "Trade winds push warm water west; cold water rises off South America; rain falls over Asia and the western Pacific.",
+    sNino: "Trade winds weaken; warm water and rain move east to the central and eastern Pacific; the sea off Peru and Ecuador warms.",
+    q2: "How strong is this El Niño?",
+    p2: "The 2026–27 El Niño is among the strongest on record. Scientists measure strength with the Oceanic Niño Index (ONI): the three-month average sea-temperature anomaly in the central Pacific (Niño 3.4). Above +1.5 °C is a strong event and above +2.0 °C a very strong one. Because the whole ocean is warming, NOAA now also uses a relative index (RONI) that compares the central Pacific with the rest of the tropics; on that measure too, this event is in the same class as 1982–83, 1997–98 and 2015–16, the events that caused the largest losses in the region.",
+    p2b: "Unusually, the warming is strongest right off the South American coast (the Niño 1+2 region). That “coastal El Niño” pattern is what drove the catastrophic rains in Peru and Ecuador in 1983, 1998 and 2017.",
+    cOni: "Peak ONI (°C) of the strongest El Niño events", cRoni: "Peak relative ONI (RONI, °C)",
+    now: "Latest weekly sea-temperature anomalies", wk: "week of",
+    mapSst: "Sea-surface temperature anomaly now (°C, 7-day mean)",
+    q3: "Why does it hit Latin America and the Caribbean so differently?",
+    p3: "El Niño does not affect every place the same way. The shifted rain belts and jet streams create a broadly repeatable pattern, which the map shows in simplified form:",
+    b3: ["<b>Flooding along the Pacific coast of Ecuador and northern Peru.</b> The warm sea right offshore evaporates huge amounts of water and turns the normally dry coast into a rain zone.",
+      "<b>Floods in south-eastern South America</b> (Paraguay, north-east Argentina, Uruguay, southern Brazil). A stronger subtropical jet stream steers storm systems over the La Plata basin, and the great rivers (Paraguay, Paraná, Uruguay) swell for months.",
+      "<b>Drought in the north</b>: Central America's Dry Corridor, Colombia, Venezuela, the Caribbean and the Amazon. Air sinks over these areas instead of rising, so fewer rain clouds form. Hydropower, the Panama Canal, city water supplies and small farmers are most exposed.",
+      "<b>Drought and frost on the Andean Altiplano</b> of southern Peru and western Bolivia.",
+      "<b>Collapse of fisheries</b> off Peru and Ecuador as the cold upwelling that feeds the anchovy stops.",
+      "<b>Heat</b> almost everywhere, which raises water demand, fire risk and the spread of dengue."],
+    p3b: "Every El Niño is different, and local conditions matter: this map shows the typical pattern, not a forecast. Some countries face both hazards: Bolivia has floods in the lowlands and drought in the highlands; Brazil has drought in the north and floods in the south.",
+    mapZones: "Typical El Niño impacts in the region (simplified)", wet: "Wetter, floods", dry: "Drier, drought", sea: "Marine heatwave",
+    q4: "What happens next?",
+    p4: "Forecasters expect this El Niño to peak around December–January and weaken from March–April 2027. The impacts will not end with it. The heaviest rain on the coast of Peru and Ecuador usually comes in February–April; river floods in the La Plata basin can last into the autumn; and in Central America the main concern is the next planting season (May–August), when depleted food stocks and another poor harvest could deepen food insecurity. Reservoirs drained during the dry season will take time to refill.",
+    mapOut: "Seasonal rainfall outlook", more: "See the current situation for each country on the map, and the losses and response tabs, for what is happening now.",
+    srcs: "Sources",
+  },
+  es: {
+    title: "El Niño explicado", lead: "Qué es El Niño, qué tan fuerte es el evento 2026–27 y por qué trae inundaciones a unos países y sequía a otros.",
+    q1: "¿Qué es El Niño?",
+    p1: "Normalmente, los vientos alisios empujan el agua superficial cálida del Pacífico tropical hacia el oeste, hacia Asia. Frente a Sudamérica, agua fría y rica en nutrientes sube desde el fondo: por eso Perú tiene una de las pesquerías más ricas del mundo y un desierto costero. Durante El Niño los alisios se debilitan o se invierten, el agua cálida regresa hacia el este y el mar frente a Perú y Ecuador puede calentarse varios grados. El aire cálido y húmedo que asciende se desplaza con ella, y con él los principales cinturones de lluvia y las corrientes en chorro. Esa reorganización de la atmósfera es lo que cambia las lluvias y temperaturas en América Latina y el Caribe, a menudo durante muchos meses.",
+    p1b: "El Niño es la fase cálida de El Niño–Oscilación del Sur (ENOS); La Niña es la fase fría. Los eventos se repiten cada 2 a 7 años, suelen alcanzar su pico hacia diciembre (de ahí el nombre, por la Navidad) y se disipan hacia mediados de año. Sus impactos sobre el terreno suelen llegar después: cosechas, precios de alimentos y abastecimiento de agua pueden verse afectados hasta bien entrado el año siguiente.",
+    normal: "Condiciones normales", nino: "Condiciones de El Niño",
+    sNormal: "Los alisios empujan el agua cálida al oeste; agua fría sube frente a Sudamérica; llueve sobre Asia y el Pacífico occidental.",
+    sNino: "Los alisios se debilitan; el agua cálida y la lluvia se desplazan al Pacífico central y oriental; el mar frente a Perú y Ecuador se calienta.",
+    q2: "¿Qué tan fuerte es este El Niño?",
+    p2: "El Niño 2026–27 está entre los más fuertes registrados. Su intensidad se mide con el Índice Oceánico de El Niño (ONI): la anomalía media de tres meses de la temperatura del mar en el Pacífico central (Niño 3.4). Por encima de +1,5 °C es un evento fuerte y por encima de +2,0 °C muy fuerte. Como todo el océano se está calentando, la NOAA usa ahora también un índice relativo (RONI) que compara el Pacífico central con el resto de los trópicos; también con esa medida este evento está en la misma categoría que 1982–83, 1997–98 y 2015–16, los eventos que causaron las mayores pérdidas en la región.",
+    p2b: "De forma inusual, el calentamiento es más fuerte justo frente a la costa sudamericana (región Niño 1+2). Ese patrón de “Niño costero” es el que provocó las lluvias catastróficas en Perú y Ecuador en 1983, 1998 y 2017.",
+    cOni: "ONI máximo (°C) de los eventos de El Niño más fuertes", cRoni: "ONI relativo máximo (RONI, °C)",
+    now: "Últimas anomalías semanales de temperatura del mar", wk: "semana del",
+    mapSst: "Anomalía actual de la temperatura del mar (°C, media de 7 días)",
+    q3: "¿Por qué afecta de forma tan distinta a América Latina y el Caribe?",
+    p3: "El Niño no afecta igual a todos los lugares. El desplazamiento de los cinturones de lluvia y de las corrientes en chorro crea un patrón bastante repetible, que el mapa muestra de forma simplificada:",
+    b3: ["<b>Inundaciones en la costa pacífica de Ecuador y el norte de Perú.</b> El mar cálido frente a la costa evapora enormes cantidades de agua y convierte la costa, normalmente seca, en una zona de lluvias.",
+      "<b>Inundaciones en el sudeste de Sudamérica</b> (Paraguay, noreste de Argentina, Uruguay, sur de Brasil). Una corriente en chorro subtropical más intensa dirige sistemas de tormenta sobre la cuenca del Plata, y los grandes ríos (Paraguay, Paraná, Uruguay) crecen durante meses.",
+      "<b>Sequía en el norte</b>: Corredor Seco centroamericano, Colombia, Venezuela, el Caribe y la Amazonía. El aire desciende sobre estas zonas en lugar de ascender, por lo que se forman menos nubes de lluvia. La hidroelectricidad, el Canal de Panamá, el agua de las ciudades y los pequeños agricultores son los más expuestos.",
+      "<b>Sequía y heladas en el Altiplano andino</b> del sur de Perú y el occidente de Bolivia.",
+      "<b>Colapso de la pesca</b> frente a Perú y Ecuador al detenerse el afloramiento de agua fría que alimenta a la anchoveta.",
+      "<b>Calor</b> en casi todas partes, que aumenta la demanda de agua, el riesgo de incendios y la propagación del dengue."],
+    p3b: "Cada El Niño es distinto y las condiciones locales importan: el mapa muestra el patrón típico, no un pronóstico. Algunos países enfrentan ambas amenazas: Bolivia tiene inundaciones en las tierras bajas y sequía en el altiplano; Brasil, sequía en el norte e inundaciones en el sur.",
+    mapZones: "Impactos típicos de El Niño en la región (simplificado)", wet: "Más lluvia, inundaciones", dry: "Más seco, sequía", sea: "Ola de calor marina",
+    q4: "¿Qué viene ahora?",
+    p4: "Los pronósticos prevén que este El Niño alcance su pico hacia diciembre–enero y se debilite a partir de marzo–abril de 2027. Los impactos no terminarán con él. Las lluvias más intensas en la costa de Perú y Ecuador suelen llegar en febrero–abril; las crecidas en la cuenca del Plata pueden durar hasta el otoño; y en Centroamérica la principal preocupación es la próxima siembra (mayo–agosto), cuando reservas de alimentos agotadas y otra mala cosecha podrían agravar la inseguridad alimentaria. Los embalses vaciados durante la estación seca tardarán en recuperarse.",
+    mapOut: "Perspectiva estacional de lluvias", more: "Consulte la situación actual de cada país en el mapa y en las pestañas de pérdidas y respuesta.",
+    srcs: "Fuentes",
+  },
+};
+function exSchematic(nino, X) {
+  const warmX = nino ? 330 : 90, warmW = nino ? 230 : 190, cloudX = nino ? 380 : 120;
+  return `<svg viewBox="0 0 600 230" class="exsvg" role="img" aria-label="${esc(nino ? X.nino : X.normal)}">
+   <rect x="0" y="0" width="600" height="230" fill="#eef5fb"/>
+   <text x="10" y="222" font-size="12" fill="#555">Asia / Australia</text><text x="590" y="222" font-size="12" fill="#555" text-anchor="end">${S.lang === "es" ? "Sudamérica" : "South America"}</text>
+   <rect x="0" y="120" width="600" height="110" fill="#bcd7ee"/>
+   <path d="M${warmX - warmW / 2},120 Q${warmX},${nino ? 160 : 175} ${warmX + warmW / 2},120 Z" fill="#e8743b" opacity=".85"/>
+   ${nino ? "" : `<path d="M470,230 Q520,170 560,120 L600,120 L600,230 Z" fill="#4a90c8"/><text x="545" y="150" font-size="11" fill="#fff" text-anchor="middle">${S.lang === "es" ? "agua fría" : "cold"}</text>`}
+   <rect x="0" y="120" width="12" height="110" fill="#8a7a5a"/><rect x="588" y="80" width="12" height="150" fill="#8a7a5a"/>
+   <g fill="#fff" stroke="#9aa7b4"><ellipse cx="${cloudX}" cy="55" rx="55" ry="22"/><ellipse cx="${cloudX + 40}" cy="45" rx="40" ry="20"/><ellipse cx="${cloudX - 35}" cy="48" rx="30" ry="16"/></g>
+   <g stroke="#3c78b5" stroke-width="2">${[0, 1, 2, 3].map(i => `<line x1="${cloudX - 50 + i * 30}" y1="80" x2="${cloudX - 58 + i * 30}" y2="100"/>`).join("")}</g>
+   <g stroke="#333" stroke-width="2.2" fill="none" marker-end="url(#ah${nino ? 1 : 0})">
+     ${nino ? `<path d="M520,108 L440,108"/><path d="M200,108 L260,108"/>` : `<path d="M560,108 L330,108"/>`}
+   </g>
+   <defs><marker id="ah${nino ? 1 : 0}" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#333"/></marker></defs>
+   <text x="${nino ? 480 : 445}" y="102" font-size="11" fill="#333" text-anchor="middle">${nino ? (S.lang === "es" ? "alisios débiles" : "weak trade winds") : (S.lang === "es" ? "vientos alisios" : "trade winds")}</text>
+   <text x="${warmX}" y="140" font-size="11" fill="#5a2000" text-anchor="middle">${S.lang === "es" ? "agua cálida" : "warm water"}</text>
+  </svg>`;
+}
+function exBars(peaks, cur, title) {
+  const ys = Object.keys(peaks).sort(), max = 3, W = 560, H = 190, bw = W / ys.length;
+  return `<figure class="exfig"><figcaption>${esc(title)}</figcaption><svg viewBox="0 0 ${W} ${H + 34}" class="exsvg">
+   ${[1, 1.5, 2, 2.5].map(v => `<line x1="0" x2="${W}" y1="${H - v / max * H}" y2="${H - v / max * H}" stroke="${v === 1.5 || v === 2 ? "#c9a" : "#ddd"}" stroke-dasharray="3 3"/><text x="${W - 2}" y="${H - v / max * H - 3}" font-size="10" fill="#888" text-anchor="end">+${v}</text>`).join("")}
+   ${ys.map((y, i) => { const v = peaks[y], h = v / max * H, me = y === cur; return `<rect x="${i * bw + bw * .18}" y="${H - h}" width="${bw * .64}" height="${h}" fill="${me ? "#c0392b" : "#e8a27b"}"/><text x="${i * bw + bw / 2}" y="${H - h - 4}" font-size="11" text-anchor="middle" font-weight="${me ? 700 : 400}">${v.toFixed(1)}</text><text x="${i * bw + bw / 2}" y="${H + 15}" font-size="11" text-anchor="middle" font-weight="${me ? 700 : 400}">${y}${me ? "–27" : "–" + String(+y + 1).slice(2)}</text>`; }).join("")}
+   <text x="2" y="${H + 30}" font-size="10" fill="#888">${S.lang === "es" ? "+1,5 = fuerte · +2,0 = muy fuerte" : "+1.5 = strong · +2.0 = very strong"}</text></svg></figure>`;
+}
+function renderExplainer() {
+  const X = EX[S.lang] || EX.en, e = S.site.enso || {}, w = (e.weekly || []).slice(-1)[0] || {}, g = S.site.grids || {}, L_ = g.layers || {};
+  const oniCur = (e.oni_last || []).slice(-1)[0], rain0 = (L_.rain?.seasons || [])[0];
+  const f = v => (v > 0 ? "+" : "") + (S.lang === "es" ? v.toFixed(1).replace(".", ",") : v.toFixed(1));
+  (S.exMaps || []).forEach(m => m.remove()); S.exMaps = [];
+  $("#explain").innerHTML = `<article class="ex">
+   <h2>${esc(X.title)}</h2><p class="lead">${esc(X.lead)}</p>
+   <h3>${esc(X.q1)}</h3><p>${esc(X.p1)}</p>
+   <div class="grid2"><figure class="exfig"><figcaption>${esc(X.normal)}</figcaption>${exSchematic(false, X)}<p class="small">${esc(X.sNormal)}</p></figure>
+   <figure class="exfig"><figcaption>${esc(X.nino)}</figcaption>${exSchematic(true, X)}<p class="small">${esc(X.sNino)}</p></figure></div>
+   <p>${esc(X.p1b)}</p>
+   <h3>${esc(X.q2)}</h3><p>${esc(X.p2)}</p>
+   ${w.week ? `<div class="kpis exk"><div class="kpi"><b>${f(w.nino34)} °C</b><span>Niño 3.4</span></div><div class="kpi"><b>${f(w.nino3)} °C</b><span>Niño 3</span></div><div class="kpi"><b>${f(w.nino12)} °C</b><span>Niño 1+2 (${S.lang === "es" ? "costa de Perú y Ecuador" : "off Peru and Ecuador"})</span></div>${oniCur ? `<div class="kpi"><b>${f(oniCur.anom)} °C</b><span>ONI ${oniCur.season} ${oniCur.year}</span></div>` : ""}</div><p class="small">${esc(X.now)}, ${esc(X.wk)} ${esc(w.week)}. <a href="https://www.cpc.ncep.noaa.gov/data/indices/wksst9120.for" target="_blank">NOAA CPC</a></p>` : ""}
+   <div class="grid2">${e.oni_peaks ? exBars(e.oni_peaks, "2026", X.cOni) : ""}${e.roni_peaks ? exBars(e.roni_peaks, "2026", X.cRoni) : ""}</div>
+   <p class="small">${S.lang === "es" ? "Valores de 2026 provisionales (último trimestre disponible)." : "2026 values are provisional (latest available season)."} <a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/ensostuff/ONI_v5.php" target="_blank">NOAA CPC ONI</a> · <a href="https://www.cpc.ncep.noaa.gov/data/indices/RONI.ascii.txt" target="_blank">RONI</a></p>
+   <p>${esc(X.p2b)}</p>
+   <figure class="exfig"><figcaption>${esc(X.mapSst)}</figcaption><div id="exmap-sst" class="exmap"></div><p class="small">${src(L_.sst?.source, L_.sst?.url)}</p></figure>
+   <h3>${esc(X.q3)}</h3><p>${esc(X.p3)}</p><ul class="exl">${X.b3.map(b => `<li>${b}</li>`).join("")}</ul>
+   <figure class="exfig"><figcaption>${esc(X.mapZones)}</figcaption><div id="exmap-zones" class="exmap tall"></div>
+    <div class="exleg"><span><i style="background:#1f6fb2"></i>${esc(X.wet)}</span><span><i style="background:#b5651d"></i>${esc(X.dry)}</span><span><i style="background:#c0392b"></i>${esc(X.sea)}</span></div>
+    <p class="small">${S.lang === "es" ? "Simplificado a partir de" : "Simplified from"} <a href="https://www.climate.gov/news-features/featured-images/global-impacts-el-ni%C3%B1o-and-la-ni%C3%B1a" target="_blank">NOAA Climate.gov</a>, <a href="https://iri.columbia.edu/our-expertise/climate/enso/enso-essentials/" target="_blank">IRI Columbia</a> ${S.lang === "es" ? "y" : "and"} <a href="https://www.cepal.org/" target="_blank">CEPAL</a>. ${S.lang === "es" ? "Toque una zona para ver detalles." : "Tap a zone for details."}</p></figure>
+   <p>${esc(X.p3b)}</p>
+   <h3>${esc(X.q4)}</h3><p>${esc(X.p4)}</p>
+   ${rain0 ? `<figure class="exfig"><figcaption>${esc(X.mapOut)}: ${esc(S.lang === "es" ? rain0.label_es || rain0.label : rain0.label)}</figcaption><div id="exmap-rain" class="exmap"></div><div class="exleg"><span><i style="background:#8c510a"></i>${S.lang === "es" ? "más seco de lo normal" : "drier than normal"}</span><span><i style="background:#01665e"></i>${S.lang === "es" ? "más lluvioso de lo normal" : "wetter than normal"}</span></div><p class="small">${src(L_.rain?.source, L_.rain?.url)}</p></figure>` : ""}
+   <p><a href="#" data-go="map" data-go-iso="">${esc(X.more)}</a></p>
+   <h3>${esc(X.srcs)}</h3><p class="small"><a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml" target="_blank">NOAA CPC ENSO discussion</a> · <a href="https://www.climate.gov/enso" target="_blank">NOAA Climate.gov ENSO blog</a> · <a href="https://iri.columbia.edu/our-expertise/climate/forecasts/enso/current/" target="_blank">IRI ENSO forecast</a> · <a href="https://wmo.int/topics/el-nino-la-nina" target="_blank">WMO</a> · <a href="https://www.cepal.org/" target="_blank">CEPAL/ECLAC</a></p>
+  </article>`;
+  bindIsoLinks($("#explain"));
+  const mk = (id, center, z) => { const el = document.getElementById(id); if (!el) return null; const m = L.map(el, { scrollWheelZoom: false, attributionControl: true, zoomSnap: .25 }).setView(center, z); L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", { attribution: "Basemap © Esri", maxZoom: 8 }).addTo(m); S.exMaps.push(m); return m; };
+  const small = window.innerWidth < 700;
+  const ms = mk("exmap-sst", [-5, -95], small ? 1.75 : 2.5);
+  if (ms && L_.sst?.file && g.bounds) L.imageOverlay("data/grids/" + L_.sst.file + "?v=" + encodeURIComponent(g.updated), g.bounds, { opacity: .85 }).addTo(ms);
+  const mz = mk("exmap-zones", [-8, -72], small ? 2 : 2.75);
+  if (mz) EXZONES.forEach(zn => L.polygon(zn.pts, { color: zn.c, weight: 1.5, fillColor: zn.c, fillOpacity: zn.k === "sea" ? .35 : .3, smoothFactor: 2 }).bindPopup(esc(zn[S.lang] || zn.en)).bindTooltip(esc(zn[S.lang] || zn.en), { sticky: true }).addTo(mz));
+  const mr = mk("exmap-rain", [-8, -72], small ? 2 : 2.75);
+  if (mr && rain0 && g.bounds) L.imageOverlay("data/grids/" + rain0.file + "?v=" + encodeURIComponent(g.updated), g.bounds, { opacity: .8 }).addTo(mr);
+  setTimeout(() => S.exMaps.forEach(m => m.invalidateSize()), 60);
 }

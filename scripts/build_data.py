@@ -126,6 +126,60 @@ def key_figures(c):
 focus = load(R("hazard_focus.json")).get("countries", {}) if os.path.exists(R("hazard_focus.json")) else {}
 policy = load(R("policy.json")) if os.path.exists(R("policy.json")) else {}
 flood_idx = load(D("floods", "index.json")) if os.path.exists(D("floods", "index.json")) else {}
+drought = load(D("drought", "index.json")) if os.path.exists(D("drought", "index.json")) else {}
+
+# ---------------- World Bank response options, generated from instruments, readiness and the portfolio (curated ones come first)
+import re as _re
+_has = lambda v: bool(v) and not _re.match(r"^(none|no|n/a|—|-|tbc)\b", str(v).strip(), _re.I)
+_num = lambda v: None if not _has(v) else _re.search(r"(?<![A-Za-z])(\d[\d,.]*)(?!\d)(?! ?[A-Z]\d)", _re.sub(r"\(.*?\)", "", str(v)))
+_has = lambda v: bool(v) and not _re.match(r"^(none|no|n/a|—|-|tbc)\b", str(v).strip(), _re.I)
+GTM_PENDING = _re.compile(r"pending Congress", _re.I)
+PURL = "https://projects.worldbank.org/en/projects-operations/project-detail/"
+
+
+def auto_options(iso3, c, fin_i, ready, projects, focus):
+    out = []
+    f = fin_i or {}
+    declared = bool(c.get("declarations"))
+    cat, rro = str(f.get("wb_catddo") or ""), str(f.get("wb_rro") or "")
+    catp = next((p for p in projects if p.get("catddo")), None)
+    cat_np = _re.sub(r"\(.*?\)", "", cat)
+    pend = bool(_re.search(r"pending|preparation", cat_np, _re.I)) or (cat.strip().lower().startswith("in preparation"))
+    if GTM_PENDING.search(cat): pend = True
+    if _num(cat) and not pend:
+        out.append({"kind": "contingent", "title": f"Cat DDO available: US${_num(cat).group(1)}m",
+                    "text": f"{cat}. " + ("An emergency declaration is in place, which is the usual drawdown trigger: the priority is confirming the request and the eligible expenditure." if declared else "No national emergency declaration is recorded yet; a declaration (or the agreed trigger) is needed before drawdown.") + " Confirm the undrawn balance with the country team.",
+                    "url": PURL + catp["id"] if catp else None})
+    elif pend:
+        out.append({"kind": "contingent", "title": "Cat DDO not yet available", "text": f"{cat}. Until it is effective there is no World Bank contingent money to draw; accelerating approval or effectiveness is the main lever.", "url": PURL + catp["id"] if catp else None})
+    if _re.match(r"\s*yes", rro, _re.I):
+        out.append({"kind": "contingent", "title": "Rapid Response Option signed", "text": f"RRO: {rro}. It lets the government redirect undisbursed balances of the existing portfolio to the emergency quickly." + ("" if "not yet effective" not in rro else " It still needs to become effective.")})
+    if not out:
+        other = [x for x in [_has(f.get("idb_ccf")) and "IDB " + f["idb_ccf"], _has(f.get("caf")) and not str(f["caf"]).startswith("Member") and "CAF " + f["caf"], _has(f.get("ccrif")) and "CCRIF " + f["ccrif"]] if x]
+        out.append({"kind": "contingent", "title": "No World Bank contingent financing in place",
+                    "text": "There is no Cat DDO or signed Rapid Response Option." + (" Pre-arranged lines with other partners: " + "; ".join(other) + "." if other else " No other pre-arranged line was identified.")})
+    ipf = [p for p in projects if not p.get("catddo") and not _re.search(r"development policy|DPL|DPF|DPC|DDO|budget support", p["name"], _re.I)]
+    if ipf:
+        cand = sorted(ipf, key=lambda p: (not p.get("drm"), -(p.get("usd") or 0)))[:3]
+        out.append({"kind": "cerc", "title": "Check investment projects for emergency components (CERC)",
+                    "text": f"{len(ipf)} active investment projects. Those with a Contingent Emergency Response Component can be activated after a declaration" + (" (one is in place)" if declared else "") + ". Candidates to check first: " + "; ".join(f"{p['name']} ({p['id']}, US${round((p.get('usd') or 0)/1e6)}m)" for p in cand) + ". The projects database does not flag CERCs; check the project documents."})
+    sp = (ready or {}).get("sp")
+    spp = [p for p in projects if p.get("sp")]
+    if sp:
+        txt = {"Strong": "Social protection systems are rated strong: pre-agreed top-ups through existing cash transfers can reach affected households within weeks.",
+               "Adequate": "Social protection is rated adequate: top-ups for registered households in affected areas are feasible; newly affected households may need temporary enrolment.",
+               "Weak": "Social protection is rated weak: cash support will be slow; consider partners' channels (WFP, NGOs) and readiness investment.",
+               "Absent": "No usable social protection delivery system was identified."}.get(sp, f"Social protection readiness: {sp}.")
+        if spp:
+            txt += " Projects with social protection: " + "; ".join(f"{p['name']} ({p['id']})" for p in spp[:3]) + "."
+        out.append({"kind": "sp", "title": "Reach households through social protection", "text": txt, "url": PURL + spp[0]["id"] if spp else None})
+    if "drought" in focus or "food" in focus:
+        ag = [p for p in projects if not p.get("catddo") and not _re.search(r"development policy|DPL|DPF|DPC", p["name"], _re.I) and any(s in (p.get("sectors") or []) for s in ("Agriculture, Fishing and Forestry", "Agriculture", "Water"))]
+        if ag:
+            out.append({"kind": "project", "title": "Agriculture and water projects that could support a drought response",
+                        "text": "; ".join(f"{p['name']} ({p['id']}, US${round((p.get('usd') or 0)/1e6)}m)" for p in ag[:4]) + ". Options include restructuring towards seeds and inputs before planting, water trucking or emergency water supply.", "url": PURL + ag[0]["id"]})
+    return out
+
 
 # ---------------- per-country records
 countries = {}
@@ -141,8 +195,10 @@ for f in geo["features"]:
         "readiness": fin.get("readiness", {}).get(iso3), "fin_events": [e for e in fin.get("events", []) if e["iso3"] == iso3],
         "expected": exp.get("countries", {}).get(iso3), "wb_projects": wbp.get(iso3, []),
         "policy": policy.get(iso3),
+        "response_options": (c.get("response_options") or []) + ([] if c.get("response_options") else auto_options(iso3, c, fin.get("instruments", {}).get(iso3), fin.get("readiness", {}).get(iso3), wbp.get(iso3, []), (focus.get(iso3) or {}).get("focus", []))) if (fin.get("instruments", {}).get(iso3) or wbp.get(iso3)) else [],
+        "response_options_auto": not c.get("response_options"),
         "kf": key_figures(c),
-        "focus": (focus.get(iso3) or {}).get("focus", []), "floods": flood_idx.get(iso3),
+        "focus": (focus.get(iso3) or {}).get("focus", []), "floods": flood_idx.get(iso3), "drought": (drought.get("countries") or {}).get(iso3),
         "n_news": len(items), "n_news_elnino": sum(1 for i in items if i["elnino"]),
         "n_events_active": sum(1 for e in ev if e.get("ongoing")),
     }
@@ -168,7 +224,7 @@ site = {
     "enso": {k: enso.get(k) for k in ("cpc", "updated")} | {
         "weekly": (enso.get("weekly") or [])[-60:], "oni_last": (enso.get("oni") or [])[-12:], "roni_last": (enso.get("roni") or [])[-24:],
         "roni_peaks": enso.get("roni_peaks"), "oni_peaks": enso.get("oni_peaks")},
-    "grids": grids, "countries": countries, "events": events,
+    "grids": grids, "drought_meta": {k: v for k, v in drought.items() if k != "countries"}, "countries": countries, "events": events,
     "expected": {k: v for k, v in exp.items() if k != "countries"},
     "financing_note": fin.get("_note"), "rapid": rapid(),
     "assessments": load(R("assessments.json")).get("items", []) if os.path.exists(R("assessments.json")) else [],
