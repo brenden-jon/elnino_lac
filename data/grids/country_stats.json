@@ -1,179 +1,47 @@
 {
- "CHL": {
-  "sst_max": 4.7,
-  "sst_mean": 1.9
- },
- "BOL": {
-  "sst_max": 4.1,
-  "sst_mean": 3.6
- },
- "PER": {
-  "sst_max": 7.2,
-  "sst_mean": 5.4
- },
- "ARG": {
-  "sst_max": 6.9,
-  "sst_mean": 1.7
- },
- "SUR": {
-  "sst_max": 1.6,
-  "sst_mean": 0.8
- },
- "GUY": {
-  "sst_max": 1.6,
-  "sst_mean": 1.0
- },
- "CRI": {
-  "sst_max": 3.7,
-  "sst_mean": 2.7
- },
- "NIC": {
-  "sst_max": 3.6,
-  "sst_mean": 2.0
- },
- "MAF": {
-  "sst_max": 1.8,
-  "sst_mean": 1.5
- },
- "SXM": {
-  "sst_max": 1.8,
-  "sst_mean": 1.5
- },
- "BRA": {
-  "sst_max": 4.2,
-  "sst_mean": 1.6
- },
- "URY": {
-  "sst_max": 6.9,
-  "sst_mean": 2.4
- },
- "HTI": {
-  "sst_max": 2.2,
-  "sst_mean": 1.5
- },
- "DOM": {
-  "sst_max": 2.2,
-  "sst_mean": 1.6
- },
- "SLV": {
-  "sst_max": 3.1,
-  "sst_mean": 2.0
- },
- "GTM": {
-  "sst_max": 2.8,
-  "sst_mean": 1.8
- },
- "CUB": {
-  "sst_max": 2.8,
-  "sst_mean": 1.3
- },
- "HND": {
-  "sst_max": 3.1,
-  "sst_mean": 1.6
- },
- "ECU": {
-  "sst_max": 7.2,
-  "sst_mean": 5.0
- },
- "COL": {
-  "sst_max": 3.4,
-  "sst_mean": 1.7
- },
+ "CHL": {},
+ "BOL": {},
+ "PER": {},
+ "ARG": {},
+ "SUR": {},
+ "GUY": {},
+ "CRI": {},
+ "NIC": {},
+ "MAF": {},
+ "SXM": {},
+ "BRA": {},
+ "URY": {},
+ "HTI": {},
+ "DOM": {},
+ "SLV": {},
+ "GTM": {},
+ "CUB": {},
+ "HND": {},
+ "ECU": {},
+ "COL": {},
  "PRY": {},
- "MEX": {
-  "sst_max": 5.2,
-  "sst_mean": 2.0
- },
- "BLZ": {
-  "sst_max": 1.8,
-  "sst_mean": 1.5
- },
- "PAN": {
-  "sst_max": 3.6,
-  "sst_mean": 1.9
- },
- "VEN": {
-  "sst_max": 1.9,
-  "sst_mean": 1.2
- },
- "CUW": {
-  "sst_max": 1.9,
-  "sst_mean": 1.0
- },
- "ABW": {
-  "sst_max": 1.9,
-  "sst_mean": 1.0
- },
- "BHS": {
-  "sst_max": 2.8,
-  "sst_mean": 1.5
- },
- "TCA": {
-  "sst_max": 2.0,
-  "sst_mean": 1.6
- },
- "TTO": {
-  "sst_max": 1.8,
-  "sst_mean": 1.3
- },
- "GRD": {
-  "sst_max": 1.8,
-  "sst_mean": 1.4
- },
- "VCT": {
-  "sst_max": 1.7,
-  "sst_mean": 1.4
- },
- "BRB": {
-  "sst_max": 1.6,
-  "sst_mean": 1.4
- },
- "LCA": {
-  "sst_max": 1.6,
-  "sst_mean": 1.5
- },
- "DMA": {
-  "sst_max": 1.6,
-  "sst_mean": 1.4
- },
- "MSR": {
-  "sst_max": 1.6,
-  "sst_mean": 1.5
- },
- "ATG": {
-  "sst_max": 1.6,
-  "sst_mean": 1.5
- },
- "KNA": {
-  "sst_max": 1.6,
-  "sst_mean": 1.5
- },
- "VIR": {
-  "sst_max": 2.0,
-  "sst_mean": 1.6
- },
- "BLM": {
-  "sst_max": 1.8,
-  "sst_mean": 1.5
- },
- "PRI": {
-  "sst_max": 2.1,
-  "sst_mean": 1.6
- },
- "AIA": {
-  "sst_max": 1.9,
-  "sst_mean": 1.6
- },
- "VGB": {
-  "sst_max": 2.0,
-  "sst_mean": 1.6
- },
- "JAM": {
-  "sst_max": 1.6,
-  "sst_mean": 1.3
- },
- "CYM": {
-  "sst_max": 1.7,
-  "sst_mean": 1.3
- }
+ "MEX": {},
+ "BLZ": {},
+ "PAN": {},
+ "VEN": {},
+ "CUW": {},
+ "ABW": {},
+ "BHS": {},
+ "TCA": {},
+ "TTO": {},
+ "GRD": {},
+ "VCT": {},
+ "BRB": {},
+ "LCA": {},
+ "DMA": {},
+ "MSR": {},
+ "ATG": {},
+ "KNA": {},
+ "VIR": {},
+ "BLM": {},
+ "PRI": {},
+ "AIA": {},
+ "VGB": {},
+ "JAM": {},
+ "CYM": {}
 }
