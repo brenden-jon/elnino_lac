@@ -1,9 +1,9 @@
 {
  "_note": "Curated country records. Every figure needs a source URL. status: emergency (formal El Niño-related emergency or disaster declaration in force) | impacts (impacts reported, no national declaration found) | watch (outlook only). Edit, then run scripts/build_data.py. Dates are publication or cut-off dates.",
- "_as_of": "2026-12-25",
+ "_as_of": "2026-12-29",
  "ECU": {
   "status": "emergency",
-  "headline": "Coastal floods months ahead of the usual season: 88 dead and more than 350,000 people affected, with a national emergency declared on 13 December.",
+  "headline": "Coastal floods months ahead of the usual season: 108 dead and more than 380,000 people affected, with a national emergency declared on 13 December.",
   "pattern": "Very wet coast (Litoral) from October, usually peaking January–April; warm sea and high swell; at the same time a hydropower shortfall in the Amazon-side basins.",
   "declarations": [
    {
@@ -20,6 +20,25 @@
    }
   ],
   "impacts": [
+   {
+    "date": "2026-12-27",
+    "hazard": "flood",
+    "place": "National (cut-off 27 Dec)",
+    "lat": -1.0,
+    "lon": -80.3,
+    "text": "108 deaths, 91 injured and 2 missing; 380,408 people affected, 189,183 of them damnificados; 94,735 homes affected and 378 destroyed; about 105 km of roads affected; 87 bridges damaged and 23 destroyed.",
+    "figures": {
+     "deaths": 108,
+     "affected": 380408,
+     "damnificados": 189183,
+     "homes_affected": 94735,
+     "homes_destroyed": 378,
+     "bridges": 110,
+     "road_km": 105
+    },
+    "source": "SNGR via El Comercio (EC), 28 Dec 2026",
+    "url": "https://www.elcomercio.com/actualidad/ecuador/lluvias-ecuador-fallecidos-manabi-esmeraldas/"
+   },
    {
     "date": "2026-12-22",
     "hazard": "flood",
@@ -128,6 +147,20 @@
   ],
   "impacts": [
    {
+    "date": "2026-12-28",
+    "hazard": "flood",
+    "place": "Piura",
+    "lat": -4.9,
+    "lon": -80.2,
+    "text": "Deaths in Piura rise to seven; the Chipillico river destroyed part of a road in Sapillica. INDECI's regional office counts more than 40,000 people affected or damnificados in the region.",
+    "figures": {
+     "deaths": 7,
+     "affected": 40000
+    },
+    "source": "Gestión, 28 Dec 2026; Norte Sostenible (INDECI Piura), 23 Dec 2026",
+    "url": "https://gestion.pe/peru/lluvias-en-piura-dejan-siete-fallecidos-y-destruyen-vias-de-comunicacion-noticia/"
+   },
+   {
     "date": "2026-10-16",
     "hazard": "fisheries",
     "place": "North–centre anchoveta fishery (Chimbote)",
@@ -215,7 +248,7 @@
  },
  "PRY": {
   "status": "emergency",
-  "headline": "The Paraguay River has passed its 1983 record in Asunción (9.09 m on 26 Dec, still rising). 28 dead, 45,610 families affected and more than 50,000 people evacuated, with 16 of 17 departments hit. A 120-day climate-catastrophe decree is in force.",
+  "headline": "The Paraguay River is at a record 9.23 m in Asunción (28 Dec), above the 1983 mark, with the peak expected in early January. 28 dead, 45,610 families affected and more than 50,000 people evacuated, with 16 of 17 departments hit. A 120-day climate-catastrophe decree is in force.",
   "pattern": "Wetter than normal; Paraguay and Paraná rivers in high flow; Itaipú/Yacyretá hydropower gain.",
   "declarations": [
    {
@@ -238,6 +271,16 @@
    }
   ],
   "impacts": [
+   {
+    "date": "2026-12-28",
+    "hazard": "flood",
+    "place": "Asunción",
+    "lat": -25.28,
+    "lon": -57.64,
+    "text": "The river reached 9.20 m in Asunción on 27 Dec and 9.23 m on 28 Dec (ANNP), both above the 1983 record of 9.01 m; it held steady through the afternoon of the 28th. 10.49 m at Alberdi. The meteorology service expects the peak in early January and high water until July 2027.",
+    "source": "ABC Color, 28 Dec 2026; AP via Mongabay, 28 Dec 2026",
+    "url": "https://www.abc.com.py/nacionales/2026/12/28/rio-paraguay-se-estaciona-y-mantiene-su-nivel-en-asuncion-desde-la-manana/"
+   },
    {
     "date": "2026-12-27",
     "hazard": "flood",
@@ -405,20 +448,26 @@
   "indicators": [
    {
     "label": "Paraguay River at Asunción",
-    "value": "9.09 m",
-    "note": "Above the 1983 record (9.01 m) and still rising; see the gauge table for all stations.",
-    "date": "2026-12-26",
-    "source": "DMH Paraguay",
-    "url": "https://www.meteorologia.gov.py/nivel-rio/indexconvencional.php",
+    "value": "9.23 m",
+    "note": "A new record, 22 cm above 1983 (9.01 m); steady on the afternoon of 28 Dec. Peak expected in early January; see the gauge table for all stations.",
+    "date": "2026-12-28",
+    "source": "ANNP via ABC Color",
+    "url": "https://www.abc.com.py/nacionales/2026/12/28/rio-paraguay-se-estaciona-y-mantiene-su-nivel-en-asuncion-desde-la-manana/",
     "state": "bad"
    }
   ]
  },
  "BOL": {
   "status": "emergency",
-  "headline": "Drought in the Altiplano, and now deadly floods in northern La Paz: 6–8 dead, about 910 families affected and miners trapped in a flooded gold mine.",
+  "headline": "Drought in the Altiplano, and now deadly floods in northern La Paz: 9 dead, more than 2,000 families affected and a departmental state of disaster since 26 December.",
   "pattern": "Highland and Altiplano drought; floods possible in the eastern lowlands.",
   "declarations": [
+   {
+    "date": "2026-12-26",
+    "title": "La Paz department: departmental state of disaster for floods and river overflows in the north (governor's decree)",
+    "source": "El Deber, 27 Dec 2026",
+    "url": "https://eldeber.com.bo/pais/paz-declara-estado-desastre-hay-9-muertos-nino-esta-desaparecido_1798342062"
+   },
    {
     "date": "2026-10-31",
     "title": "DS 5759: national emergency for drought and El Niño 2026–27 risks",
@@ -427,6 +476,20 @@
    }
   ],
   "impacts": [
+   {
+    "date": "2026-12-27",
+    "hazard": "flood",
+    "place": "North La Paz (seven municipalities)",
+    "lat": -15.6,
+    "lon": -68.0,
+    "text": "Nine dead and people still missing, including a three-year-old boy; more than 2,000 families affected in Inquisivi, Mapiri, Tipuani, Guanay, La Asunta, Sorata and Irupana. The department declared a state of disaster.",
+    "figures": {
+     "deaths": 9,
+     "families_affected": 2000
+    },
+    "source": "El Deber, 27 Dec 2026",
+    "url": "https://eldeber.com.bo/pais/paz-declara-estado-desastre-hay-9-muertos-nino-esta-desaparecido_1798342062"
+   },
    {
     "date": "2026-12-03",
     "hazard": "drought",
@@ -484,10 +547,23 @@
  },
  "ARG": {
   "status": "impacts",
-  "headline": "Paraguay and Paraná floods in the north-east: about 10,000 people evacuated across six provinces, with federal transfers of nearly ARS 20 billion.",
+  "headline": "Record Paraguay River floods in the north-east: more than 10,000 people displaced across the Litoral, a record 9.32 m at Clorinda, and federal transfers of nearly ARS 20 billion.",
   "pattern": "Wetter Pampas and Litoral (normally a gain for soy and maize), with flood risk along the Paraná and Paraguay rivers.",
   "declarations": [],
   "impacts": [
+   {
+    "date": "2026-12-26",
+    "hazard": "flood",
+    "place": "Clorinda (Formosa)",
+    "lat": -25.29,
+    "lon": -57.72,
+    "text": "The Paraguay River set a record of 9.32 m at Clorinda (Prefectura Naval), above May 1983; 1,233 families evacuated in Clorinda, not counting self-evacuees. More than 10,000 people displaced across the Litoral; Chaco 2,839 displaced and Corrientes more than 1,000 evacuated.",
+    "figures": {
+     "evacuated": 10000
+    },
+    "source": "El Litoral, 26 Dec 2026",
+    "url": "https://www.ellitoral.com/nacionales/clorinda-rioparaguay-formosa-inundaciones-evacuados-chaco-elnino-litoral_0_uJ1MMcbUsX.html"
+   },
    {
     "date": "2026-12-24",
     "hazard": "flood",
@@ -538,11 +614,11 @@
   "indicators": [
    {
     "label": "Paraguay River at Formosa",
-    "value": "9.64 m",
-    "note": "1.34 m above the evacuation level; more than 2,000 families spent Christmas evacuated in Formosa.",
-    "date": "2026-12-24",
-    "source": "Ámbito",
-    "url": "https://www.ambito.com/informacion-general/formosa-enfrenta-una-inundacion-historica-el-rio-paraguay-bate-records-y-miles-familias-pasaran-la-navidad-evacuadas-el-nino-n6359467",
+    "value": "9.98 m",
+    "note": "Up from 9.64 m on 24 Dec, well above the 8.30 m evacuation level; upstream, Clorinda set a record 9.32 m.",
+    "date": "2026-12-26",
+    "source": "Prefectura Naval via El Litoral",
+    "url": "https://www.ellitoral.com/nacionales/clorinda-rioparaguay-formosa-inundaciones-evacuados-chaco-elnino-litoral_0_uJ1MMcbUsX.html",
     "state": "bad"
    },
    {
@@ -597,6 +673,19 @@
    }
   ],
   "impacts": [
+   {
+    "date": "2026-12-02",
+    "hazard": "drought",
+    "place": "Amazonas",
+    "lat": -4.5,
+    "lon": -63.0,
+    "text": "Federal recognition of drought emergency extended to 57 Amazonas municipalities (Diário Oficial da União, 2 Dec); at least 170,200 families affected by 30 Nov.",
+    "figures": {
+     "families_affected": 170200
+    },
+    "source": "Agência Brasil, 3 Dec 2026",
+    "url": "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-12/amazonas-tem57-municipios-com-situacao-de-emergencia-decretada"
+   },
    {
     "date": "2026-12-20",
     "hazard": "drought",
@@ -812,8 +901,14 @@
   "pattern": "Dry Corridor drought; El Cajón hydropower not filling; food insecurity peaking March–August 2027.",
   "declarations": [
    {
+    "date": "2026-12-21",
+    "title": "PCM-022-2026: drought emergency in about 75 municipalities extended to 30 June 2027",
+    "source": "Infobae, 22 Dec 2026; TNH, 26 Dec 2026",
+    "url": "https://www.infobae.com/honduras/2026/12/22/honduras-extiende-hasta-junio-de-2027-la-emergencia-por-sequia-que-afecta-a-unos-75-municipios/"
+   },
+   {
     "date": "2026-08-20",
-    "title": "PCM-016-2026: emergency in 75 municipalities for drought, 120 days (citing El Niño) — check whether it has been extended",
+    "title": "PCM-016-2026: emergency in 75 municipalities for drought, 120 days (citing El Niño)",
     "source": "La Gaceta via Tu Nota; IFRC DREF MDRHN028",
     "url": ""
    }
@@ -881,10 +976,23 @@
  },
  "GTM": {
   "status": "impacts",
-  "headline": "3.2 million people in acute food insecurity (IPC 3+) to February 2027; CONRED counts 779,063 families and 323,754 ha of crops affected by drought.",
+  "headline": "3.2 million people in acute food insecurity (IPC 3+) to February 2027; the agriculture ministry counts 901,392 families and 361,664 ha affected by drought.",
   "pattern": "Dry Corridor drought; maize and bean losses; coffee yield drop; food insecurity peaking in 2027.",
   "declarations": [],
   "impacts": [
+   {
+    "date": "2026-12-08",
+    "hazard": "food",
+    "place": "National",
+    "lat": 15.0,
+    "lon": -90.3,
+    "text": "The agriculture ministry (MAGA) reports 901,392 families and 361,664 ha affected by the prolonged drought; 53 confirmed deaths from acute malnutrition up to epidemiological week 47.",
+    "figures": {
+     "families_affected": 901392
+    },
+    "source": "Infobae, 8 Dec 2026 (MAGA report 15 to Congress)",
+    "url": "https://www.infobae.com/guatemala/2026/12/08/guatemala-cierra-el-ano-con-901392-familias-afectadas-por-la-sequia-asi-avanza-la-entrega-de-alimentos/"
+   },
    {
     "date": "2026-11-27",
     "hazard": "food",

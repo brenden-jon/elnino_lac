@@ -68,7 +68,8 @@ def cells_by_country(lats, lons, buffer_deg=0.0):
     pts = gpd.GeoDataFrame(geometry=[Point(x, y) for x, y in zip(LO.ravel(), LA.ravel())], crs=COUNTRIES.crs)
     j = gpd.sjoin(pts, COUNTRIES[["iso3", "geometry"]], how="left", predicate="within")
     j = j[~j.index.duplicated()]
-    return j["iso3"].fillna("").values.reshape(LO.shape)
+    # plain numpy strings: pandas 3 returns an extension array from .values, which breaks 2-D comparisons
+    return np.array([x if isinstance(x, str) else "" for x in j["iso3"].tolist()], dtype=object).reshape(LO.shape)
 
 
 
