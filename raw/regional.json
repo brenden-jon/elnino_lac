@@ -1,16 +1,16 @@
 {
- "as_of": "2026-12-29",
+ "as_of": "2027-01-02",
  "headline": "A very strong El Niño near its peak. Losses are concentrated in coastal Ecuador and northern Peru, Peru's fisheries, the Paraguay–Paraná river system, the Central American Dry Corridor and the Amazon.",
  "key_points": [
   {
    "iso3": "ECU",
-   "text": "Ecuador: 108 dead and more than 380,000 people affected by coastal floods that arrived months early; national emergency declared on 13 December.",
-   "url": "https://www.elcomercio.com/actualidad/ecuador/lluvias-ecuador-fallecidos-manabi-esmeraldas/"
+   "text": "Ecuador: 116 dead and more than 400,000 people affected by coastal floods that arrived months early; national emergency declared on 13 December.",
+   "url": "https://www.infobae.com/america/agencias/2027/01/02/asciende-a-116-el-numero-de-personas-fallecidos-por-el-fenomeno-de-el-nino-en-ecuador/"
   },
   {
    "iso3": "PRY",
-   "text": "Paraguay: the Paraguay River is at a record 9.23 m in Asunción (28 Dec), with the peak expected in early January; 28 dead, 45,610 families affected and more than 50,000 evacuated. Downstream in Argentina, more than 10,000 people are displaced and Clorinda set a record of 9.32 m.",
-   "url": "https://www.abc.com.py/nacionales/2026/12/28/rio-paraguay-se-estaciona-y-mantiene-su-nivel-en-asuncion-desde-la-manana/"
+   "text": "Paraguay: the river keeps setting records in Asunción (9.44 m on 2 Jan) and is still rising; 28 dead, 50,898 families affected and more than 54,000 displaced. Downstream in Argentina, 23,245 people are affected across five provinces.",
+   "url": "https://www.abc.com.py/nacionales/2027/01/02/rio-paraguay-amanecio-con-944-metros-en-asuncion-y-sigue-marcando-nuevos-records/"
   },
   {
    "iso3": "PER",
@@ -29,8 +29,8 @@
   },
   {
    "iso3": "COL",
-   "text": "Colombia: reservoirs at 72.2% going into the dry season; voltage reduction since 3 December and a warning of rationing risk in early 2027.",
-   "url": "https://www.infobae.com/colombia/2026/12/24/alertan-sobre-riesgo-de-racionamiento-de-energia-en-colombia-durante-2027-por-el-fenomeno-de-el-nino/"
+   "text": "Colombia: reservoirs down to 70.8% (28 Dec) going into the dry season, thermal generation short of target, and a warning of rationing risk in early 2027.",
+   "url": "https://impactotic.co/micrositios-tic/impacto-eco/embalses-colombia-generacion-termica-nino/"
   },
   {
    "iso3": "BRA",

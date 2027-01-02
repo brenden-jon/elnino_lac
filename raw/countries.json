@@ -3,7 +3,7 @@
  "_as_of": "2026-12-29",
  "ECU": {
   "status": "emergency",
-  "headline": "Coastal floods months ahead of the usual season: 108 dead and more than 380,000 people affected, with a national emergency declared on 13 December.",
+  "headline": "Coastal floods months ahead of the usual season: 116 dead and more than 400,000 people affected, with a national emergency declared on 13 December.",
   "pattern": "Very wet coast (Litoral) from October, usually peaking January–April; warm sea and high swell; at the same time a hydropower shortfall in the Amazon-side basins.",
   "declarations": [
    {
@@ -20,6 +20,25 @@
    }
   ],
   "impacts": [
+   {
+    "date": "2027-01-01",
+    "hazard": "flood",
+    "place": "National (SNGR, 1 Jan)",
+    "lat": -0.95,
+    "lon": -80.2,
+    "text": "116 deaths (Manabí 34, Esmeraldas 24, Guayas 15, Los Ríos 8), 93 injured and 2 missing; 404,713 people affected, 207,411 of them damnificados; 103,737 homes affected and 570 destroyed; 88 bridges damaged and 25 destroyed; 2,933 people in 49 shelters.",
+    "figures": {
+     "deaths": 116,
+     "affected": 404713,
+     "damnificados": 207411,
+     "homes_affected": 103737,
+     "homes_destroyed": 570,
+     "bridges": 113,
+     "road_km": 115
+    },
+    "source": "SNGR via EFE/Infobae, 1 Jan 2027",
+    "url": "https://www.infobae.com/america/agencias/2027/01/02/asciende-a-116-el-numero-de-personas-fallecidos-por-el-fenomeno-de-el-nino-en-ecuador/"
+   },
    {
     "date": "2026-12-27",
     "hazard": "flood",
@@ -248,7 +267,7 @@
  },
  "PRY": {
   "status": "emergency",
-  "headline": "The Paraguay River is at a record 9.23 m in Asunción (28 Dec), above the 1983 mark, with the peak expected in early January. 28 dead, 45,610 families affected and more than 50,000 people evacuated, with 16 of 17 departments hit. A 120-day climate-catastrophe decree is in force.",
+  "headline": "The Paraguay River keeps setting records in Asunción: 9.44 m on 2 Jan, 43 cm above 1983, and still rising. 28 dead, 50,898 families affected and more than 54,000 people displaced. A 120-day climate-catastrophe decree is in force.",
   "pattern": "Wetter than normal; Paraguay and Paraná rivers in high flow; Itaipú/Yacyretá hydropower gain.",
   "declarations": [
    {
@@ -271,6 +290,31 @@
    }
   ],
   "impacts": [
+   {
+    "date": "2026-12-29",
+    "hazard": "flood",
+    "place": "National",
+    "lat": -25.4,
+    "lon": -57.2,
+    "text": "50,898 families affected (about 254,490 people), more than 54,400 people displaced and 379 shelters open (CECAM report). Levels that evening: Pilar 9.61 m, Concepción 9.37 m, Alberdi 10.78 m (red alert); new peaks possible up to 5 January.",
+    "figures": {
+     "families_affected": 50898,
+     "affected": 254490,
+     "displaced": 54400
+    },
+    "source": "La Nación (PY), 29 Dec 2026 (CECAM)",
+    "url": "https://www.lanacion.com.py/pais/2026/12/29/inundaciones-afectan-a-mas-de-50000-familias-y-el-rio-paraguay-rompe-record-en-asuncion/"
+   },
+   {
+    "date": "2027-01-02",
+    "hazard": "flood",
+    "place": "Asunción",
+    "lat": -25.27,
+    "lon": -57.65,
+    "text": "The river reached 9.44 m at the port of Asunción at 06:30 on 2 Jan (ANNP), 43 cm above the 1983 record, and was still rising.",
+    "source": "ABC Color, 2 Jan 2027",
+    "url": "https://www.abc.com.py/nacionales/2027/01/02/rio-paraguay-amanecio-con-944-metros-en-asuncion-y-sigue-marcando-nuevos-records/"
+   },
    {
     "date": "2026-12-28",
     "hazard": "flood",
@@ -431,12 +475,12 @@
   ],
   "key_figures": {
    "displaced": {
-    "v": 50000,
-    "date": "2026-12-27",
-    "source": "Última Hora, 27 Dec 2026",
-    "url": "https://www.ultimahora.com/hay-45-610-familias-afectadas-y-mas-de-50-000-evacuados-por-las-inundaciones-en-paraguay",
+    "v": 54400,
+    "date": "2026-12-29",
+    "source": "La Nación (PY), 29 Dec 2026 (CECAM)",
+    "url": "https://www.lanacion.com.py/pais/2026/12/29/inundaciones-afectan-a-mas-de-50000-familias-y-el-rio-paraguay-rompe-record-en-asuncion/",
     "hazard": "flood",
-    "label": "people evacuated"
+    "label": "people displaced"
    }
   },
   "flood_outlook": {
@@ -448,18 +492,18 @@
   "indicators": [
    {
     "label": "Paraguay River at Asunción",
-    "value": "9.23 m",
-    "note": "A new record, 22 cm above 1983 (9.01 m); steady on the afternoon of 28 Dec. Peak expected in early January; see the gauge table for all stations.",
-    "date": "2026-12-28",
+    "value": "9.44 m",
+    "note": "A new record, 43 cm above 1983 (9.01 m), and still rising on 2 Jan; see the gauge table for all stations.",
+    "date": "2027-01-02",
     "source": "ANNP via ABC Color",
-    "url": "https://www.abc.com.py/nacionales/2026/12/28/rio-paraguay-se-estaciona-y-mantiene-su-nivel-en-asuncion-desde-la-manana/",
+    "url": "https://www.abc.com.py/nacionales/2027/01/02/rio-paraguay-amanecio-con-944-metros-en-asuncion-y-sigue-marcando-nuevos-records/",
     "state": "bad"
    }
   ]
  },
  "BOL": {
   "status": "emergency",
-  "headline": "Drought in the Altiplano, and now deadly floods in northern La Paz: 9 dead, more than 2,000 families affected and a departmental state of disaster since 26 December.",
+  "headline": "Drought in the Altiplano, and now deadly floods: 20 dead nationally, a departmental state of disaster in La Paz since 26 December, and flood alerts for 300 municipalities.",
   "pattern": "Highland and Altiplano drought; floods possible in the eastern lowlands.",
   "declarations": [
    {
@@ -476,6 +520,19 @@
    }
   ],
   "impacts": [
+   {
+    "date": "2026-12-29",
+    "hazard": "flood",
+    "place": "National (rains and river overflows)",
+    "lat": -16.5,
+    "lon": -66.0,
+    "text": "Civil Defence counts 20 dead and 4 missing (Tipuani 3, Sorata 1) from rains and river overflows, and 790 families with losses (Tipuani 450, Sorata 300). Orange flood alert for 131 municipalities and yellow for 171 until 4 January.",
+    "figures": {
+     "deaths": 20
+    },
+    "source": "Asuntos Centrales (Viceministerio de Defensa Civil, cut-off 29 Dec)",
+    "url": "https://asuntoscentrales.com/bolivia-enfrenta-una-emergencia-climatica-20-fallecidos-cuatro-desaparecidos-y-790-familias-damnificadas/"
+   },
    {
     "date": "2026-12-27",
     "hazard": "flood",
@@ -547,10 +604,24 @@
  },
  "ARG": {
   "status": "impacts",
-  "headline": "Record Paraguay River floods in the north-east: more than 10,000 people displaced across the Litoral, a record 9.32 m at Clorinda, and federal transfers of nearly ARS 20 billion.",
+  "headline": "Record Paraguay River floods in the north-east: 23,245 people affected across five provinces, about 14,000 displaced in Formosa alone, and the river at 10.85 m at Formosa.",
   "pattern": "Wetter Pampas and Litoral (normally a gain for soy and maize), with flood risk along the Paraná and Paraguay rivers.",
   "declarations": [],
   "impacts": [
+   {
+    "date": "2027-01-01",
+    "hazard": "flood",
+    "place": "Litoral (five provinces)",
+    "lat": -26.6,
+    "lon": -58.4,
+    "text": "The Federal Emergency Agency counts 23,245 people affected in 43 localities of five provinces: Formosa 14,000 (6,948 evacuated and 6,947 self-evacuated), Corrientes 3,763, Chaco 3,238, Santa Fe 1,692 and Entre Ríos 507. The Paraguay River held at 10.85 m at Formosa on 1 Jan, 2.55 m above the evacuation level.",
+    "figures": {
+     "affected": 23245,
+     "displaced": 13895
+    },
+    "source": "elDiarioAR (AFE), 1 Jan 2027; Ámbito (Prefectura), 1 Jan 2027",
+    "url": "https://eldiarioar.com/sociedad/medio-ambiente/argentina-recibe-2027-inundaciones-rios-desbordados-calor-extremo-provincias-afectadas_1_13768184.html"
+   },
    {
     "date": "2026-12-26",
     "hazard": "flood",
@@ -614,30 +685,46 @@
   "indicators": [
    {
     "label": "Paraguay River at Formosa",
-    "value": "9.98 m",
-    "note": "Up from 9.64 m on 24 Dec, well above the 8.30 m evacuation level; upstream, Clorinda set a record 9.32 m.",
-    "date": "2026-12-26",
-    "source": "Prefectura Naval via El Litoral",
-    "url": "https://www.ellitoral.com/nacionales/clorinda-rioparaguay-formosa-inundaciones-evacuados-chaco-elnino-litoral_0_uJ1MMcbUsX.html",
+    "value": "10.85 m",
+    "note": "Stable on 1 Jan, 2.55 m above the 8.30 m evacuation level.",
+    "date": "2027-01-01",
+    "source": "Prefectura Naval via Ámbito",
+    "url": "https://www.ambito.com/informacion-general/el-nino-da-tregua-se-estabilizo-el-rio-paraguay-formosa-y-baja-el-parana-corrientes-n6361641",
     "state": "bad"
    },
    {
-    "label": "Paraná River at Corrientes (forecast)",
-    "value": "8.40 m",
-    "note": "INA forecast for 29 Dec (range 7.90–8.70 m); possibly the fifth-largest flood on record at Corrientes.",
-    "date": "2026-12-22",
-    "source": "Ámbito (INA)",
-    "url": "https://www.ambito.com/informacion-general/el-litoral-amenaza-el-parana-podria-superar-los-840-metros-y-agravar-las-inundaciones-n6358447",
+    "label": "Paraná River at Paso de la Patria",
+    "value": "8.80 m",
+    "note": "Easing slightly but above the 7 m evacuation level; Itatí 8.79 m. About 3,500 people evacuated in Corrientes.",
+    "date": "2027-01-01",
+    "source": "Prefectura Naval via Ámbito",
+    "url": "https://www.ambito.com/informacion-general/el-nino-da-tregua-se-estabilizo-el-rio-paraguay-formosa-y-baja-el-parana-corrientes-n6361641",
     "state": "warn"
    }
-  ]
+  ],
+  "key_figures": {}
  },
  "URY": {
   "status": "impacts",
-  "headline": "The weakest match with the expected pattern on the continent: wet north and flooding along the Uruguay river, while the south ran below normal.",
+  "headline": "Wet north, as El Niño usually brings: late-December rains displaced 2,879 people along the Cuareim, Uruguay, Negro and Yí rivers, while the south ran below normal.",
   "pattern": "Wetter spring and summer; crop and hydropower gain; river flooding in the north-west littoral.",
   "declarations": [],
   "impacts": [
+   {
+    "date": "2026-12-31",
+    "hazard": "flood",
+    "place": "Artigas, Paysandú, Durazno, Salto",
+    "lat": -30.4,
+    "lon": -56.5,
+    "text": "2,879 people displaced in six departments after the 25–27 Dec rains overflowed the Cuareim, Uruguay, Negro and Yí rivers (527 evacuated, 2,352 self-evacuated); Artigas 2,046, Paysandú 506, Durazno 213, Salto 98. 1,054 homes affected.",
+    "figures": {
+     "displaced": 2879,
+     "affected": 3253,
+     "homes_affected": 1054
+    },
+    "source": "Montevideo Portal (SINAE), 31 Dec 2026",
+    "url": "https://www.montevideo.com.uy/Noticias/Inundaciones-desplazados-siguen-en-aumento-y-ya-son-2-879-en-seis-departamentos-del-pais-uc987351"
+   },
    {
     "date": "2026-11-03",
     "hazard": "flood",
@@ -735,7 +822,7 @@
  },
  "COL": {
   "status": "emergency",
-  "headline": "National disaster declared for El Niño; reservoirs at 72% against an 80% target going into the dry season, voltage reduction in force, and a risk of rationing in early 2027.",
+  "headline": "National disaster declared for El Niño; reservoirs at 70.8% against an 80% target, thermal generation falling short, and a risk of rationing in early 2027.",
   "pattern": "Drier than normal December–March; hydropower and urban water stress; fire; health (dengue).",
   "declarations": [
    {
@@ -746,6 +833,16 @@
    }
   ],
   "impacts": [
+   {
+    "date": "2026-12-28",
+    "hazard": "energy",
+    "place": "National power system",
+    "lat": 6.2,
+    "lon": -75.4,
+    "text": "Useful reservoir storage down to 70.8% on 28 Dec (XM daily data). Thermal plants met the required minimum on only 19 of 107 days to 22 Dec, a shortfall of 769 GWh; no rationing declared, but the risk is rising.",
+    "source": "Impacto TIC (XM), 29 Dec 2026",
+    "url": "https://impactotic.co/micrositios-tic/impacto-eco/embalses-colombia-generacion-termica-nino/"
+   },
    {
     "date": "2026-12-22",
     "hazard": "energy",
@@ -764,11 +861,11 @@
   "indicators": [
    {
     "label": "National reservoirs (useful storage)",
-    "value": "72.2%",
-    "note": "Below the 80% target going into the dry season; November inflows were the lowest since 1982. XM warns of rationing risk in early 2027.",
-    "date": "2026-12-22",
-    "source": "Blu Radio / XM",
-    "url": "https://www.bluradio.com/nacion/embalses-bajaron-al-74-71-y-noviembre-registro-los-aportes-de-agua-mas-bajos-desde-1982-rg10",
+    "value": "70.8%",
+    "note": "Down from 74.7% at the end of November and below the 80% target; inflows at 38% of the historical average. XM warns of rationing risk in early 2027.",
+    "date": "2026-12-28",
+    "source": "Impacto TIC / XM",
+    "url": "https://impactotic.co/micrositios-tic/impacto-eco/embalses-colombia-generacion-termica-nino/",
     "state": "bad"
    },
    {

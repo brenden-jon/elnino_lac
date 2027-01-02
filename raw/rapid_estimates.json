@@ -50,16 +50,16 @@
    "id": "ecu-coast-2026",
    "iso3": "ECU",
    "name": "Ecuador coastal floods (Oct–Dec 2026)",
-   "as_of": "2026-12-27",
+   "as_of": "2027-01-01",
    "lat": -1.4,
    "lon": -80.0,
    "inputs": {
-    "people_affected": 380408,
-    "people_displaced": 189183,
-    "homes_affected": 94735,
-    "homes_destroyed": 378,
-    "bridges": 110,
-    "road_km": 105,
+    "people_affected": 404713,
+    "people_displaced": 207411,
+    "homes_affected": 103737,
+    "homes_destroyed": 570,
+    "bridges": 113,
+    "road_km": 115,
     "crop_ha_lost": 19286,
     "crop_ha_partial": 12277
    },
@@ -72,8 +72,8 @@
    ],
    "sources": [
     {
-     "title": "SNGR via El Comercio (EC), 28 Dec 2026",
-     "url": "https://www.elcomercio.com/actualidad/ecuador/lluvias-ecuador-fallecidos-manabi-esmeraldas/"
+     "title": "SNGR via EFE/Infobae, 1 Jan 2027",
+     "url": "https://www.infobae.com/america/agencias/2027/01/02/asciende-a-116-el-numero-de-personas-fallecidos-por-el-fenomeno-de-el-nino-en-ecuador/"
     },
     {
      "title": "SNGR crop losses, 10 Dec 2026 (El Productor)",
@@ -86,16 +86,16 @@
    "id": "pry-river-2026",
    "iso3": "PRY",
    "name": "Paraguay and Paraná river floods (Dec 2026)",
-   "as_of": "2026-12-27",
+   "as_of": "2026-12-29",
    "lat": -25.28,
    "lon": -57.63,
    "inputs": {
-    "families_affected": 45610,
+    "families_affected": 50898,
     "household_size": [
      3.5,
      4.0
     ],
-    "people_displaced": 55905,
+    "people_displaced": 54400,
     "homes_affected_from_families": true,
     "homes_destroyed_share": [
      0.02,
@@ -103,9 +103,13 @@
     ],
     "bridges": 4
    },
-   "displaced_note": "people in Asunción shelters only (55,905); national displacement is higher",
+   "displaced_note": "people displaced nationally (CECAM, 29 Dec)",
    "reported_usd": [],
    "sources": [
+    {
+     "title": "La Nación (PY), 29 Dec 2026 (CECAM)",
+     "url": "https://www.lanacion.com.py/pais/2026/12/29/inundaciones-afectan-a-mas-de-50000-familias-y-el-rio-paraguay-rompe-record-en-asuncion/"
+    },
     {
      "title": "Diario HOY (Cecam), 26 Dec 2026",
      "url": "https://www.hoy.com.py/nacionales/2026/12/26/paraguay-supera-los-50000-evacuados-ante-una-crecida-historica-del-rio-paraguay"
@@ -185,23 +189,24 @@
    "id": "arg-litoral-2026",
    "iso3": "ARG",
    "name": "Argentine Litoral floods (Dec 2026)",
-   "as_of": "2026-12-24",
+   "as_of": "2027-01-01",
    "lat": -27.0,
    "lon": -58.5,
    "inputs": {
-    "people_displaced": 10000,
-    "people_affected_per_displaced": [
-     2.0,
-     4.0
-    ],
+    "people_affected": 23245,
+    "people_displaced": 13895,
     "homes_affected_from_displaced": [
      3.0,
      3.5
     ]
    },
-   "displaced_note": "evacuated people across six provinces",
+   "displaced_note": "Formosa evacuated and self-evacuated (AFE); other provinces counted as affected",
    "reported_usd": [],
    "sources": [
+    {
+     "title": "elDiarioAR (AFE), 1 Jan 2027",
+     "url": "https://eldiarioar.com/sociedad/medio-ambiente/argentina-recibe-2027-inundaciones-rios-desbordados-calor-extremo-provincias-afectadas_1_13768184.html"
+    },
     {
      "title": "Infobae, 23 Dec 2026",
      "url": "https://www.infobae.com/sociedad/2026/12/23/siguen-los-operativos-por-las-inundaciones-que-golpean-al-litoral-hay-miles-de-evacuados-y-crece-la-preocupacion/"
